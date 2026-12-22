@@ -1,5 +1,7 @@
 name: Render sample animation
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   render:
