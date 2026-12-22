@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame } from 'remotion';
 
-const VOICE_URL = 'https://www.aidocmaker.com/g0/audio?name=50a696cba5b34ffaac616a5bca5cedd3';
+const VOICE_URL = staticFile('voiceover.mp3');
 
 export const BrushingTeethSample: React.FC = () => {
   const frame = useCurrentFrame();
