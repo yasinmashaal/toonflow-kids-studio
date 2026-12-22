@@ -15,6 +15,8 @@ jobs:
         run: |
           mkdir -p public
           base64 -d assets/alex-lucia-reference.jpg.b64 > public/alex-lucia-reference.jpg
+          curl -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/80ff1f21-4a22-4746-a056-5265e4902136.mp3' -o public/voiceover.mp3
+          file public/voiceover.mp3
       - run: npm install
       - run: npm run render:sample
       - uses: actions/upload-artifact@v4
