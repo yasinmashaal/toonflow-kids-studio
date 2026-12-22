@@ -2,7 +2,9 @@
 
 Audience: ages 3–8. Learning objective: introduce a simple, positive tooth-brushing routine.
 
-1. Greeting: Nini invites the child to brush.
+Main characters: Alex (الکس) and Lucia (لوسیا), the recurring boy-and-girl friends shown in the approved character reference sheets.
+
+1. Greeting: Alex and Lucia invite the child to brush.
 2. Prepare: use a small amount of toothpaste and a child-sized toothbrush.
 3. Brush gently: use small circular movements; cover outer, inner and chewing surfaces.
 4. Finish: spit out toothpaste and follow caregiver/dentist guidance for rinsing.
