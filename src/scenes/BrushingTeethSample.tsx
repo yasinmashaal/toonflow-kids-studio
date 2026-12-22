@@ -9,8 +9,8 @@ const Scene: React.FC<{title:string;subtitle:string;bg:string}> = ({title,subtit
   <svg width="100%" height="100%" viewBox="0 0 1920 1080">
    <rect width="1920" height="1080" fill="none"/>
    <text x="960" y="125" textAnchor="middle" fontSize="76" fontWeight="bold" fill="#3d3852">{title}</text>
-   <Character kind="boy" name="نینی" x={700} scale={0.78}/>
-   <Character kind="girl" name="دوست نینی" x={1220} scale={0.78}/>
+   <Character kind="boy" name="الکس" x={700} scale={0.78}/>
+   <Character kind="girl" name="لوسیا" x={1220} scale={0.78}/>
    <text x="960" y="1010" textAnchor="middle" fontSize="42" fill="#3d3852">{subtitle}</text>
   </svg>
  </AbsoluteFill>;
