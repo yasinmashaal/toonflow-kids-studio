@@ -11,6 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Restore reference image
+        run: |
+          mkdir -p public
+          base64 -d assets/alex-lucia-reference.jpg.b64 > public/alex-lucia-reference.jpg
       - run: npm install
       - run: npm run render:sample
       - uses: actions/upload-artifact@v4
