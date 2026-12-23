@@ -6,37 +6,28 @@ const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const}
 const lines=[{"who":"ALEX","text":"Welcome back to Sunny Garden! Our flower catalog is ready. Today we will learn how customers choose flowers, add them to a shopping cart, and prepare an order!","topic":"EPISODE 08 • CART & CHECKOUT"},{"who":"LUCIA","text":"A shopping cart keeps the products a customer wants to buy in one place. It lets shoppers review their choices before they continue to checkout!","topic":"1. WHAT IS A SHOPPING CART?"},{"who":"ALEX","text":"On a product page, the customer can choose a bouquet and select Add to Cart. The shop adds that item to the cart without losing the page!","topic":"2. ADD A PRODUCT TO THE CART"},{"who":"LUCIA","text":"A small cart icon can show how many items were added. When customers open it, they can see a quick summary of their shopping!","topic":"3. OPEN THE MINI CART"},{"who":"ALEX","text":"The full cart shows each product, its price, and quantity. Customers can change the number of bouquets or remove an item they no longer want!","topic":"4. REVIEW CART ITEMS"},{"who":"LUCIA","text":"Before checkout, the store needs clear delivery information. Customers enter their name, email, phone number, and the address where the flowers should arrive!","topic":"5. ENTER DELIVERY DETAILS"},{"who":"ALEX","text":"The checkout page brings the important order details together. Keep the form simple, label every field clearly, and ask only for information the shop needs!","topic":"6. THE CHECKOUT PAGE"},{"who":"LUCIA","text":"Now choose a delivery option. The shop might offer standard delivery or faster delivery, and the customer should see the cost before placing the order!","topic":"7. CHOOSE A DELIVERY OPTION"},{"who":"ALEX","text":"Next comes payment. A store can offer trusted payment methods through a secure payment provider. Never ask customers to send card details in a message!","topic":"8. SELECT A SECURE PAYMENT METHOD"},{"who":"LUCIA","text":"Let's check the order summary: products, quantities, delivery address, shipping cost, and the final total. Everything should be correct before payment!","topic":"9. CHECK THE ORDER SUMMARY"},{"who":"ALEX","text":"When the customer confirms the order and completes payment, the store displays an order confirmation. The customer can receive an email with the order details!","topic":"10. PLACE THE ORDER"},{"who":"LUCIA","text":"Fantastic! Customers can now add flowers to the cart and complete an order. Next time, we will test our website on every device and improve its SEO and security!","topic":"ORDER PLACED • NEXT: TEST & IMPROVE"}];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
 const titles=["EPISODE 08 • CART & CHECKOUT","1. WHAT IS A SHOPPING CART?","2. ADD A PRODUCT TO THE CART","3. OPEN THE MINI CART","4. REVIEW CART ITEMS","5. ENTER DELIVERY DETAILS","6. THE CHECKOUT PAGE","7. CHOOSE A DELIVERY OPTION","8. SELECT A SECURE PAYMENT METHOD","9. CHECK THE ORDER SUMMARY","10. PLACE THE ORDER","ORDER PLACED • NEXT: TEST & IMPROVE"];
-const labels=[
-["SUNNY GARDEN","FLOWER SHOP","CART"],
-["SHOPPING CART","Your chosen items","Review before checkout"],
-["SUNNY BOUQUET","$24.00","ADD TO CART"],
-["YOUR CART","2 ITEMS","VIEW CART"],
-["BOUQUET × 2","ROSES × 1","UPDATE QUANTITY"],
-["CUSTOMER NAME","EMAIL & PHONE","DELIVERY ADDRESS"],
-["CHECKOUT","CONTACT DETAILS","BILLING & DELIVERY"],
-["STANDARD DELIVERY","EXPRESS DELIVERY","DELIVERY COST"],
-["CARD PAYMENT","SECURE PROVIDER","PROTECTED CHECKOUT"],
-["PRODUCTS","DELIVERY","TOTAL"],
-["CONFIRM ORDER","PAY SECURELY","ORDER RECEIVED"],
-["THANK YOU!","ORDER #SG1024","CONFIRMATION EMAIL"]
-];
-const pulse=1+Math.sin(frame/13)*.025;
+const labels=[["SUNNY GARDEN","FLOWER SHOP","CART"],["SHOPPING CART","Your chosen items","Review before checkout"],["SUNNY BOUQUET","$24.00","ADD TO CART"],["YOUR CART","2 ITEMS","VIEW CART"],["BOUQUET × 2","ROSES × 1","UPDATE QUANTITY"],["CUSTOMER NAME","EMAIL & PHONE","DELIVERY ADDRESS"],["CHECKOUT","CONTACT DETAILS","BILLING & DELIVERY"],["STANDARD DELIVERY","EXPRESS DELIVERY","DELIVERY COST"],["CARD PAYMENT","SECURE PROVIDER","PROTECTED CHECKOUT"],["PRODUCTS","DELIVERY","TOTAL"],["CONFIRM ORDER","PAY SECURELY","ORDER RECEIVED"],["THANK YOU!","ORDER #SG1024","CONFIRMATION EMAIL"]];
 return <g>
 <rect x="320" y="95" width="1280" height="565" rx="38" fill="#263956" stroke="#fff" strokeWidth="15"/>
 <rect x="340" y="115" width="1240" height="525" rx="25" fill="#f8fbff"/>
 <path d="M340 140 Q340 115 365 115 H1555 Q1580 115 1580 140 V188 H340Z" fill="#233c63"/>
 {["#ff9bb5","#ffd16f","#80d7b5"].map((v,i)=><circle key={i} cx={380+i*32} cy="151" r="10" fill={v}/>)}
 <text x="960" y="160" textAnchor="middle" fontSize="27" fontWeight="900" fill="#fff">{titles[stage]}</text>
-{stage===0?<g><circle cx="960" cy="350" r="110" fill="#ffe2a0"/><path d="M960 420 Q850 335 960 245 Q1070 335 960 420Z" fill="#78bf98"/><circle cx="960" cy="320" r="42" fill="#f4a8c6"/><text x="960" y="510" textAnchor="middle" fontSize="48" fontWeight="900" fill="#29476f">FROM FLOWERS TO ORDERS</text></g>:
-<g>
+{stage===0 ? <g>
+<circle cx="960" cy="350" r="110" fill="#ffe2a0"/><path d="M960 420 Q850 335 960 245 Q1070 335 960 420Z" fill="#78bf98"/><circle cx="960" cy="320" r="42" fill="#f4a8c6"/>
+<text x="960" y="510" textAnchor="middle" fontSize="48" fontWeight="900" fill="#29476f">FROM FLOWERS TO ORDERS</text>
+</g> : <g>
 <rect x="520" y="220" width="880" height="365" rx="26" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
-{(stage===1 || stage===3) ?
-<g><circle cx="960" cy="340" r="90" fill="#e8f4ff"/><path d="M900 300 H930 L950 390 H1050 L1080 325 H945" fill="none" stroke="#4775a8" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/><circle cx="965" cy="425" r="13" fill="#f2a0bf"/><circle cx="1035" cy="425" r="13" fill="#f2a0bf"/><text x="960" y="500" textAnchor="middle" fontSize="30" fontWeight="900" fill="#31517e">{labels[stage][1]}</text></g>
-: stage===2 ?
-<g><rect x="610" y="265" width="300" height="230" rx="22" fill="#f9e3ed"/><circle cx="760" cy="355" r="62" fill="#f4b4ce"/><path d="M760 445 Q690 355 760 295 Q830 355 760 445Z" fill="#70bd94"/><text x="1050" y="330" textAnchor="middle" fontSize="30" fontWeight="900" fill="#31517e">{labels[stage][0]}</text><text x="1050" y="380" textAnchor="middle" fontSize="27" fill="#55749a">{labels[stage][1]}</text><rect x="930" y="420" width="240" height="58" rx="26" fill="#ef91b2"/><text x="1050" y="457" textAnchor="middle" fontSize="21" fontWeight="900" fill="#fff">{labels[stage][2]}</text></g>
-:
-<g>{labels[stage].map((v,i)=><g key={v}><rect x="610" y={255+i*90} width="700" height="64" rx="15" fill={i===2?"#dff2e7":"#edf4fc"}/><circle cx="650" cy={287+i*90} r="12" fill={i===2?"#75bd96":"#f2a0bf"}/><text x="690" y={296+i*90} fontSize="25" fontWeight="800" fill="#456489">{v}</text><path d={`M1225 ${287+i*90} l15 15 28 -32`} fill="none" stroke="#75bd96" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/></g>)}</g>}
-</g></g>;
+{stage===2 ? <g>
+<rect x="610" y="265" width="300" height="230" rx="22" fill="#f9e3ed"/><circle cx="760" cy="355" r="62" fill="#f4b4ce"/><path d="M760 445 Q690 355 760 295 Q830 355 760 445Z" fill="#70bd94"/>
+<text x="1050" y="330" textAnchor="middle" fontSize="30" fontWeight="900" fill="#31517e">{labels[stage][0]}</text><text x="1050" y="380" textAnchor="middle" fontSize="27" fill="#55749a">{labels[stage][1]}</text>
+<rect x="930" y="420" width="240" height="58" rx="26" fill="#ef91b2"/><text x="1050" y="457" textAnchor="middle" fontSize="21" fontWeight="900" fill="#fff">{labels[stage][2]}</text>
+</g> : <g>
+<circle cx="960" cy="340" r="90" fill="#e8f4ff"/><path d="M900 300 H930 L950 390 H1050 L1080 325 H945" fill="none" stroke="#4775a8" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/><circle cx="965" cy="425" r="13" fill="#f2a0bf"/><circle cx="1035" cy="425" r="13" fill="#f2a0bf"/>
+{labels[stage].map((v,i)=><g key={v}><rect x="610" y={245+i*92} width="700" height="64" rx="15" fill={i===2?"#dff2e7":"#edf4fc"}/><circle cx="650" cy={277+i*92} r="12" fill={i===2?"#75bd96":"#f2a0bf"}/><text x="690" y={286+i*92} fontSize="25" fontWeight="800" fill="#456489">{v}</text></g>)}
+</g>}
+</g>}
+</g>;
 };
 export const BrushingTeethSample:React.FC=()=>{
 const f=useCurrentFrame();
