@@ -192,8 +192,10 @@ export const RobotDiscoversRain:React.FC = () => {
    {shot.scene==='eye' && <g><rect width="1080" height="1920" fill="#091a2b"/><Robot frame={f} x={560} y={950} scale={1.7}/><circle cx="560" cy="1090" r="110" fill="#d8f3ff" opacity=".08" filter="url(#soft)"/><path d="M0 420 Q540 280 1080 420" stroke="#b6dfff" strokeWidth="5" opacity=".2" fill="none"/></g>}
    <rect x="30" y="38" width="1020" height="74" rx="18" fill="#06111e" opacity=".62"/>
    <text x="540" y="86" textAnchor="middle" fill="#f1f7fb" fontSize="22" letterSpacing="3">{shot.place}</text>
-   <rect x="90" y="1800" width="900" height="66" rx="18" fill="#06111e" opacity=".55"/>
-   <text x="540" y="1843" textAnchor="middle" fill="#f4f7fb" fontSize="25" opacity={fade}>THE ROBOT WHO DISCOVERED RAIN</text>
+   <rect x="105" y="1640" width="870" height="142" rx="22" fill="#06111e" opacity=".82"/>
+   <text x="540" y="1700" textAnchor="middle" fill="#ffffff" fontSize="32" fontWeight="600" opacity={fade}>{subtitles[index]}</text>
+   <text x="540" y="1750" textAnchor="middle" fill="#b8d7e8" fontSize="17" letterSpacing="2">THE ROBOT WHO DISCOVERED RAIN</text>
+   <rect width="1080" height="1920" fill="#020914" opacity={1-fade} pointerEvents="none"/>
    <rect width="1080" height="1920" fill="#c9d8e5" opacity=".035" pointerEvents="none"/>
   </svg>
  </AbsoluteFill>;
