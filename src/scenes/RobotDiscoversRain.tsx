@@ -73,7 +73,7 @@ const Weather:React.FC<{f:number; amount?:number}> = ({f,amount=85}) => <g>
  })}
 </g>;
 
-const LivingRoom:React.FC<{f:number}> = ({f}) => <g>
+const LivingRoom:React.FC<{f:number; showRobot?:boolean}> = ({f,showRobot=true}) => <g>
  <rect width="1080" height="1920" fill="url(#wall)"/>
  <path d="M0 1390 H1080 V1920 H0Z" fill="#342b2a"/>
  <path d="M0 1420 Q540 1320 1080 1420 V1920 H0Z" fill="#49352f"/>
@@ -81,9 +81,9 @@ const LivingRoom:React.FC<{f:number}> = ({f}) => <g>
  {/* window and moonlit winter view */}
  <rect x="90" y="170" width="900" height="1040" rx="18" fill="#152c44" stroke="#70594c" strokeWidth="34"/>
  <rect x="125" y="205" width="830" height="970" fill="url(#nightSky)"/>
- <City f={f}/>
+ <g clipPath="url(#windowView)"><City f={f}/><Weather f={f} amount={95}/></g>
  <rect x="530" y="205" width="17" height="970" fill="#8a7567"/><rect x="125" y="700" width="830" height="18" fill="#8a7567"/>
- <Weather f={f} amount={95}/>
+ <g opacity=".32" fill="none" stroke="#d8efff" strokeWidth="5"><path d="M205 245 Q185 360 215 470 T220 650"/><path d="M370 260 Q345 390 375 510 T380 670"/><path d="M690 235 Q665 350 700 480 T705 650"/><path d="M850 250 Q830 370 855 490 T860 670"/></g>
  {/* sofa */}
  <path d="M115 1290 Q115 1190 235 1190 H835 Q960 1190 965 1300 L940 1510 H140Z" fill="#74534a" stroke="#b1846b" strokeWidth="16"/>
  <rect x="155" y="1220" width="770" height="220" rx="70" fill="#9b7160"/>
@@ -105,7 +105,7 @@ const LivingRoom:React.FC<{f:number}> = ({f}) => <g>
  {/* side table and coffee */}
  <rect x="420" y="1570" width="240" height="26" rx="12" fill="#95694f"/><path d="M450 1595 V1745 M630 1595 V1745" stroke="#65483a" strokeWidth="15"/>
  <g transform="translate(550 1510)"><path d="M-38 0 H38 L30 62 Q0 83 -30 62Z" fill="#f0e5d7" stroke="#b6a99b" strokeWidth="5"/><path d="M38 10 Q85 0 75 37 Q68 57 34 50" fill="none" stroke="#f0e5d7" strokeWidth="10"/><path d="M-12 -10 Q-40 -60 -5 -85 M10 -10 Q-5 -54 25 -90" stroke="#fff" strokeWidth="5" opacity=".7" fill="none"/></g>
- <Robot frame={f} x={555} y={1100} scale={.73} reach={true}/>
+ {showRobot && <Robot frame={f} x={555} y={1100} scale={.73} reach={true}/>}
 </g>;
 
 export const RobotDiscoversRain:React.FC = () => {
@@ -127,6 +127,7 @@ export const RobotDiscoversRain:React.FC = () => {
     <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff"/><stop offset=".5" stopColor="#d7e1e8"/><stop offset="1" stopColor="#899eae"/></linearGradient>
     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#33495d"/><stop offset=".5" stopColor="#e5edf2"/><stop offset="1" stopColor="#536b7d"/></linearGradient>
     <radialGradient id="cyanGlow"><stop offset="0" stopColor="#f1ffff"/><stop offset=".3" stopColor="#5cecff"/><stop offset="1" stopColor="#00b8e4" stopOpacity="0"/></radialGradient>
+    <clipPath id="windowView"><rect x="125" y="205" width="830" height="970"/></clipPath>
     <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
     <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
    </defs>
@@ -148,7 +149,7 @@ export const RobotDiscoversRain:React.FC = () => {
    </g>}
    {shot.scene==='fire' && <g><rect width="1080" height="1920" fill="#2b2223"/><rect x="130" y="380" width="820" height="1150" fill="#44322c" stroke="#b48b6d" strokeWidth="30"/><rect x="200" y="470" width="680" height="970" fill="#0b1118"/><path d="M360 1430 Q220 1040 470 730 Q480 1050 620 920 Q810 1180 700 1430Z" fill="#ff7b32" filter="url(#glow)"/><path d="M470 1430 Q390 1150 560 980 Q570 1210 680 1430Z" fill="#ffe6a3"/><Robot frame={f} x={800} y={1200} scale={.45}/></g>}
    {shot.scene==='coffee' && <g><rect width="1080" height="1920" fill="#30231f"/><ellipse cx="550" cy="1500" rx="420" ry="170" fill="#b47b50" opacity=".25"/><path d="M330 1280 H760 L710 1660 Q550 1770 380 1660Z" fill="#eee5d9" stroke="#b5a99d" strokeWidth="18"/><path d="M760 1330 Q1020 1280 940 1510 Q900 1650 735 1580" fill="none" stroke="#eee5d9" strokeWidth="36"/><ellipse cx="550" cy="1280" rx="215" ry="48" fill="#4b2e22"/><path d="M470 1250 Q390 1050 510 920 M590 1250 Q540 1030 670 900" stroke="#fff" strokeWidth="12" opacity=".55" fill="none"/><circle cx="550" cy="1420" r="330" fill="#ffb66c" opacity=".08" filter="url(#soft)"/></g>}
-   {shot.scene==='robot' && <g><LivingRoom f={f}/><Robot frame={f} x={555} y={1080} scale={1.05} reach/></g>}
+   {shot.scene==='robot' && <g><LivingRoom f={f} showRobot={false}/><Robot frame={f} x={555} y={1080} scale={1.05} reach/></g>}
    {shot.scene==='balcony' && <g><City f={f}/><rect x="0" y="1320" width="1080" height="600" fill="#253747"/><path d="M70 0 V1920 M1010 0 V1920" stroke="#a8bac8" strokeWidth="24"/><Weather f={f} amount={140}/><Robot frame={f} x={560} y={1150} scale={.72}/></g>}
    {['street','car','puddle','city'].includes(shot.scene) && <g>
     <City f={f}/>
