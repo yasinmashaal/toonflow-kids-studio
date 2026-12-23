@@ -17,8 +17,8 @@ jobs:
           sudo apt-get install -y ffmpeg
           mkdir -p public
           base64 -d assets/alex-lucia-reference.jpg.b64 > public/alex-lucia-reference.jpg
-          curl -fL 'https://www.aidocmaker.com/g0/audio?name=1e52b209d42d4d7f9d17bccbed414730' -o public/alex.mp3
-          curl -fL 'https://www.aidocmaker.com/g0/audio?name=68dcc8ff359b4a37bff04761732e011c' -o public/lucia.mp3
+          curl -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/8ffc1e23-49bb-44ab-81af-c34c350027c4.mp3' -o public/alex.mp3
+          curl -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/5557a42f-c98f-4028-b2cb-620091909ba6.mp3' -o public/lucia.mp3
           ffmpeg -y -i public/alex.mp3 -i public/lucia.mp3 -filter_complex "[0:a]aresample=44100,asetpts=PTS-STARTPTS[a0];[1:a]aresample=44100,asetpts=PTS-STARTPTS[a1]" -map "[a0]" -c:a libmp3lame public/alex-normalized.mp3
           ffmpeg -y -i public/alex-normalized.mp3 -i public/lucia.mp3 -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1[a]" -map "[a]" -c:a libmp3lame public/dialogue.mp3
           python3 - <<'PY'
