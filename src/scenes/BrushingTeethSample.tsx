@@ -4,18 +4,18 @@ import { Character } from '../components/Character';
 
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const lines=[
-{who:'ALEX',text:'Hello, little stars! Welcome to our creative classroom. Today, Alex and Lucia are going to build a real website together!',topic:'WELCOME TO OUR WEB CLASS'},
-{who:'LUCIA',text:'But first, what is a website? Imagine a special digital home on the internet. People can visit it to learn, explore, and find things!',topic:'WHAT IS A WEBSITE?'},
-{who:'ALEX',text:'A website is made of pages, just like a book. The home page is the front door, and other pages tell visitors more stories!',topic:'A WEBSITE IS A DIGITAL HOME'},
-{who:'LUCIA',text:'Our story project is a little garden shop called Sunny Garden. We want everyone to see our flowers, learn our story, and contact us!',topic:'OUR STORY: SUNNY GARDEN'},
-{who:'ALEX',text:'Now meet WordPress! WordPress is a website-building tool. Think of it as a big box of building blocks that helps us make our digital home!',topic:'MEET WORDPRESS'},
-{who:'LUCIA',text:'First, we choose a theme. A theme is like choosing the colors, decorations, and style for our rooms. Let us make it bright and friendly!',topic:'1. CHOOSE A THEME'},
-{who:'ALEX',text:'Next, we add pages. We need Home, About Us, Our Flowers, and Contact. Each page has its own job and helps visitors find what they need!',topic:'2. ADD YOUR PAGES'},
-{who:'LUCIA',text:'Look at these blocks! We can add a heading, a picture, some words, and a button. Then move them around to make our page beautiful!',topic:'3. BUILD WITH BLOCKS'},
-{who:'ALEX',text:'A menu is like a map inside our website. It helps visitors travel from Home to Flowers, About Us, and Contact without getting lost!',topic:'4. MAKE A MENU'},
-{who:'LUCIA',text:'WordPress can also use plugins. Plugins are little helpers that add new skills, like a contact form, a photo gallery, or a shop!',topic:'5. ADD HELPFUL PLUGINS'},
-{who:'ALEX',text:'Our website is nearly ready! We check every picture and button, read the words, and make sure it looks good on a phone and a computer!',topic:'6. TEST ON EVERY SCREEN'},
-{who:'LUCIA',text:'And now, we publish! Our Sunny Garden website has a home page, lovely pictures, helpful pages, and a way to say hello. We did it!',topic:'OUR WEBSITE IS LIVE!'}
+{who:'ALEX',text:'Welcome back, creative stars! Last time, we built the Sunny Garden website. Today, we will make it clearer, prettier, and easier for everyone to use!',topic:'EPISODE 02 • LET’S IMPROVE OUR WEBSITE'},
+{who:'LUCIA',text:'Every great website starts with a plan. Who will visit our garden shop? What do they need to find? Let us make a simple visitor map!',topic:'1. PLAN FOR YOUR VISITORS'},
+{who:'ALEX',text:'The home page is the welcome mat. It should quickly tell visitors what Sunny Garden offers, and show them where to go next!',topic:'2. DESIGN A HELPFUL HOME PAGE'},
+{who:'LUCIA',text:'A good headline is short and clear. Try: Beautiful flowers for brighter days. Then add one friendly sentence that explains our shop!',topic:'3. WRITE A CLEAR HEADLINE'},
+{who:'ALEX',text:'Pictures tell stories! Choose bright flower photos that match the words. Keep them sharp, tidy, and the right size so pages load quickly!',topic:'4. CHOOSE GREAT PICTURES'},
+{who:'LUCIA',text:'Some visitors use screen readers. Add helpful alternative text to each important picture, like pink tulips in a sunny garden. Describe what matters!',topic:'5. ADD IMAGE DESCRIPTIONS'},
+{who:'ALEX',text:'Now let us help people find our page. Give each page a clear title, use useful words naturally, and write a short description that explains the page!',topic:'6. HELP PEOPLE FIND YOUR SITE'},
+{who:'LUCIA',text:'Our contact page needs a simple form. Ask only for what we need, like a name and an email, and tell visitors what happens after they press send!',topic:'7. MAKE CONTACT EASY'},
+{who:'ALEX',text:'Let us test every button and menu link. Does each one go to the right page? Do pictures appear? Fix little mistakes before visitors find them!',topic:'8. TEST EVERY LINK'},
+{who:'LUCIA',text:'A safe website needs updates, strong passwords, and a backup. A backup is a spare copy, so we can restore our work if something goes wrong!',topic:'9. KEEP YOUR WEBSITE SAFE'},
+{who:'ALEX',text:'Look on a phone, a tablet, and a computer. Make sure words are easy to read, buttons are easy to tap, and nothing spills off the screen!',topic:'10. CHECK EVERY SCREEN'},
+{who:'LUCIA',text:'Sunny Garden is now easier to explore! Remember: plan for people, keep things clear, test your work, and keep it safe. See you in our next lesson!',topic:'OUR WEBSITE IS BETTER!'},
 ];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
 const titles=['WELCOME TO OUR WEB CLASS','WHAT IS A WEBSITE?','A WEBSITE IS A DIGITAL HOME','OUR STORY: SUNNY GARDEN','MEET WORDPRESS','1. CHOOSE A THEME','2. ADD YOUR PAGES','3. BUILD WITH BLOCKS','4. MAKE A MENU','5. ADD HELPFUL PLUGINS','6. TEST ON EVERY SCREEN','OUR WEBSITE IS LIVE!'];
@@ -135,6 +135,6 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
 <text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'الکس':'لوسیا'}</text>
 <text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
-<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 01</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 02</text>
 </svg></AbsoluteFill>;
 };
