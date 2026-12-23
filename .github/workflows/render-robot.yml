@@ -1,0 +1,34 @@
+name: Render Robot Discovers Rain
+on:
+  push:
+    paths:
+      - "src/scenes/RobotDiscoversRain.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - ".github/workflows/render-robot.yml"
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install eSpeak NG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+      - name: Create English narration
+        run: |
+          espeak-ng -v en-us -s 132 -p 42 -w public/robot-narration.wav "To us, rain is ordinary. But to a machine that has only ever understood numbers, one tiny drop can become a mystery. It watches the water trace a path across the glass. Its blue lens widens. A hand rises, slowly, carefully. The robot touches the cold window. Outside, the city glows beneath the storm. Beside it, a warm cup sends steam into the air. Perhaps wonder is not something you are born with. Perhaps it begins when you pause, look closer, and discover the world."
+      - run: npm install
+      - name: Render MP4
+        run: npm run render:robot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-robot-who-discovered-rain
+          path: out/the-robot-who-discovered-rain.mp4
+          if-no-files-found: error
+          retention-days: 7
