@@ -29,37 +29,38 @@ jobs:
           python3 -m pip install --user --break-system-packages edge-tts
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           mkdir -p public out
-      - name: Create Persian character dialogue and cinematic score
+      - name: Create English character dialogue and cinematic score
         shell: bash
         run: |
           set -euo pipefail
           cat > /tmp/lines.txt <<'EOF'
-          تا حالا فکر کردی فقط با یک ایده بتوانی یک دنیای انیمه‌ای بسازی؟ بیا با هم قدم به قدم این کار را انجام بدهیم.
-          اول باید قهرمان‌هایمان را طراحی کنیم. ظاهر، لباس، رنگ مو و شخصیت آن‌ها باید از ابتدا مشخص باشد.
-          این یاسین است؛ قهرمان ماجرا. الکس و لوسیا هم همراه او هستند تا با هم دنیای گوگل فلو را کشف کنیم.
-          برای شروع، یک تصویر مرجع واضح می‌سازیم. این تصویر کمک می‌کند ظاهر شخصیت در صحنه‌های بعدی تغییر نکند.
-          در پرامپت فقط نمی‌گوییم یک جنگل زیبا بساز. زاویه دوربین، نور، عمق میدان، حس صحنه و جزئیات محیط را هم توضیح می‌دهیم.
-          حالا تصویر را وارد Flow می‌کنیم و از آن یک کلیپ متحرک می‌سازیم. حرکت را کوتاه، دقیق و قابل کنترل تعریف می‌کنیم.
-          مثلاً می‌توانیم دوربین را آرام به شخصیت نزدیک کنیم، از کنار او عبور بدهیم یا دورش بچرخانیم.
-          برای روایت حرفه‌ای، فقط یک نما کافی نیست. نمای باز برای معرفی محیط و کلوزآپ برای نشان دادن احساسات لازم است.
-          نور طلایی، نور پشت، مه حجمی و انعکاس آب می‌توانند حس یک فیلم سینمایی را ایجاد کنند.
-          برای ثابت ماندن شخصیت، از تصویر مرجع و توصیف یکسان استفاده کن و جزئیات چهره و لباس را در هر شات تکرار کن.
-          از یک موقعیت چند برداشت بساز؛ اما مراقب باش مدل مو، لباس و تناسب اندام شخصیت عوض نشود.
-          هر کلیپ باید ادامه منطقی قبلی باشد. جهت نگاه، حرکت بدن و موقعیت دوربین را هنگام اتصال شات‌ها بررسی کن.
-          جزئیات زنده مثل حرکت مو در باد، برگ‌ها، ذرات نور و واکنش چشم‌ها به صحنه جان می‌دهند.
-          بعد نوبت صداست؛ صدای قدم‌ها، باد، محیط و موسیقی متناسب با حس داستان را اضافه کن.
-          در تدوین، مکث‌های اضافی را حذف کن و بین نماها ریتم بساز تا مخاطب تا پایان همراه بماند.
-          اگر خروجی برای شورت است، قاب عمودی نه در شانزده را انتخاب کن و متن را در محدوده امن تصویر قرار بده.
-          قبل از انتشار، کیفیت تصویر، هماهنگی صدا، پیوستگی شخصیت‌ها و زیرنویس را کامل بررسی کن.
-          حالا تو هم می‌توانی ایده‌ات را به یک داستان انیمه‌ای تبدیل کنی. قسمت بعدی را از دست نده!
+          What if one idea could become an entire anime world? Come with us and let's build one, step by step.
+          First, design your heroes. Decide on their appearance, clothes, colors, and personality before the story begins.
+          This is Yasin, our guide and hero. Alex and Lucia are joining him to explore the world of Google Flow.
+          Start with a clear reference image. It helps keep your character looking consistent from one scene to the next.
+          Write prompts like a film director. Describe the subject, setting, camera angle, lighting, depth of field, and mood.
+          Now bring your image into Flow and turn it into a moving shot. Keep each motion clear, short, and intentional.
+          You can slowly push the camera toward your character, track past them, or orbit around the scene.
+          One camera angle is never enough. Use wide shots to reveal the world and close-ups to capture emotion.
+          Golden light, rim lighting, atmospheric fog, and reflections can give your scenes a cinematic feeling.
+          To keep a character consistent, reuse the reference image and repeat the same key details about their face and outfit.
+          Create several takes of the same moment. Change the camera or action, but keep the character's identity intact.
+          Make every shot connect naturally to the next. Check eyelines, body movement, and camera direction when editing.
+          Small details bring a scene to life: hair moving in the wind, drifting leaves, glowing particles, and expressive eyes.
+          Then add sound. Footsteps, wind, ambience, and music help the audience feel part of the world.
+          In the edit, remove unnecessary pauses and build a rhythm that keeps viewers watching until the end.
+          For YouTube Shorts, use a vertical nine-by-sixteen frame and keep important text inside the safe area.
+          Before publishing, review image quality, sound, character consistency, transitions, and subtitles.
+          Now it's your turn. Take an idea, bring it to life, and create your own anime world with Flow!
           EOF
           i=0
+          : > public/voice-list.txt
           while IFS= read -r line; do
             i=$((i+1))
-            if (( i % 2 == 1 )); then voice="fa-IR-FaridNeural"; else voice="fa-IR-DilaraNeural"; fi
-            edge-tts --voice "$voice" --rate="+8%" --text "$line" --write-media "public/voice-$i.mp3"
+            if (( i % 2 == 1 )); then voice="en-US-GuyNeural"; else voice="en-US-JennyNeural"; fi
+            edge-tts --voice "$voice" --rate="+0%" --text "$line" --write-media "public/voice-$i.mp3"
             ffmpeg -y -i "public/voice-$i.mp3" -af "apad,atrim=duration=10" -ar 44100 -ac 2 "public/voice-$i.wav" -loglevel error
-            printf "file '%s'\n" "$PWD/public/voice-$i.wav" >> public/voice-list.txt
+            printf "file '%s'\\n" "$PWD/public/voice-$i.wav" >> public/voice-list.txt
           done < /tmp/lines.txt
           ffmpeg -y -f concat -safe 0 -i public/voice-list.txt -c:a pcm_s16le public/dialogue.wav -loglevel error
           python3 - <<'PY'
