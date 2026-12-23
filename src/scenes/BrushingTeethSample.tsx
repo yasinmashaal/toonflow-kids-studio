@@ -4,21 +4,21 @@ import { Character } from '../components/Character';
 
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const lines=[
-{who:'ALEX',text:'Welcome back, creative stars! Last time, we built the Sunny Garden website. Today, we will make it clearer, prettier, and easier for everyone to use!',topic:'EPISODE 02 • LET’S IMPROVE OUR WEBSITE'},
-{who:'LUCIA',text:'Every great website starts with a plan. Who will visit our garden shop? What do they need to find? Let us make a simple visitor map!',topic:'1. PLAN FOR YOUR VISITORS'},
-{who:'ALEX',text:'The home page is the welcome mat. It should quickly tell visitors what Sunny Garden offers, and show them where to go next!',topic:'2. DESIGN A HELPFUL HOME PAGE'},
-{who:'LUCIA',text:'A good headline is short and clear. Try: Beautiful flowers for brighter days. Then add one friendly sentence that explains our shop!',topic:'3. WRITE A CLEAR HEADLINE'},
-{who:'ALEX',text:'Pictures tell stories! Choose bright flower photos that match the words. Keep them sharp, tidy, and the right size so pages load quickly!',topic:'4. CHOOSE GREAT PICTURES'},
-{who:'LUCIA',text:'Some visitors use screen readers. Add helpful alternative text to each important picture, like pink tulips in a sunny garden. Describe what matters!',topic:'5. ADD IMAGE DESCRIPTIONS'},
-{who:'ALEX',text:'Now let us help people find our page. Give each page a clear title, use useful words naturally, and write a short description that explains the page!',topic:'6. HELP PEOPLE FIND YOUR SITE'},
-{who:'LUCIA',text:'Our contact page needs a simple form. Ask only for what we need, like a name and an email, and tell visitors what happens after they press send!',topic:'7. MAKE CONTACT EASY'},
-{who:'ALEX',text:'Let us test every button and menu link. Does each one go to the right page? Do pictures appear? Fix little mistakes before visitors find them!',topic:'8. TEST EVERY LINK'},
-{who:'LUCIA',text:'A safe website needs updates, strong passwords, and a backup. A backup is a spare copy, so we can restore our work if something goes wrong!',topic:'9. KEEP YOUR WEBSITE SAFE'},
-{who:'ALEX',text:'Look on a phone, a tablet, and a computer. Make sure words are easy to read, buttons are easy to tap, and nothing spills off the screen!',topic:'10. CHECK EVERY SCREEN'},
-{who:'LUCIA',text:'Sunny Garden is now easier to explore! Remember: plan for people, keep things clear, test your work, and keep it safe. See you in our next lesson!',topic:'OUR WEBSITE IS BETTER!'},
+{who:'ALEX',text:'Welcome back, website explorers! In our last lesson, we planned and improved Sunny Garden. Today, we will build its pages with WordPress and make the whole site feel connected!',topic:'EPISODE 03 • BUILD WITH WORDPRESS'},
+{who:'LUCIA',text:'First, choose a theme. A theme is a ready-made design that controls the look of your website. Pick one that suits a flower shop and is easy to read!',topic:'1. CHOOSE A THEME'},
+{who:'ALEX',text:'Now let's customize the theme. We can choose friendly colors, clear fonts, and a layout that helps visitors find flowers, gifts, and store information!',topic:'2. CUSTOMIZE THE DESIGN'},
+{who:'LUCIA',text:'A website needs useful pages. Let's create Home, About Us, Our Flowers, and Contact. Each page has one job, so visitors can find what they need!',topic:'3. CREATE YOUR PAGES'},
+{who:'ALEX',text:'Next, let's build the home page with blocks. Add a heading, a flower picture, a short welcome message, and a button that takes visitors to the shop!',topic:'4. BUILD WITH BLOCKS'},
+{who:'LUCIA',text:'Now connect the pages with a menu. Put the most important links at the top, use simple names, and keep the menu short so it is easy to follow!',topic:'5. ADD CONTENT TO HOME'},
+{who:'ALEX',text:'WordPress can do even more with plugins. A plugin adds a feature, like a contact form or a photo gallery. Only install plugins we really need!',topic:'6. CONNECT THE MENU'},
+{who:'LUCIA',text:'Let's add a contact form. Ask for a name and email, explain what happens next, and test the form so messages can reach the Sunny Garden team!',topic:'7. ADD USEFUL PLUGINS'},
+{who:'ALEX',text:'Before publishing, preview the whole website. Click every menu item and button, check the pictures, and read the words carefully. Fix anything confusing!',topic:'8. CREATE A CONTACT FORM'},
+{who:'LUCIA',text:'Let's get ready to publish! Choose a clear website address, check the page titles, and make sure visitors know what Sunny Garden sells and where to find it!',topic:'9. PREVIEW AND TEST'},
+{who:'ALEX',text:'One final check: open the site on a phone, tablet, and computer. Make sure the menu works, text is readable, and buttons are easy to tap!',topic:'10. GET READY TO PUBLISH'},
+{who:'LUCIA',text:'Our WordPress website is taking shape! We chose a theme, built pages, connected a menu, and added useful features. Next time, we will take our website even further!',topic:'CHECK EVERY DEVICE'},
 ];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
-const titles=['EPISODE 02 • LET’S IMPROVE OUR WEBSITE','1. PLAN FOR YOUR VISITORS','2. DESIGN A HELPFUL HOME PAGE','3. WRITE A CLEAR HEADLINE','4. CHOOSE GREAT PICTURES','5. ADD IMAGE DESCRIPTIONS','6. HELP PEOPLE FIND YOUR SITE','7. MAKE CONTACT EASY','8. TEST EVERY LINK','9. KEEP YOUR WEBSITE SAFE','10. CHECK EVERY SCREEN','OUR WEBSITE IS BETTER!'];
+const titles=['EPISODE 03 • BUILD WITH WORDPRESS','1. CHOOSE A THEME','2. CUSTOMIZE THE DESIGN','3. CREATE YOUR PAGES','4. BUILD WITH BLOCKS','5. ADD CONTENT TO HOME','6. CONNECT THE MENU','7. ADD USEFUL PLUGINS','8. CREATE A CONTACT FORM','9. PREVIEW AND TEST','10. GET READY TO PUBLISH','CHECK EVERY DEVICE'];
 const accents=['#f5a9c5','#f6c76b','#7ac9b1','#8bb7ed'];
 const pulse=1+Math.sin(frame/13)*.025;
 return <g>
@@ -133,8 +133,8 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <rect x="70" y="48" width="600" height="82" rx="41" fill="#fff" fillOpacity=".92"/><text x="370" y="101" textAnchor="middle" fontSize="27" fontWeight="900" fill="#49688f">ALEX & LUCIA’S CREATIVE CLASSROOM</text>
 <rect x="125" y="900" width="1670" height="135" rx="34" fill="#fff" fillOpacity=".96" stroke="#b7cde8" strokeWidth="5"/>
 <rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
-<text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'الکس':'لوسیا'}</text>
+<text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'Alex':'Lucia'}</text>
 <text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
-<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 02</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 03</text>
 </svg></AbsoluteFill>;
 };
