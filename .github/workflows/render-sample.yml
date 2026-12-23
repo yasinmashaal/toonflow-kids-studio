@@ -1,5 +1,5 @@
-name: Render ToonFlow Kids WordPress lesson
-# Episode 3: build the WordPress website lesson with Alex and Lucia
+name: Render ToonFlow Kids Website Design lesson
+# Episode 4: design beautiful website pages with Alex and Lucia
 on:
   push:
     branches: [main]
@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Welcome back, website explorers! In our last lesson, we planned and improved Sunny Garden. Today, we will build its pages with WordPress and make the whole site feel connected!" --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "First, choose a theme. A theme is a ready-made design that controls the look of your website. Pick one that suits a flower shop and is easy to read!" --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "Now let's customize the theme. We can choose friendly colors, clear fonts, and a layout that helps visitors find flowers, gifts, and store information!" --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "A website needs useful pages. Let's create Home, About Us, Our Flowers, and Contact. Each page has one job, so visitors can find what they need!" --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "Next, let's build the home page with blocks. Add a heading, a flower picture, a short welcome message, and a button that takes visitors to the shop!" --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "Now connect the pages with a menu. Put the most important links at the top, use simple names, and keep the menu short so it is easy to follow!" --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "WordPress can do even more with plugins. A plugin adds a feature, like a contact form or a photo gallery. Only install plugins we really need!" --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "Let's add a contact form. Ask for a name and email, explain what happens next, and test the form so messages can reach the Sunny Garden team!" --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "Before publishing, preview the whole website. Click every menu item and button, check the pictures, and read the words carefully. Fix anything confusing!" --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "Let's get ready to publish! Choose a clear website address, check the page titles, and make sure visitors know what Sunny Garden sells and where to find it!" --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "One final check: open the site on a phone, tablet, and computer. Make sure the menu works, text is readable, and buttons are easy to tap!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "Our WordPress website is taking shape! We chose a theme, built pages, connected a menu, and added useful features. Next time, we will take our website even further!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome back! Last time, we built the pages of Sunny Garden. Today, we will make each page look beautiful and easy to explore!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "A great page has a clear order. Make the most important message big, keep supporting details smaller, and help visitors know where to look first!" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "Start with a hero section. It is the first big area visitors see, with a welcoming headline, a lovely flower photo, and one helpful button!" --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "Under the hero, arrange sections in a helpful order. Introduce the shop, show popular flowers, and then share what makes Sunny Garden special!" --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "Show flowers in neat cards. Give each card a clear photo, a short name, and a simple detail so visitors can compare choices quickly!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Keep the design consistent. Reuse the same colors, button shapes, and heading styles across the pages so the whole website feels like one place!" --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "Choose easy-to-read fonts. Use just a few font sizes, make headings stand out, and leave enough space around every line of text!" --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "Give every section room to breathe. Align pictures and text, keep even gaps, and avoid squeezing too many things into one small space!" --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "Now improve the About page. Add a friendly story about the flower shop, a real team picture, and a short note about what you care about!" --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "Make the Contact page easy to use. Show the shop address, opening hours, phone number, and contact form in a clear, tidy layout!" --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "Add a clear call to action. Tell visitors exactly what to do next, like explore the flowers or send a message, and make the button easy to spot!" --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "Look at every page together. Check the headings, photos, spacing, and buttons. Sunny Garden now has a beautiful design ready for its next improvements!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
@@ -78,6 +78,6 @@ jobs:
           test -s out/wordpress-lesson-3min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-wordpress-lesson-3min
+          name: toonflow-episode4-website-design-3min
           path: out/wordpress-lesson-3min.mp4
           if-no-files-found: error
