@@ -1,5 +1,5 @@
 name: Render ToonFlow Kids Website Design lesson
-# Episode 7: build the Sunny Garden online store with WooCommerce
+# Episode 8: shopping cart, checkout, and customer orders
 on:
   push:
     branches: [main]
@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Today we are turning our flower website into an online shop, where visitors can explore beautiful flowers and learn how to order them!" --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "WordPress can become an online store with WooCommerce. It gives our website tools for products, prices, stock, and orders, all in one shop dashboard!" --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "First, open the WordPress dashboard, find Plugins, and add WooCommerce from the official plugin directory. Check the publisher and details before installing it!" --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "Now activate WooCommerce and follow its setup guide. We will enter the shop details carefully, choose the store location, and select the right currency!" --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "A store needs clear product groups. Let's create categories like Bouquets, Roses, Indoor Plants, and Gifts, so visitors can find the flowers they want!" --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "Let's add our first product! Choose Products, then Add New. Give this lovely Sunny Garden bouquet a clear name that tells shoppers what it is!" --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "Write a helpful product description. Explain the flower type, colors, size, and what makes the bouquet special. Clear details help shoppers make good choices!" --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "Next, add a regular price and, if needed, a sale price. Set the stock quantity accurately, so the shop knows how many bouquets are available!" --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "Choose a bright, clear product photo. Add it as the product image, and use a few extra pictures in the gallery to show different details!" --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "Let's check the product page. Is the name easy to understand? Is the price correct? Do the photo and description match the bouquet?" --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "Add a few more flowers, place each one in the right category, and check that every product has a useful photo, description, price, and stock number!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "Amazing! Sunny Garden now has an online product catalog. Next time, we will explore the shopping cart and learn how customers can place an order!" --write-media public/line12.mp3
+  edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our flower catalog is ready. Today we will learn how customers choose flowers, add them to a shopping cart, and prepare an order!" --write-media public/line1.mp3
+  edge-tts --voice en-US-AnaNeural --text "A shopping cart keeps the products a customer wants to buy in one place. It lets shoppers review their choices before they continue to checkout!" --write-media public/line2.mp3
+  edge-tts --voice en-US-GuyNeural --text "On a product page, the customer can choose a bouquet and select Add to Cart. The shop adds that item to the cart without losing the page!" --write-media public/line3.mp3
+  edge-tts --voice en-US-AnaNeural --text "A small cart icon can show how many items were added. When customers open it, they can see a quick summary of their shopping!" --write-media public/line4.mp3
+  edge-tts --voice en-US-GuyNeural --text "The full cart shows each product, its price, and quantity. Customers can change the number of bouquets or remove an item they no longer want!" --write-media public/line5.mp3
+  edge-tts --voice en-US-AnaNeural --text "Before checkout, the store needs clear delivery information. Customers enter their name, email, phone number, and the address where the flowers should arrive!" --write-media public/line6.mp3
+  edge-tts --voice en-US-GuyNeural --text "The checkout page brings the important order details together. Keep the form simple, label every field clearly, and ask only for information the shop needs!" --write-media public/line7.mp3
+  edge-tts --voice en-US-AnaNeural --text "Now choose a delivery option. The shop might offer standard delivery or faster delivery, and the customer should see the cost before placing the order!" --write-media public/line8.mp3
+  edge-tts --voice en-US-GuyNeural --text "Next comes payment. A store can offer trusted payment methods through a secure payment provider. Never ask customers to send card details in a message!" --write-media public/line9.mp3
+  edge-tts --voice en-US-AnaNeural --text "Let us check the order summary: products, quantities, delivery address, shipping cost, and the final total. Everything should be correct before payment!" --write-media public/line10.mp3
+  edge-tts --voice en-US-GuyNeural --text "When the customer confirms the order and completes payment, the store displays an order confirmation. The customer can receive an email with the order details!" --write-media public/line11.mp3
+  edge-tts --voice en-US-AnaNeural --text "Fantastic! Customers can now add flowers to the cart and complete an order. Next time, we will test our website on every device and improve its SEO and security!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
@@ -78,6 +78,6 @@ jobs:
           test -s out/wordpress-lesson-3min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-episode7-online-store-3min
+          name: toonflow-episode8-cart-checkout-3min
           path: out/wordpress-lesson-3min.mp4
           if-no-files-found: error
