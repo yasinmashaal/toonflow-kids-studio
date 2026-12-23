@@ -23,18 +23,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Hello, little stars! Welcome to our creative classroom. Today, Alex and Lucia are going to build a real website together!" --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "But first, what is a website? Imagine a special digital home on the internet. People can visit it to learn, explore, and find things!" --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "A website is made of pages, just like a book. The home page is the front door, and other pages tell visitors more stories!" --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "Our story project is a little garden shop called Sunny Garden. We want everyone to see our flowers, learn our story, and contact us!" --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "Now meet WordPress! WordPress is a website-building tool. Think of it as a big box of building blocks that helps us make our digital home!" --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "First, we choose a theme. A theme is like choosing the colors, decorations, and style for our rooms. Let us make it bright and friendly!" --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "Next, we add pages. We need Home, About Us, Our Flowers, and Contact. Each page has its own job and helps visitors find what they need!" --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "Look at these blocks! We can add a heading, a picture, some words, and a button. Then move them around to make our page beautiful!" --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "A menu is like a map inside our website. It helps visitors travel from Home to Flowers, About Us, and Contact without getting lost!" --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "WordPress can also use plugins. Plugins are little helpers that add new skills, like a contact form, a photo gallery, or a shop!" --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "Our website is nearly ready! We check every picture and button, read the words, and make sure it looks good on a phone and a computer!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "And now, we publish! Our Sunny Garden website has a home page, lovely pictures, helpful pages, and a way to say hello. We did it!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome back, creative stars! Last time, we built the Sunny Garden website. Today, we will make it clearer, prettier, and easier for everyone to use!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "Every great website starts with a plan. Who will visit our garden shop? What do they need to find? Let us make a simple visitor map!" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "The home page is the welcome mat. It should quickly tell visitors what Sunny Garden offers, and show them where to go next!" --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "A good headline is short and clear. Try: Beautiful flowers for brighter days. Then add one friendly sentence that explains our shop!" --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "Pictures tell stories! Choose bright flower photos that match the words. Keep them sharp, tidy, and the right size so pages load quickly!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Some visitors use screen readers. Add helpful alternative text to each important picture, like pink tulips in a sunny garden. Describe what matters!" --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "Now let us help people find our page. Give each page a clear title, use useful words naturally, and write a short description that explains the page!" --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "Our contact page needs a simple form. Ask only for what we need, like a name and an email, and tell visitors what happens after they press send!" --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "Let us test every button and menu link. Does each one go to the right page? Do pictures appear? Fix little mistakes before visitors find them!" --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "A safe website needs updates, strong passwords, and a backup. A backup is a spare copy, so we can restore our work if something goes wrong!" --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "Look on a phone, a tablet, and a computer. Make sure words are easy to read, buttons are easy to tap, and nothing spills off the screen!" --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "Sunny Garden is now easier to explore! Remember: plan for people, keep things clear, test your work, and keep it safe. See you in our next lesson!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
