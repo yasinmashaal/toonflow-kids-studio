@@ -55,7 +55,7 @@ jobs:
                   raise SystemExit(f"Dialogue line {i} is too long ({duration:.2f}s) for its caption window ({slot:.2f}s).")
               out=f"public/line{i}-timed.wav"
               subprocess.run(["ffmpeg","-y","-i",src,"-af",f"atempo={tempo:.5f},apad,atrim=duration={slot:.5f}","-ar","44100","-ac","2","-c:a","pcm_s16le",out],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-              concat.append(f"file '{out}'")
+              concat.append(f"file '{__import__("os").path.abspath(out)}'")
           with open("public/voices-timed.txt","w") as f:
               f.write("\n".join(concat)+"\n")
           subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i","public/voices-timed.txt","-c:a","libmp3lame","-b:a","192k","public/dialogue.mp3"],check=True)
