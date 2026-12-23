@@ -4,14 +4,14 @@ import { Character } from '../components/Character';
 
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const captions = [
-  { start: 0, end: 180, who: 'ALEX', text: 'Hello, little stars! Welcome to our classroom.' },
-  { start: 180, end: 430, who: 'ALEX', text: 'Today we will learn how to design a website.' },
-  { start: 430, end: 690, who: 'ALEX', text: 'A website is like a digital home. It needs a name and a welcoming front door.' },
-  { start: 690, end: 960, who: 'LUCIA', text: 'The logo tells everyone whose website this is. The menu helps visitors explore.' },
-  { start: 960, end: 1200, who: 'LUCIA', text: 'A bright banner says hello. Colorful cards show what the website offers.' },
-  { start: 1200, end: 1450, who: 'LUCIA', text: 'The contact section helps people get in touch. Let’s check every button!' },
-  { start: 1450, end: 1650, who: 'ALEX & LUCIA', text: 'Hooray! We designed a website together!' },
-  { start: 1650, end: 1800, who: 'ALEX & LUCIA', text: 'Keep learning, little stars!' },
+  { start: 0, end: 145, who: 'ALEX', text: 'Hello, little stars! Today, we will design a website together.' },
+  { start: 145, end: 280, who: 'LUCIA', text: 'A website is a digital home. What should we add first?' },
+  { start: 280, end: 440, who: 'ALEX', text: 'A name and a logo! They help visitors recognize our website.' },
+  { start: 440, end: 620, who: 'LUCIA', text: 'Next, a menu helps everyone find Home, About, Gallery, and Contact.' },
+  { start: 620, end: 790, who: 'ALEX', text: "A bright welcome banner says hello. Let's add a colorful picture!" },
+  { start: 790, end: 920, who: 'LUCIA', text: 'These cards share stories, pictures, and information.' },
+  { start: 920, end: 1080, who: 'ALEX', text: 'Finally, add contact details and test every button.' },
+  { start: 1080, end: 1800, who: 'LUCIA', text: 'We made a website! Great teamwork, Alex! Keep creating, little stars!' },
 ];
 
 const ScreenLesson: React.FC<{ stage: number; frame: number }> = ({ stage, frame }) => {
