@@ -1,5 +1,5 @@
 name: Render ToonFlow Kids Website Design lesson
-# Episode 6: choose and configure useful WordPress plugins with Alex and Lucia
+# Episode 7: build the Sunny Garden online store with WooCommerce
 on:
   push:
     branches: [main]
@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our website is growing. Today, we’ll discover WordPress plugins and learn how they add helpful features to a website!" --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "A plugin is a small tool that adds a new ability to WordPress. Think of it like adding a useful tool to a backpack, whenever your website needs it!" --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "Before choosing a plugin, check its rating, how often it is updated, whether it works with your WordPress version, and what other people say about it!" --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "In the dashboard, open Plugins and choose Add New. Search for the feature you need, read the details, and make sure you have selected the right plugin!" --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "When you are ready, select Install and then Activate. The plugin is now switched on, and its settings may appear in the dashboard menu!" --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "Some plugins need a little setup. Open their settings, follow the instructions, and choose only the options your website really needs. Keep things simple!" --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "A contact form plugin can send a message to the website owner. Check the notification email and send a test message to make sure it arrives!" --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "An SEO plugin can help you write a page title and a short search description. Make each one clear, useful, and related to what the page is about!" --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "A backup plugin can save a copy of your website. Choose a safe schedule, keep backups somewhere separate, and check that a backup was created successfully!" --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "A security plugin may help protect the login page and spot suspicious activity. Use a strong password too, and never install tools from unknown websites!" --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "Some caching plugins help pages load faster. After changing a page, clear the cache and check the website again. Before updates, make a fresh backup!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "Great work! Sunny Garden now has carefully chosen tools for its website. Remember: use only what you need, keep plugins updated, and back up first!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Today we are turning our flower website into an online shop, where visitors can explore beautiful flowers and learn how to order them!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "WordPress can become an online store with WooCommerce. It gives our website tools for products, prices, stock, and orders, all in one shop dashboard!" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "First, open the WordPress dashboard, find Plugins, and add WooCommerce from the official plugin directory. Check the publisher and details before installing it!" --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "Now activate WooCommerce and follow its setup guide. We will enter the shop details carefully, choose the store location, and select the right currency!" --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "A store needs clear product groups. Let's create categories like Bouquets, Roses, Indoor Plants, and Gifts, so visitors can find the flowers they want!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Let's add our first product! Choose Products, then Add New. Give this lovely Sunny Garden bouquet a clear name that tells shoppers what it is!" --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "Write a helpful product description. Explain the flower type, colors, size, and what makes the bouquet special. Clear details help shoppers make good choices!" --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "Next, add a regular price and, if needed, a sale price. Set the stock quantity accurately, so the shop knows how many bouquets are available!" --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "Choose a bright, clear product photo. Add it as the product image, and use a few extra pictures in the gallery to show different details!" --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "Let's check the product page. Is the name easy to understand? Is the price correct? Do the photo and description match the bouquet?" --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "Add a few more flowers, place each one in the right category, and check that every product has a useful photo, description, price, and stock number!" --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "Amazing! Sunny Garden now has an online product catalog. Next time, we will explore the shopping cart and learn how customers can place an order!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
@@ -78,6 +78,6 @@ jobs:
           test -s out/wordpress-lesson-3min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-episode6-wordpress-plugins-3min
+          name: toonflow-episode7-online-store-3min
           path: out/wordpress-lesson-3min.mp4
           if-no-files-found: error
