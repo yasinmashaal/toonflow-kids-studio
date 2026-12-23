@@ -64,7 +64,7 @@ const SceneArt:React.FC<{kind:number;f:number;accent:string}> = ({kind,f,accent}
 
 export const GoogleFlowAnimeShort:React.FC = () => {
  const f=useCurrentFrame(), idx=Math.min(17,Math.floor(f/300)), local=f%300, s=chapters[idx], [a,b,c]=s.bg;
- const opacity=interpolate(local,[0,18,278,300],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const opacity=interpolate(local,[0,18,278,300],[0.92,1,1,0.92],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const zoom=interpolate(local,[0,300],[1.06,1.14]);
  return <AbsoluteFill style={{background:a,fontFamily:'Arial,sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('flow-anime-audio.mp3')} volume={1}/>
