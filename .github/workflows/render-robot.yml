@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "src/scenes/RobotDiscoversRain.tsx"
+      - "src/scenes/ChatGPTExplainer.tsx"
+      - "public/chatgpt-narration.txt"
       - "src/Root.tsx"
       - "package.json"
       - ".github/workflows/render-robot.yml"
@@ -97,3 +99,56 @@ jobs:
           echo "Python: $(python3 --version 2>&1 || true)"
           echo "Workspace files:"
           find public voices out -maxdepth 2 -type f -printf '%p %s bytes\\n' 2>&1 || true
+
+
+  render-chatgpt:
+    if: contains(github.event.head_commit.message, 'ChatGPT')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install system and Python voice dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install piper-tts
+          mkdir -p public out voices
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o voices/en_US-lessac-medium.onnx
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o voices/en_US-lessac-medium.onnx.json
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Generate English narration
+        shell: bash
+        run: |
+          set -euxo pipefail
+          .venv/bin/piper --model voices/en_US-lessac-medium.onnx --config voices/en_US-lessac-medium.onnx.json --output_file public/chatgpt-narration.wav < public/chatgpt-narration.txt
+          test -s public/chatgpt-narration.wav
+      - name: Compose original cinematic music
+        shell: bash
+        run: |
+          set -euxo pipefail
+          ffmpeg -y -f lavfi -i "aevalsrc=0.024*sin(2*PI*82.41*t)+0.018*sin(2*PI*123.47*t)+0.022*sin(2*PI*164.81*t)+0.016*sin(2*PI*246.94*t)+0.013*sin(2*PI*329.63*t)+0.009*sin(2*PI*(392+1.5*sin(2*PI*0.06*t))*t):s=48000:d=160" -af "lowpass=f=1800,afade=t=in:st=0:d=5,afade=t=out:st=150:d=10" -c:a pcm_s16le public/chatgpt-ambient.wav
+          test -s public/chatgpt-ambient.wav
+      - name: Render ChatGPT explainer film
+        shell: bash
+        run: |
+          set -euxo pipefail
+          npx remotion render src/index.ts ChatGPTExplainer out/chatgpt-explained.mp4 --codec h264 --crf 18
+          test -s out/chatgpt-explained.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of json out/chatgpt-explained.mp4
+      - name: Upload ChatGPT explainer
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-explainer-film
+          path: out/chatgpt-explained.mp4
+          if-no-files-found: error
+          retention-days: 7
