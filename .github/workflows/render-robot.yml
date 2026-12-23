@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          ffmpeg -y -f lavfi -i "aevalsrc=0.11*sin(2*PI*110*t)+0.07*sin(2*PI*164.81*t)+0.05*sin(2*PI*220*t)+0.025*sin(2*PI*329.63*t):s=48000:d=40" -af "lowpass=f=900,afade=t=in:st=0:d=3,afade=t=out:st=35:d=5" -c:a pcm_s16le public/robot-ambient.wav
+          ffmpeg -y -f lavfi -i "aevalsrc=0.030*sin(2*PI*110*t)+0.024*sin(2*PI*164.81*t)+0.020*sin(2*PI*220*t)+0.016*sin(2*PI*261.63*t)+0.013*sin(2*PI*329.63*t)+0.009*sin(2*PI*392*t)+0.008*sin(2*PI*(440+2*sin(2*PI*0.08*t))*t):s=48000:d=40" -af "lowpass=f=1400,acompressor=threshold=0.08:ratio=2:attack=100:release=800,afade=t=in:st=0:d=4,afade=t=out:st=34:d=6" -c:a pcm_s16le public/robot-ambient.wav
           test -s public/robot-ambient.wav
 
       - name: Install project dependencies
