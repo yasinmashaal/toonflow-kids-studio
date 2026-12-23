@@ -1,0 +1,72 @@
+name: Render Dinosaur Adventure Film
+on:
+  push:
+    paths:
+      - "src/scenes/DinosaurAdventureFilm.tsx"
+      - "public/dinosaur-narration.txt"
+      - "src/Root.tsx"
+      - ".github/workflows/render-dinosaur-adventure.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: render-dinosaur-adventure
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install system and voice dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install piper-tts
+          mkdir -p public out voices
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o voices/en_US-lessac-medium.onnx
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o voices/en_US-lessac-medium.onnx.json
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Generate English narration
+        shell: bash
+        run: |
+          set -euxo pipefail
+          .venv/bin/piper --model voices/en_US-lessac-medium.onnx --config voices/en_US-lessac-medium.onnx.json --output_file public/dinosaur-narration.wav < public/dinosaur-narration.txt
+          test -s public/dinosaur-narration.wav
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/dinosaur-narration.wav
+      - name: Compose original cinematic ambient score
+        shell: bash
+        run: |
+          set -euxo pipefail
+          ffmpeg -y -f lavfi -i "aevalsrc=0.025*sin(2*PI*55*t)+0.018*sin(2*PI*82.41*t)+0.022*sin(2*PI*110*t)+0.018*sin(2*PI*164.81*t)+0.013*sin(2*PI*220*t)+0.009*sin(2*PI*(261.63+1.8*sin(2*PI*0.07*t))*t):s=48000:d=600" -af "lowpass=f=1800,acompressor=threshold=0.08:ratio=2:attack=120:release=900,afade=t=in:st=0:d=8,afade=t=out:st=585:d=15" -c:a pcm_s16le public/dinosaur-score.wav
+          test -s public/dinosaur-score.wav
+      - name: Render 10-minute cinematic adventure
+        shell: bash
+        run: |
+          set -euxo pipefail
+          npx remotion render src/index.ts DinosaurAdventureFilm out/the-secret-valley-of-dinosaurs.mp4 --codec h264 --crf 17 --pixel-format yuv420p
+          test -s out/the-secret-valley-of-dinosaurs.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json out/the-secret-valley-of-dinosaurs.mp4
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-secret-valley-of-dinosaurs
+          path: out/the-secret-valley-of-dinosaurs.mp4
+          if-no-files-found: error
+          retention-days: 7
+      - name: Print diagnostics on failure
+        if: failure()
+        run: |
+          echo "Node: $(node --version 2>&1 || true)"
+          echo "Python: $(python3 --version 2>&1 || true)"
+          find public out voices -maxdepth 2 -type f -printf '%p %s bytes\n' 2>&1 || true
