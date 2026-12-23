@@ -3,7 +3,17 @@ name: Render ToonFlow Kids Website Design lesson
 on:
   push:
     branches: [main]
+    paths:
+      - "src/scenes/BrushingTeethSample.tsx"
+      - "src/components/Character.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - ".github/workflows/render-sample.yml"
+      - "assets/**"
   workflow_dispatch:
+concurrency:
+  group: toonflow-sample-render
+  cancel-in-progress: true
 jobs:
   render:
     runs-on: ubuntu-latest
