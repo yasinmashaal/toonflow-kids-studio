@@ -1,0 +1,17 @@
+Hello! I am your AI guide to ChatGPT. You may have seen my name on a phone, a laptop, or a screen. But what exactly am I?
+
+ChatGPT is an artificial intelligence assistant created by OpenAI. You can talk with it in everyday language. Ask a question, explore an idea, learn a difficult topic, or work through a problem. It is designed to understand the context of a conversation and respond in a useful way. It can still make mistakes, so important information should be checked.
+
+The story began before the ChatGPT app. Researchers at OpenAI developed a family of language models called GPT. GPT stands for Generative Pre-trained Transformer. These models learned patterns in language and became better at generating and understanding text.
+
+On November thirtieth, twenty twenty-two, ChatGPT was introduced to the public as a research preview, powered by GPT three point five. People could simply type a message and have a conversation. In March twenty twenty-three, GPT four brought stronger reasoning and broader capabilities. In May twenty twenty-four, GPT four o made interaction more naturally multimodal, bringing text, images, and audio closer together.
+
+Since then, ChatGPT has continued to evolve. Today, depending on the model, plan, settings, and region, it can help write and rewrite, translate, explain, brainstorm, and tutor. It can analyze uploaded documents, spreadsheets, and images. It can help understand data, create charts, and work with code. It can generate and edit images, and voice conversations can make interaction feel more natural.
+
+When web search is available, it can look for current information and provide sources. Deep research can investigate a topic across many sources. Some experiences can use tools, connected apps, or agent-like workflows to help complete multi-step tasks, while keeping important actions under user control.
+
+Think of this screen as a creative workspace. One moment, ChatGPT can help plan a lesson. The next, it can draft a presentation, explain a line of code, summarize a file, or help shape a new idea. It is not magic, and it does not know everything. It works best when you give it clear goals, useful context, and check the results.
+
+And what comes next? AI assistants may become more capable at understanding different kinds of information, collaborating across tools, and helping with longer projects. Future systems could become more personal, more accessible, and more helpful in everyday life. But the exact features and timing are not guaranteed.
+
+I am ChatGPT: a tool for thinking, creating, learning, and getting things done. The most interesting part is not just what I can do. It is what you can imagine doing with me.
