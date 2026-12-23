@@ -2,112 +2,169 @@ import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 
 const shots = [
-  { place: 'APARTMENT • WIDE ESTABLISHING', camera: '0 0 1080 1920', location: 0 },
-  { place: 'LIVING ROOM • LOW ANGLE', camera: '0 280 1080 1500', location: 0 },
-  { place: 'WINDOW • EXTREME CLOSE-UP', camera: '520 250 520 850', location: 0 },
-  { place: 'ROBOT • OVER THE SHOULDER', camera: '280 380 720 1280', location: 0 },
-  { place: 'COFFEE TABLE • INSERT', camera: '560 1120 480 700', location: 0 },
-  { place: 'BALCONY • SIDE PROFILE', camera: '0 120 1080 1600', location: 1 },
-  { place: 'BALCONY • LOOKING OUT', camera: '0 0 1080 1500', location: 1 },
-  { place: 'STAIRWELL • HIGH ANGLE', camera: '80 180 900 1500', location: 2 },
-  { place: 'BUILDING ENTRANCE • TRACKING', camera: '0 350 1080 1500', location: 3 },
-  { place: 'RAINY STREET • WIDE', camera: '0 0 1080 1920', location: 3 },
-  { place: 'STREET • PUDDLE REFLECTION', camera: '250 950 700 850', location: 3 },
-  { place: 'ROOFTOP • SILHOUETTE', camera: '0 120 1080 1650', location: 4 },
-  { place: 'CITY SKYLINE • CLOSE DETAIL', camera: '350 180 650 1050', location: 4 },
-  { place: 'WINDOW • EMOTIONAL CLOSE-UP', camera: '300 220 650 1150', location: 0 },
-  { place: 'APARTMENT • FINAL WIDE', camera: '0 0 1080 1920', location: 0 }
+  { place: 'MOONLIT CITY • ESTABLISHING', box: [0,0,1080,1920], scene: 'room' },
+  { place: 'WARM LIVING ROOM • SLOW PUSH IN', box: [40,300,1000,1450], scene: 'room' },
+  { place: 'OUTSIDE THE GLASS • ROBOT IN SILHOUETTE', box: [430,230,620,930], scene: 'outside' },
+  { place: 'ROBOT POV • RAIN AND SNOW ON GLASS', box: [270,300,760,1050], scene: 'window' },
+  { place: 'FIREPLACE • AMBER FLAME DETAIL', box: [0,1050,720,780], scene: 'fire' },
+  { place: 'COFFEE • STEAM IN FIRELIGHT', box: [540,1080,500,700], scene: 'coffee' },
+  { place: 'ROBOT • HAND MEETS THE WINDOW', box: [260,260,760,1150], scene: 'robot' },
+  { place: 'MOONLIGHT • SNOW ON THE BALCONY', box: [0,0,1080,1550], scene: 'balcony' },
+  { place: 'CITY STREET • CAR LIGHTS THROUGH THE STORM', box: [0,260,1080,1500], scene: 'street' },
+  { place: 'PASSING CAR • WET ASPHALT REFLECTION', box: [120,900,900,850], scene: 'car' },
+  { place: 'PUDDLE • MOON AND NEON REFLECTION', box: [220,1050,680,720], scene: 'puddle' },
+  { place: 'ROOFTOPS • WIDE WINTER CITY', box: [0,100,1080,1600], scene: 'city' },
+  { place: 'ROBOT FROM OUTSIDE • THROUGH THE WINDOW', box: [120,200,840,1200], scene: 'outside' },
+  { place: 'A QUIET MOMENT • EYE REFLECTION', box: [390,420,430,700], scene: 'eye' },
+  { place: 'HOME • FIRELIGHT AND MOONLIGHT', box: [0,0,1080,1920], scene: 'room' }
 ];
 
-const Robot: React.FC<{ frame: number; reach: boolean }> = ({ frame, reach }) => {
-  const blink = Math.floor(frame / 95) % 7 === 0 && frame % 95 < 5;
-  const arm = reach ? interpolate(frame % 240, [0, 120, 240], [0, -38, -18]) : 0;
-  return <g transform="translate(560 930)">
-    <ellipse cx="0" cy="480" rx="230" ry="38" fill="#071525" opacity=".28"/>
-    <path d="M-125 180 Q-150 270 -135 430 L-105 490 L-35 490 L-15 290 L15 290 L35 490 L110 490 L135 430 Q150 270 125 180Z" fill="url(#porcelain)" stroke="#718493" strokeWidth="12"/>
-    <path d="M-125 205 L-185 370 L-145 390 L-70 260 M125 205 L185 350 L145 370 L75 260" fill="none" stroke="url(#steel)" strokeWidth="48" strokeLinecap="round"/>
-    <path d={`M125 205 L185 ${330+arm} L255 ${280+arm}`} fill="none" stroke="#c8d2d9" strokeWidth="46" strokeLinecap="round"/>
-    <circle cx="185" cy={330+arm} r="25" fill="#596b7b"/><circle cx="255" cy={280+arm} r="19" fill="#dce4e9" stroke="#718493" strokeWidth="8"/>
-    <rect x="-155" y="-35" width="310" height="245" rx="110" fill="url(#porcelain)" stroke="#718493" strokeWidth="13"/>
-    <rect x="-122" y="12" width="244" height="148" rx="70" fill="#152638"/>
-    <ellipse cx="0" cy="84" rx="78" ry={blink?8:62} fill="url(#lensGlow)" opacity=".65"/>
-    <ellipse cx="0" cy="84" rx="48" ry={blink?5:34} fill="#28d9ef" opacity=".95"/>
-    <ellipse cx="0" cy="84" rx="19" ry={blink?3:17} fill="#d8fbff"/>
-    <path d="M-65 -20 Q0 -65 65 -20" fill="none" stroke="#fff" strokeWidth="8" opacity=".8"/>
-    <circle cx="-105" cy="80" r="13" fill="#43586b"/><circle cx="105" cy="80" r="13" fill="#43586b"/>
-    <rect x="-48" y="205" width="96" height="40" rx="18" fill="#667a89"/>
-    <path d="M-95 495 L-125 545 L-30 545 L-15 495 M95 495 L125 545 L30 545 L15 495" fill="#667a89"/>
-  </g>;
+const Robot: React.FC<{ frame:number; x?:number; y?:number; scale?:number; reach?:boolean }> = ({frame,x=560,y=990,scale=1,reach=false}) => {
+ const blink = frame%173<5;
+ const arm = reach ? Math.sin(frame/34)*18-28 : 0;
+ return <g transform={`translate(${x} ${y}) scale(${scale})`}>
+  <ellipse cx="0" cy="505" rx="190" ry="27" fill="#030b14" opacity=".55"/>
+  <path d="M-112 175 Q-145 270 -120 430 L-86 490 L-25 490 L-12 285 L12 285 L25 490 L88 490 L120 430 Q145 270 112 175Z" fill="url(#ceramic)" stroke="#8195a5" strokeWidth="10"/>
+  <path d="M-108 205 L-172 360 L-142 382 L-65 250 M108 205 L166 350 L140 375 L65 250" fill="none" stroke="url(#metal)" strokeWidth="39" strokeLinecap="round"/>
+  <path d={`M108 205 L158 ${320+arm} L218 ${280+arm}`} fill="none" stroke="#dce6eb" strokeWidth="37" strokeLinecap="round"/>
+  <circle cx="158" cy={320+arm} r="23" fill="#455b6e" stroke="#aebdc8" strokeWidth="7"/>
+  <rect x="-140" y="-35" width="280" height="230" rx="100" fill="url(#ceramic)" stroke="#8397a7" strokeWidth="11"/>
+  <rect x="-112" y="12" width="224" height="142" rx="64" fill="#0b2031"/>
+  <ellipse cx="0" cy="83" rx="85" ry="72" fill="url(#cyanGlow)" opacity=".55"/>
+  <ellipse cx="0" cy="83" rx="43" ry={blink?4:31} fill="#32dff5"/>
+  <ellipse cx="0" cy="83" rx="15" ry={blink?2:13} fill="#eaffff"/>
+  <path d="M-58 -20 Q0 -58 58 -20" stroke="#fff" strokeWidth="7" fill="none" opacity=".7"/>
+  <circle cx="-94" cy="82" r="11" fill="#506779"/><circle cx="94" cy="82" r="11" fill="#506779"/>
+  <rect x="-43" y="194" width="86" height="34" rx="15" fill="#526a7c"/>
+ </g>;
 };
 
-const City: React.FC<{ frame: number }> = ({frame}) => <g>
-  <rect width="1080" height="1920" fill="url(#sky)"/>
-  {Array.from({length:18},(_,i)=><g key={i}>
-    <rect x={i*66-15} y={650+(i%5)*62} width="58" height={650-(i%5)*35} fill={i%2?'#172d43':'#203a53'}/>
-    {Array.from({length:5},(_,j)=><rect key={j} x={i*66-3} y={700+(i%5)*62+j*48} width="10" height="18" fill="#ffc477" opacity={.22+((i+j)%3)*.13}/>)}
-  </g>)}
-  <path d="M0 1280 Q260 1190 520 1280 T1080 1260 V1920 H0Z" fill="#101d2b"/>
-  {Array.from({length:40},(_,i)=><path key={i} d={`M${(i*173+frame*1.6)%1080} ${(i*127+frame*7)%1500} l-13 35`} stroke="#c4e7fb" strokeWidth="3" opacity=".42"/>)}
+const City:React.FC<{f:number}> = ({f}) => <g>
+ <rect width="1080" height="1920" fill="url(#nightSky)"/>
+ <circle cx="850" cy="300" r="158" fill="#e6f0ff" opacity=".13" filter="url(#soft)"/>
+ <circle cx="850" cy="300" r="91" fill="#f3f0df"/>
+ <circle cx="885" cy="272" r="88" fill="#172c48"/>
+ {Array.from({length:24},(_,i)=><g key={i}>
+  <path d={`M${i*48-15} 1080 V${500+(i%6)*75} l28 -34 l28 34 V1080Z`} fill={i%2?'#142b43':'#1b3853'}/>
+  {Array.from({length:7},(_,j)=><rect key={j} x={i*48+3} y={560+(i%6)*75+j*53} width="12" height="23" rx="2" fill={['#ffd18a','#7ad9ef','#ffb46e'][(i+j)%3]} opacity={.35+((i+j)%4)*.12}/>)}
+ </g>)}
+ <path d="M0 1080 Q250 1000 500 1090 T1080 1040 V1920 H0Z" fill="#101d2e"/>
+ {Array.from({length:24},(_,i)=><g key={i} opacity=".7"><path d={`M${(i*97+f*2)%1200-60} 1250 l-10 48`} stroke="#bfe7ff" strokeWidth="3"/><path d={`M${(i*131+f*1.3)%1200-60} 1400 l-7 32`} stroke="#f4fbff" strokeWidth="2"/></g>)}
+ <Car x={140+((f*1.5)%820)} y={1510} scale={.85} color="#b8d5e8" light/>
+ <Car x={790-((f*1.1)%600)} y={1640} scale={1.05} color="#9d3945" light/>
 </g>;
 
-export const RobotDiscoversRain: React.FC = () => {
-  const f = useCurrentFrame();
-  const shotIndex = Math.min(14, Math.floor(f / 80));
-  const shot = shots[shotIndex];
-  const local = f % 80;
-  const fade = interpolate(local,[0,8,72,80],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const rain = Array.from({length:48},(_,i)=>({x:(i*173+f*1.6)%1080,y:(i*127+f*7)%1500}));
-  return <AbsoluteFill style={{backgroundColor:'#091827',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
-    <Audio src={staticFile('robot-narration.wav')} volume={1}/>
-    <svg width="100%" height="100%" viewBox={shot.camera} preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#091a30"/><stop offset=".48" stopColor="#294765"/><stop offset="1" stopColor="#70849a"/></linearGradient>
-        <linearGradient id="porcelain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff"/><stop offset=".32" stopColor="#dce5eb"/><stop offset=".7" stopColor="#aab9c5"/><stop offset="1" stopColor="#f4f6f7"/></linearGradient>
-        <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#394d60"/><stop offset=".28" stopColor="#d9e3e9"/><stop offset=".52" stopColor="#8295a4"/><stop offset=".78" stopColor="#eef3f6"/><stop offset="1" stopColor="#53697b"/></linearGradient>
-        <radialGradient id="lensGlow"><stop offset="0" stopColor="#e4ffff"/><stop offset=".25" stopColor="#54edff"/><stop offset=".65" stopColor="#12aeca" stopOpacity=".9"/><stop offset="1" stopColor="#12aeca" stopOpacity="0"/></radialGradient>
-        <linearGradient id="lamp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffc477" stopOpacity=".65"/><stop offset="1" stopColor="#ffc477" stopOpacity="0"/></linearGradient>
-        <filter id="blur"><feGaussianBlur stdDeviation="25"/></filter>
-        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>
-      </defs>
-      {shot.location===3 || shot.location===4 ? <City frame={f}/> : <rect width="1080" height="1920" fill="#101d2b"/>}
-      {shot.location===0 && <>
-        <rect x="70" y="180" width="940" height="1120" rx="34" fill="#25394b" stroke="#667e91" strokeWidth="18"/>
-        <rect x="100" y="210" width="880" height="1060" rx="18" fill="url(#sky)"/>
-        <path d="M100 900 Q300 760 460 900 T980 850 V1270 H100Z" fill="#182c40"/>
-        {Array.from({length:16},(_,i)=><g key={i}><rect x={120+i*55} y={870+(i%4)*48} width="30" height={360-(i%4)*45} fill="#213a52"/><rect x={126+i*55} y={910+(i%4)*48} width="8" height="22" fill="#ffc477" opacity=".65"/></g>)}
-        <rect x="520" y="210" width="16" height="1060" fill="#6c8293"/><rect x="100" y="740" width="880" height="15" fill="#6c8293"/>
-        <rect x="0" y="1300" width="1080" height="620" fill="#172333"/>
-        <ellipse cx="330" cy="1640" rx="280" ry="80" fill="url(#lamp)"/>
-        <path d="M185 1190 Q250 1100 315 1190Z" fill="#ffc477"/>
-        <g transform="translate(760 1500)"><ellipse cx="0" cy="130" rx="110" ry="22" fill="#050d16" opacity=".5"/><path d="M-65 0 H65 L50 110 Q0 145 -50 110Z" fill="#e9e5dd" stroke="#aab4bd" strokeWidth="8"/><path d="M65 20 Q140 5 120 75 Q110 115 52 95" fill="none" stroke="#e9e5dd" strokeWidth="18"/><path d="M-20 -15 Q-55 -70 -15 -105 M15 -15 Q-15 -85 28 -125" fill="none" stroke="#fff" strokeWidth="7" opacity=".55"/></g>
-      </>}
-      {shot.location===1 && <>
-        <rect width="1080" height="1920" fill="url(#sky)"/>
-        <rect x="0" y="1180" width="1080" height="740" fill="#24394b"/>
-        <path d="M80 0 V1920 M1000 0 V1920" stroke="#b7c8d5" strokeWidth="28"/>
-        <path d="M80 1180 L1000 1180" stroke="#d7e1e8" strokeWidth="24"/>
-        <path d="M120 1240 L960 1240" stroke="#536f85" strokeWidth="18"/>
-        {rain.map((p,i)=><path key={i} d={`M${p.x} ${p.y} l-13 35`} stroke="#c4e7fb" strokeWidth="3" opacity=".45"/>)}
-        <Robot frame={f} reach={true}/>
-      </>}
-      {shot.location===2 && <>
-        <rect width="1080" height="1920" fill="#182638"/>
-        {Array.from({length:9},(_,i)=><g key={i}><path d={`M0 ${i*220+120} H1080`} stroke="#536b7d" strokeWidth="14"/><path d={`M160 ${i*220+120} L390 ${i*220-80}`} stroke="#344b60" strokeWidth="22"/></g>)}
-        <rect x="700" y="120" width="250" height="1500" fill="#243d52"/><Robot frame={f} reach={false}/>
-      </>}
-      {(shot.location===3 || shot.location===4) && <>
-        <path d="M0 1510 L1080 1430 V1920 H0Z" fill="#111b27"/>
-        <path d="M0 1600 Q250 1530 520 1610 T1080 1570" fill="none" stroke="#91b9d1" strokeWidth="8" opacity=".45"/>
-        {shot.location===4 && <path d="M0 1150 H1080 M150 1150 V1920 M930 1150 V1920" stroke="#8098a9" strokeWidth="18" opacity=".7"/>}
-        <Robot frame={f} reach={shot.location===4}/>
-      </>}
-      {shot.location===0 && <Robot frame={f} reach={shotIndex>=2}/>}
-      {rain.map((p,i)=><path key={i} d={`M${p.x} ${p.y} l-13 35`} stroke="#c4e7fb" strokeWidth="3" opacity=".32"/>)}
-      <rect width="1080" height="1920" filter="url(#grain)" opacity=".16" pointerEvents="none"/>
-      <rect x="38" y="42" width="1004" height="72" rx="20" fill="#07121f" opacity=".5"/>
-      <text x="540" y="88" textAnchor="middle" fill="#e8f3fb" fontSize="24" letterSpacing="4">{shot.place}</text>
-      <rect x="80" y="1790" width="920" height="82" rx="22" fill="#07121f" opacity=".65"/>
-      <text x="540" y="1843" textAnchor="middle" fill="#f3f6fa" fontSize="27" opacity={fade}>THE ROBOT WHO DISCOVERED RAIN</text>
-    </svg>
-  </AbsoluteFill>;
+const Car:React.FC<{x:number;y:number;scale:number;color:string;light?:boolean}> = ({x,y,scale,color,light}) => <g transform={`translate(${x} ${y}) scale(${scale})`}>
+ <ellipse cx="0" cy="70" rx="170" ry="24" fill="#06101b" opacity=".8"/>
+ <path d="M-145 12 L-105 -48 Q-80 -85 -25 -88 H60 Q100 -82 128 -32 L155 10 Q170 20 165 54 H-160 Q-175 35 -145 12Z" fill={color} stroke="#d2e0e9" strokeWidth="5"/>
+ <path d="M-82 -48 Q-62 -72 -25 -72 H53 Q83 -70 105 -30 H-103Z" fill="#19384e" stroke="#9bc5db" strokeWidth="4"/>
+ <circle cx="-98" cy="55" r="29" fill="#101923" stroke="#a8bac7" strokeWidth="8"/><circle cx="105" cy="55" r="29" fill="#101923" stroke="#a8bac7" strokeWidth="8"/>
+ <path d="M140 5 l30 10 v20 h-28Z" fill={light?'#fff2bb':'#ff5362'} filter="url(#glow)"/>
+ <path d="M-145 5 l-30 10 v20 h28Z" fill="#ff5864"/>
+</g>;
+
+const Weather:React.FC<{f:number; amount?:number}> = ({f,amount=85}) => <g>
+ {Array.from({length:amount},(_,i)=>{
+  const x=(i*137+f*(i%2?1.1:.48))%1120-20;
+  const y=(i*89+f*(i%3?5.5:2.2))%1940;
+  const snow=i%4===0;
+  return snow ? <circle key={i} cx={x} cy={y} r={2+(i%3)} fill="#f5fbff" opacity=".82"/> :
+   <path key={i} d={`M${x} ${y} l-9 29`} stroke="#c5e9ff" strokeWidth={i%3===0?3:2} opacity=".54"/>;
+ })}
+</g>;
+
+const LivingRoom:React.FC<{f:number}> = ({f}) => <g>
+ <rect width="1080" height="1920" fill="url(#wall)"/>
+ <path d="M0 1390 H1080 V1920 H0Z" fill="#342b2a"/>
+ <path d="M0 1420 Q540 1320 1080 1420 V1920 H0Z" fill="#49352f"/>
+ <ellipse cx="535" cy="1650" rx="460" ry="140" fill="#9a6250" opacity=".17"/>
+ {/* window and moonlit winter view */}
+ <rect x="90" y="170" width="900" height="1040" rx="18" fill="#152c44" stroke="#70594c" strokeWidth="34"/>
+ <rect x="125" y="205" width="830" height="970" fill="url(#nightSky)"/>
+ <City f={f}/>
+ <rect x="530" y="205" width="17" height="970" fill="#8a7567"/><rect x="125" y="700" width="830" height="18" fill="#8a7567"/>
+ <Weather f={f} amount={95}/>
+ {/* sofa */}
+ <path d="M115 1290 Q115 1190 235 1190 H835 Q960 1190 965 1300 L940 1510 H140Z" fill="#74534a" stroke="#b1846b" strokeWidth="16"/>
+ <rect x="155" y="1220" width="770" height="220" rx="70" fill="#9b7160"/>
+ <path d="M540 1240 V1420 M165 1320 H920" stroke="#704c43" strokeWidth="12" opacity=".7"/>
+ <rect x="195" y="1225" width="210" height="125" rx="36" fill="#c18d70" transform="rotate(-8 195 1225)"/>
+ <rect x="675" y="1225" width="205" height="130" rx="36" fill="#536b78" transform="rotate(8 675 1225)"/>
+ {/* fireplace */}
+ <rect x="55" y="1500" width="300" height="320" rx="12" fill="#4a3732" stroke="#b58a6b" strokeWidth="18"/>
+ <rect x="90" y="1540" width="230" height="245" fill="#101b25"/>
+ <path d="M140 1765 Q100 1660 180 1580 Q190 1660 230 1620 Q290 1690 255 1765Z" fill="#ff8b38" filter="url(#glow)"/>
+ <path d="M175 1765 Q150 1690 210 1640 Q210 1710 245 1765Z" fill="#ffe2a0"/>
+ {/* TV */}
+ <rect x="745" y="1490" width="280" height="175" rx="16" fill="#080f18" stroke="#6d625a" strokeWidth="15"/>
+ <rect x="765" y="1510" width="240" height="135" rx="6" fill="#142d43"/>
+ <path d="M820 1595 Q880 1530 950 1595" stroke="#68b8d5" strokeWidth="5" fill="none" opacity=".5"/>
+ <rect x="865" y="1665" width="45" height="42" fill="#65554a"/>
+ {/* lamp */}
+ <path d="M440 1110 V1370" stroke="#493b35" strokeWidth="18"/><path d="M370 1125 Q440 1000 510 1125Z" fill="#e6b77d"/><ellipse cx="440" cy="1160" rx="140" ry="170" fill="#ffc77d" opacity=".12" filter="url(#soft)"/>
+ {/* side table and coffee */}
+ <rect x="420" y="1570" width="240" height="26" rx="12" fill="#95694f"/><path d="M450 1595 V1745 M630 1595 V1745" stroke="#65483a" strokeWidth="15"/>
+ <g transform="translate(550 1510)"><path d="M-38 0 H38 L30 62 Q0 83 -30 62Z" fill="#f0e5d7" stroke="#b6a99b" strokeWidth="5"/><path d="M38 10 Q85 0 75 37 Q68 57 34 50" fill="none" stroke="#f0e5d7" strokeWidth="10"/><path d="M-12 -10 Q-40 -60 -5 -85 M10 -10 Q-5 -54 25 -90" stroke="#fff" strokeWidth="5" opacity=".7" fill="none"/></g>
+ <Robot frame={f} x={555} y={1100} scale={.73} reach={true}/>
+</g>;
+
+export const RobotDiscoversRain:React.FC = () => {
+ const f=useCurrentFrame();
+ const index=Math.min(14,Math.floor(f/80));
+ const shot=shots[index];
+ const local=f%80;
+ const fade=interpolate(local,[0,8,72,80],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const [x,y,w,h]=shot.box;
+ const zoom=1+0.035*Math.sin((local/80)*Math.PI);
+ const vw=w/zoom, vh=h/zoom;
+ const vx=x+(w-vw)/2, vy=y+(h-vh)/2;
+ return <AbsoluteFill style={{backgroundColor:'#071321',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
+  <Audio src={staticFile('robot-narration.wav')} volume={1}/>
+  <svg width="100%" height="100%" viewBox={`${vx} ${vy} ${vw} ${vh}`} preserveAspectRatio="xMidYMid slice">
+   <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#08182d"/><stop offset=".58" stopColor="#233e5b"/><stop offset="1" stopColor="#536a80"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#302c35"/><stop offset=".55" stopColor="#57443e"/><stop offset="1" stopColor="#1c2936"/></linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff"/><stop offset=".5" stopColor="#d7e1e8"/><stop offset="1" stopColor="#899eae"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#33495d"/><stop offset=".5" stopColor="#e5edf2"/><stop offset="1" stopColor="#536b7d"/></linearGradient>
+    <radialGradient id="cyanGlow"><stop offset="0" stopColor="#f1ffff"/><stop offset=".3" stopColor="#5cecff"/><stop offset="1" stopColor="#00b8e4" stopOpacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+   </defs>
+   {shot.scene==='room' && <LivingRoom f={f}/>}
+   {shot.scene==='outside' && <g>
+    <City f={f}/>
+    <rect x="85" y="180" width="910" height="1260" fill="#182d42" stroke="#b4a08b" strokeWidth="30"/>
+    <rect x="120" y="215" width="840" height="1190" fill="#0c1d30" opacity=".35"/>
+    <rect x="535" y="215" width="15" height="1190" fill="#b9a58f"/><rect x="120" y="800" width="840" height="16" fill="#b9a58f"/>
+    <Robot frame={f} x={555} y={1010} scale={.7}/>
+    <Weather f={f} amount={90}/>
+    <path d="M120 210 Q260 470 120 760 M960 220 Q820 500 960 780" stroke="#d8f0ff" strokeWidth="9" opacity=".16" fill="none"/>
+   </g>}
+   {shot.scene==='window' && <g>
+    <rect width="1080" height="1920" fill="url(#nightSky)"/><City f={f}/>
+    <Weather f={f} amount={120}/>
+    {Array.from({length:13},(_,i)=><path key={i} d={`M${100+i*72} 250 q-18 130 10 230 q-20 100 8 190`} stroke="#c7edff" strokeWidth="5" opacity=".28" fill="none"/>)}
+    <circle cx="780" cy="420" r="190" fill="#d7efff" opacity=".07" filter="url(#soft)"/>
+   </g>}
+   {shot.scene==='fire' && <g><rect width="1080" height="1920" fill="#2b2223"/><rect x="130" y="380" width="820" height="1150" fill="#44322c" stroke="#b48b6d" strokeWidth="30"/><rect x="200" y="470" width="680" height="970" fill="#0b1118"/><path d="M360 1430 Q220 1040 470 730 Q480 1050 620 920 Q810 1180 700 1430Z" fill="#ff7b32" filter="url(#glow)"/><path d="M470 1430 Q390 1150 560 980 Q570 1210 680 1430Z" fill="#ffe6a3"/><Robot frame={f} x={800} y={1200} scale={.45}/></g>}
+   {shot.scene==='coffee' && <g><rect width="1080" height="1920" fill="#30231f"/><ellipse cx="550" cy="1500" rx="420" ry="170" fill="#b47b50" opacity=".25"/><path d="M330 1280 H760 L710 1660 Q550 1770 380 1660Z" fill="#eee5d9" stroke="#b5a99d" strokeWidth="18"/><path d="M760 1330 Q1020 1280 940 1510 Q900 1650 735 1580" fill="none" stroke="#eee5d9" strokeWidth="36"/><ellipse cx="550" cy="1280" rx="215" ry="48" fill="#4b2e22"/><path d="M470 1250 Q390 1050 510 920 M590 1250 Q540 1030 670 900" stroke="#fff" strokeWidth="12" opacity=".55" fill="none"/><circle cx="550" cy="1420" r="330" fill="#ffb66c" opacity=".08" filter="url(#soft)"/></g>}
+   {shot.scene==='robot' && <g><LivingRoom f={f}/><Robot frame={f} x={555} y={1080} scale={1.05} reach/></g>}
+   {shot.scene==='balcony' && <g><City f={f}/><rect x="0" y="1320" width="1080" height="600" fill="#253747"/><path d="M70 0 V1920 M1010 0 V1920" stroke="#a8bac8" strokeWidth="24"/><Weather f={f} amount={140}/><Robot frame={f} x={560} y={1150} scale={.72}/></g>}
+   {['street','car','puddle','city'].includes(shot.scene) && <g>
+    <City f={f}/>
+    <path d="M0 1420 Q540 1320 1080 1420 V1920 H0Z" fill="#101925"/>
+    <path d="M0 1600 Q260 1530 540 1610 T1080 1570" stroke="#7ab5d2" strokeWidth="12" fill="none" opacity=".45"/>
+    <Car x={100+((f*2)%760)} y={1500} scale={shot.scene==='car'?1.5:1} color="#b6c8d6" light/>
+    <Car x={800-((f*1.3)%650)} y={1680} scale={.85} color="#812f3d" light/>
+    <Weather f={f} amount={100}/>
+    {shot.scene==='puddle' && <g><ellipse cx="540" cy="1660" rx="400" ry="105" fill="#314e68" opacity=".85"/><ellipse cx="540" cy="1660" rx="300" ry="50" fill="#e9c47d" opacity=".22"/><circle cx="540" cy="1635" r="32" fill="#e8f4ff" opacity=".6"/></g>}
+   </g>}
+   {shot.scene==='eye' && <g><rect width="1080" height="1920" fill="#091a2b"/><Robot frame={f} x={560} y={950} scale={1.7}/><circle cx="560" cy="1090" r="110" fill="#d8f3ff" opacity=".08" filter="url(#soft)"/><path d="M0 420 Q540 280 1080 420" stroke="#b6dfff" strokeWidth="5" opacity=".2" fill="none"/></g>}
+   <rect x="30" y="38" width="1020" height="74" rx="18" fill="#06111e" opacity=".62"/>
+   <text x="540" y="86" textAnchor="middle" fill="#f1f7fb" fontSize="22" letterSpacing="3">{shot.place}</text>
+   <rect x="90" y="1800" width="900" height="66" rx="18" fill="#06111e" opacity=".55"/>
+   <text x="540" y="1843" textAnchor="middle" fill="#f4f7fb" fontSize="25" opacity={fade}>THE ROBOT WHO DISCOVERED RAIN</text>
+   <rect width="1080" height="1920" fill="#c9d8e5" opacity=".035" pointerEvents="none"/>
+  </svg>
+ </AbsoluteFill>;
 };
