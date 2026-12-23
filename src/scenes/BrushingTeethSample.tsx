@@ -2,133 +2,130 @@ import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Character } from '../components/Character';
 
-const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
-const captions = [
-  { start: 0, end: 145, who: 'ALEX', text: 'Hello, little stars! Today, we will design a website together.' },
-  { start: 145, end: 280, who: 'LUCIA', text: 'A website is a digital home. What should we add first?' },
-  { start: 280, end: 440, who: 'ALEX', text: 'A name and a logo! They help visitors recognize our website.' },
-  { start: 440, end: 620, who: 'LUCIA', text: 'Next, a menu helps everyone find Home, About, Gallery, and Contact.' },
-  { start: 620, end: 790, who: 'ALEX', text: "A bright welcome banner says hello. Let's add a colorful picture!" },
-  { start: 790, end: 920, who: 'LUCIA', text: 'These cards share stories, pictures, and information.' },
-  { start: 920, end: 1080, who: 'ALEX', text: 'Finally, add contact details and test every button.' },
-  { start: 1080, end: 1800, who: 'LUCIA', text: 'We made a website! Great teamwork, Alex! Keep creating, little stars!' },
+const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
+const lines=[
+{who:'ALEX',text:'Hello, little stars! Welcome to our creative classroom. Today, Alex and Lucia are going to build a real website together!',topic:'WELCOME TO OUR WEB CLASS'},
+{who:'LUCIA',text:'But first, what is a website? Imagine a special digital home on the internet. People can visit it to learn, explore, and find things!',topic:'WHAT IS A WEBSITE?'},
+{who:'ALEX',text:'A website is made of pages, just like a book. The home page is the front door, and other pages tell visitors more stories!',topic:'A WEBSITE IS A DIGITAL HOME'},
+{who:'LUCIA',text:'Our story project is a little garden shop called Sunny Garden. We want everyone to see our flowers, learn our story, and contact us!',topic:'OUR STORY: SUNNY GARDEN'},
+{who:'ALEX',text:'Now meet WordPress! WordPress is a website-building tool. Think of it as a big box of building blocks that helps us make our digital home!',topic:'MEET WORDPRESS'},
+{who:'LUCIA',text:'First, we choose a theme. A theme is like choosing the colors, decorations, and style for our rooms. Let us make it bright and friendly!',topic:'1. CHOOSE A THEME'},
+{who:'ALEX',text:'Next, we add pages. We need Home, About Us, Our Flowers, and Contact. Each page has its own job and helps visitors find what they need!',topic:'2. ADD YOUR PAGES'},
+{who:'LUCIA',text:'Look at these blocks! We can add a heading, a picture, some words, and a button. Then move them around to make our page beautiful!',topic:'3. BUILD WITH BLOCKS'},
+{who:'ALEX',text:'A menu is like a map inside our website. It helps visitors travel from Home to Flowers, About Us, and Contact without getting lost!',topic:'4. MAKE A MENU'},
+{who:'LUCIA',text:'WordPress can also use plugins. Plugins are little helpers that add new skills, like a contact form, a photo gallery, or a shop!',topic:'5. ADD HELPFUL PLUGINS'},
+{who:'ALEX',text:'Our website is nearly ready! We check every picture and button, read the words, and make sure it looks good on a phone and a computer!',topic:'6. TEST ON EVERY SCREEN'},
+{who:'LUCIA',text:'And now, we publish! Our Sunny Garden website has a home page, lovely pictures, helpful pages, and a way to say hello. We did it!',topic:'OUR WEBSITE IS LIVE!'}
 ];
-
-const ScreenLesson: React.FC<{ stage: number; frame: number }> = ({ stage, frame }) => {
-  const pulse = 0.94 + Math.sin(frame / 10) * 0.035;
-  const titles = ['OUR DIGITAL HOME', '1. THE LOGO', '2. THE MENU', '3. THE WELCOME BANNER', '4. COLORFUL CONTENT CARDS', '5. CONTACT & TEST'];
-  return (
-    <g>
-      <rect x="365" y="115" width="1190" height="510" rx="28" fill="#16294b" stroke="#fff" strokeWidth="13" />
-      <rect x="382" y="132" width="1156" height="476" rx="17" fill="#f8fbff" />
-      <rect x="382" y="132" width="1156" height="62" rx="17" fill="#243b67" />
-      <circle cx="414" cy="163" r="9" fill="#ff8fa8"/><circle cx="443" cy="163" r="9" fill="#ffd36c"/><circle cx="472" cy="163" r="9" fill="#8de0c0"/>
-      <text x="960" y="173" textAnchor="middle" fontSize="25" fontWeight="800" fill="#fff" letterSpacing="2">{titles[stage]}</text>
-      {stage === 0 && <g>
-        <rect x="550" y="235" width="820" height="285" rx="24" fill="#eaf3ff" />
-        <circle cx="960" cy="335" r="62" fill="#ffca65" />
-        <path d="M925 340 L950 365 L1000 300" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="960" y="445" textAnchor="middle" fontSize="46" fontWeight="900" fill="#31517e">A WEBSITE IS A DIGITAL HOME</text>
-        <text x="960" y="485" textAnchor="middle" fontSize="24" fill="#617797">Let's build one together!</text>
-      </g>}
-      {stage === 1 && <g>
-        <rect x="540" y="245" width="840" height="260" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
-        <circle cx="680" cy="375" r="72" fill="#ffca65"/>
-        <path d="M650 380 L680 335 L710 380 L680 420Z" fill="#fff"/>
-        <text x="800" y="365" fontSize="53" fontWeight="900" fill="#29466f">SUNNY STUDIO</text>
-        <text x="800" y="410" fontSize="27" fill="#6a7f9d">A logo is your website's name and symbol.</text>
-        <path d="M650 485 H1270" stroke="#a9c5e8" strokeWidth="5" strokeDasharray="12 12"/>
-      </g>}
-      {stage === 2 && <g>
-        <rect x="520" y="235" width="880" height="300" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
-        <rect x="550" y="260" width="820" height="65" rx="12" fill="#e8f0ff"/>
-        <text x="590" y="303" fontSize="29" fontWeight="900" fill="#31517e">SUNNY STUDIO</text>
-        {['HOME','ABOUT','GALLERY','CONTACT'].map((t,i)=><g key={t}><rect x={850+i*125} y="276" width="110" height="34" rx="17" fill={i===0?'#8edcc7':'#d7e4f6'}/><text x={905+i*125} y="299" textAnchor="middle" fontSize="15" fontWeight="800" fill="#29466f">{t}</text></g>)}
-        <text x="960" y="415" textAnchor="middle" fontSize="34" fontWeight="800" fill="#385a85">A MENU MAKES IT EASY TO EXPLORE</text>
-        <text x="960" y="463" textAnchor="middle" fontSize="23" fill="#7186a1">Home • About • Gallery • Contact</text>
-      </g>}
-      {stage === 3 && <g>
-        <rect x="520" y="235" width="880" height="300" rx="20" fill="#dff4f2"/>
-        <circle cx="1220" cy="350" r={88*pulse} fill="#ffca65"/>
-        <path d="M1170 365 Q1220 285 1270 365" fill="none" stroke="#fff" strokeWidth="15" strokeLinecap="round"/>
-        <text x="600" y="335" fontSize="46" fontWeight="900" fill="#31517e">HELLO, FRIENDS!</text>
-        <text x="600" y="390" fontSize="27" fill="#4d718d">Welcome to our happy place.</text>
-        <rect x="600" y="430" width="230" height="58" rx="29" fill="#f18daf"/>
-        <text x="715" y="468" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">EXPLORE</text>
-      </g>}
-      {stage === 4 && <g>
-        {[0,1,2].map((i)=><g key={i}>
-          <rect x={555+i*275} y="245" width="245" height="245" rx="18" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
-          <rect x={575+i*275} y="265" width="205" height="115" rx="13" fill={['#ffd6e5','#d6e9ff','#d7f3e7'][i]}/>
-          <circle cx={677+i*275} cy="322" r="34" fill={['#f18daf','#73aee8','#6dc6a4'][i]}/>
-          <text x={677+i*275} y="420" textAnchor="middle" fontSize="24" fontWeight="900" fill="#31517e">{['ABOUT US','OUR WORK','OUR IDEAS'][i]}</text>
-          <text x={677+i*275} y="457" textAnchor="middle" fontSize="18" fill="#7186a1">A little info card</text>
-        </g>)}
-      </g>}
-      {stage >= 5 && <g>
-        <rect x="540" y="235" width="840" height="300" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
-        <rect x="590" y="280" width="360" height="205" rx="16" fill="#e8f0ff"/>
-        <text x="770" y="325" textAnchor="middle" fontSize="28" fontWeight="900" fill="#31517e">CONTACT US</text>
-        <rect x="640" y="350" width="260" height="36" rx="10" fill="#fff" stroke="#bdd0e8" strokeWidth="2"/>
-        <rect x="640" y="400" width="260" height="36" rx="10" fill="#fff" stroke="#bdd0e8" strokeWidth="2"/>
-        <rect x="1010" y="315" width="270" height="120" rx="20" fill="#d7f3e7"/>
-        <path d="M1060 375 L1100 410 L1230 340" fill="none" stroke="#48ae87" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
-        <text x="1145" y="475" textAnchor="middle" fontSize="25" fontWeight="900" fill="#31517e">BUTTONS WORK!</text>
-      </g>}
-      <text x="960" y="574" textAnchor="middle" fontSize="22" fontWeight="800" fill="#7186a1">WATCH • LEARN • CREATE</text>
-    </g>
-  );
+const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
+const titles=['WELCOME TO OUR WEB CLASS','WHAT IS A WEBSITE?','A WEBSITE IS A DIGITAL HOME','OUR STORY: SUNNY GARDEN','MEET WORDPRESS','1. CHOOSE A THEME','2. ADD YOUR PAGES','3. BUILD WITH BLOCKS','4. MAKE A MENU','5. ADD HELPFUL PLUGINS','6. TEST ON EVERY SCREEN','OUR WEBSITE IS LIVE!'];
+const accents=['#f5a9c5','#f6c76b','#7ac9b1','#8bb7ed'];
+const pulse=1+Math.sin(frame/13)*.025;
+return <g>
+<rect x="320" y="95" width="1280" height="565" rx="38" fill="#263956" stroke="#fff" strokeWidth="15"/>
+<rect x="340" y="115" width="1240" height="525" rx="25" fill="#f8fbff"/>
+<path d="M340 140 Q340 115 365 115 H1555 Q1580 115 1580 140 V188 H340Z" fill="#233c63"/>
+{['#ff9bb5','#ffd16f','#80d7b5'].map((c,i)=><circle key={i} cx={380+i*32} cy="151" r="10" fill={c}/>)}
+<text x="960" y="160" textAnchor="middle" fontSize="27" fontWeight="900" fill="#fff">{titles[stage]}</text>
+{stage===0&&<g>
+<circle cx="960" cy="340" r="105" fill="#ffe2a0"/><path d="M915 350 Q960 270 1005 350" fill="none" stroke="#fff" strokeWidth="20" strokeLinecap="round"/>
+<text x="960" y="500" textAnchor="middle" fontSize="53" fontWeight="900" fill="#29476f">LET'S BUILD A WEBSITE!</text>
+<text x="960" y="550" textAnchor="middle" fontSize="28" fill="#7186a1">A story with Alex &amp; Lucia</text>
+</g>}
+{stage===1&&<g>
+<rect x="515" y="235" width="890" height="315" rx="28" fill="#eaf3ff"/>
+<path d="M960 285 L1040 355 L960 425 L880 355Z" fill="#f4b4ce"/>
+<circle cx="960" cy="355" r="45" fill="#fff"/>
+<text x="960" y="485" textAnchor="middle" fontSize="42" fontWeight="900" fill="#31517e">A DIGITAL HOME ON THE INTERNET</text>
+</g>}
+{stage===2&&<g>
+<rect x="520" y="230" width="880" height="325" rx="24" fill="#fff" stroke="#dbe7f6" strokeWidth="5"/>
+<rect x="550" y="255" width="820" height="60" rx="15" fill="#e7f0ff"/>
+<text x="590" y="295" fontSize="25" fontWeight="900" fill="#31517e">MY WEBSITE</text>
+{['HOME','ABOUT','PHOTOS'].map((t,i)=><g key={t}><rect x={930+i*130} y="270" width="112" height="32" rx="16" fill="#d3e6f7"/><text x={986+i*130} y="292" textAnchor="middle" fontSize="14" fontWeight="800" fill="#31517e">{t}</text></g>)}
+<rect x="570" y="340" width="360" height="175" rx="18" fill="#c8eadf"/>
+<circle cx="750" cy="420" r="57" fill="#f3bd72"/><path d="M750 480 Q680 415 750 365 Q820 415 750 480Z" fill="#68b991"/>
+<rect x="965" y="350" width="350" height="28" rx="14" fill="#d8e5f4"/><rect x="965" y="400" width="290" height="20" rx="10" fill="#e5edf7"/><rect x="965" y="440" width="320" height="20" rx="10" fill="#e5edf7"/>
+</g>}
+{stage===3&&<g>
+<rect x="515" y="235" width="890" height="320" rx="25" fill="#e4f6ed"/>
+<circle cx="700" cy="380" r="90" fill="#ffdb8d"/><path d="M700 465 Q620 385 700 300 Q780 385 700 465Z" fill="#55b88b"/>
+<text x="835" y="345" fontSize="45" fontWeight="900" fill="#31517e">SUNNY GARDEN</text><text x="835" y="395" fontSize="26" fill="#66829f">Flowers, joy &amp; little moments</text>
+<rect x="835" y="435" width="230" height="55" rx="27" fill="#f18daf"/><text x="950" y="471" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">VISIT OUR GARDEN</text>
+</g>}
+{stage===4&&<g>
+<rect x="540" y="235" width="840" height="320" rx="24" fill="#e9eaff"/>
+{[0,1,2,3].map((n)=><g key={n}><rect x={610+n*190} y={300+(n%2)*45} width="145" height="150" rx="22" fill={accents[n]}/><rect x={640+n*190} y={330+(n%2)*45} width="85" height="85" rx="18" fill="#fff" opacity=".8"/></g>)}
+<text x="960" y="515" textAnchor="middle" fontSize="34" fontWeight="900" fill="#405879">WORDPRESS = WEBSITE BUILDING BLOCKS</text>
+</g>}
+{stage===5&&<g>
+<rect x="540" y="235" width="840" height="320" rx="25" fill="#fff0f6"/>
+{['COLOR','LAYOUT','FONT'].map((t,i)=><g key={t}><rect x={610+i*250} y="300" width="210" height="165" rx="20" fill={['#ffd1e1','#d9eaff','#d9f2e7'][i]}/><circle cx={715+i*250} cy="360" r="37" fill={accents[i]}/><text x={715+i*250} y="430" textAnchor="middle" fontSize="21" fontWeight="900" fill="#405879">{t}</text></g>)}
+</g>}
+{stage===6&&<g>
+{['HOME','ABOUT','FLOWERS','CONTACT'].map((t,i)=><g key={t}><rect x={525+i*225} y="275" width="205" height="210" rx="20" fill={['#dceeff','#ffe4ee','#e1f4e9','#fff0d6'][i]}/><circle cx={627+i*225} cy="345" r="38" fill={accents[i]}/><text x={627+i*225} y="435" textAnchor="middle" fontSize="22" fontWeight="900" fill="#405879">{t}</text></g>)}
+</g>}
+{stage===7&&<g>
+{['HEADING','PHOTO','TEXT','BUTTON'].map((t,i)=><g key={t}><rect x={540+i*210} y="280" width="180" height="205" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/><rect x={565+i*210} y="310" width="130" height="100" rx="14" fill={accents[i]}/><text x={630+i*210} y="450" textAnchor="middle" fontSize="19" fontWeight="900" fill="#405879">{t}</text></g>)}
+</g>}
+{stage===8&&<g>
+<rect x="520" y="245" width="880" height="280" rx="25" fill="#fff"/>
+<rect x="550" y="275" width="820" height="70" rx="16" fill="#e8f0ff"/>
+<text x="590" y="320" fontSize="26" fontWeight="900" fill="#31517e">SUNNY GARDEN</text>
+{['HOME','ABOUT','FLOWERS','CONTACT'].map((t,i)=><g key={t}><rect x={820+i*135} y="294" width="120" height="34" rx="17" fill="#cfe9df"/><text x={880+i*135} y="317" textAnchor="middle" fontSize="15" fontWeight="900" fill="#31517e">{t}</text></g>)}
+<text x="960" y="445" textAnchor="middle" fontSize="36" fontWeight="900" fill="#49688f">A CLEAR MENU IS A LITTLE MAP</text>
+</g>}
+{stage===9&&<g>
+{['CONTACT FORM','PHOTO GALLERY','ONLINE SHOP'].map((t,i)=><g key={t}><rect x={550+i*280} y="275" width="240" height="205" rx="22" fill={['#e1efff','#ffe3ee','#e2f5e9'][i]}/><circle cx={670+i*280} cy="350" r="42" fill={accents[i]}/><text x={670+i*280} y="440" textAnchor="middle" fontSize="19" fontWeight="900" fill="#405879">{t}</text></g>)}
+</g>}
+{stage===10&&<g>
+<rect x="600" y="245" width="510" height="285" rx="24" fill="#e5f2ff"/><rect x="650" y="280" width="410" height="35" rx="17" fill="#fff"/><rect x="650" y="340" width="320" height="22" rx="11" fill="#c5d9ef"/><rect x="650" y="385" width="365" height="22" rx="11" fill="#c5d9ef"/>
+<rect x="1180" y="260" width="150" height="270" rx="28" fill="#243c61"/><rect x="1192" y="280" width="126" height="220" rx="15" fill="#e5f2ff"/><circle cx="1255" cy="475" r="8" fill="#8bb7ed"/>
+<text x="960" y="585" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">COMPUTER + PHONE = READY!</text>
+</g>}
+{stage===11&&<g>
+<circle cx="960" cy="355" r={110*pulse} fill="#ffe1a0"/><path d="M905 355 L945 395 L1025 300" fill="none" stroke="#fff" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/>
+<text x="960" y="505" textAnchor="middle" fontSize="52" fontWeight="900" fill="#31517e">WE BUILT IT TOGETHER!</text>
+<text x="960" y="555" textAnchor="middle" fontSize="25" fill="#7186a1">Your ideas can become websites too.</text>
+</g>}
+</g>;
 };
-
-export const BrushingTeethSample: React.FC = () => {
-  const frame = useCurrentFrame();
-  const cameraZoom = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [1, 1.035, 1.07, 1.035, 1.06, 1], clamp);
-  const cameraX = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [0, -22, 24, 0, -15, 0], clamp);
-  const cameraY = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [0, -8, -12, 0, -7, 0], clamp);
-  const active = captions.find(c => frame >= c.start && frame < c.end) ?? captions[captions.length - 1];
-  const isAlex = active.who === 'ALEX';
-  const isLucia = active.who === 'LUCIA';
-  const stage = frame < 360 ? 0 : frame < 620 ? 1 : frame < 880 ? 2 : frame < 1120 ? 3 : frame < 1380 ? 4 : 5;
-  const sparkle = interpolate(frame, [0, 120, 1800], [0, 1, 0.7], clamp);
-  const label = frame < 360 ? 'WELCOME TO OUR CLASS!' : frame < 620 ? 'WHAT IS A WEBSITE?' : frame < 880 ? 'MAKE A LOGO & MENU' : frame < 1120 ? 'DESIGN THE BANNER' : frame < 1380 ? 'ADD CONTENT CARDS' : 'CHECK YOUR WEBSITE!';
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: '#d9e8f7', overflow: 'hidden' }}>
-      <Audio src={staticFile('final-audio.mp3')} volume={1} />
-      <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0 }}>
-        <defs>
-          <linearGradient id="classWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#dcecff"/><stop offset="100%" stopColor="#f4e9f8"/></linearGradient>
-          <linearGradient id="classFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e9f3ff"/><stop offset="100%" stopColor="#c8d9ef"/></linearGradient>
-          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
-        </defs>
-        <g transform={`translate(960 540) scale(${cameraZoom}) translate(-960 -540) translate(${cameraX} ${cameraY})`}>
-          <rect width="1920" height="1080" fill="url(#classWall)"/>
-          <path d="M0 760 H1920 V1080 H0Z" fill="url(#classFloor)"/>
-          <path d="M0 760 H1920" stroke="#fff" strokeWidth="8" opacity=".8"/>
-          <g opacity=".55"><rect x="95" y="175" width="190" height="300" rx="18" fill="#fff"/><path d="M190 175 V475 M95 325 H285" stroke="#b6d2ee" strokeWidth="8"/><circle cx="190" cy="275" r="55" fill="#ffdf91"/><path d="M130 430 Q190 350 250 430" fill="none" stroke="#8acbb4" strokeWidth="16"/></g>
-          <g opacity=".65"><rect x="1640" y="175" width="185" height="300" rx="18" fill="#fff"/><path d="M1732 175 V475 M1640 325 H1825" stroke="#b6d2ee" strokeWidth="8"/><circle cx="1732" cy="275" r="55" fill="#f6c6d9"/><path d="M1670 430 Q1732 350 1794 430" fill="none" stroke="#8acbb4" strokeWidth="16"/></g>
-          <ellipse cx="960" cy="870" rx="780" ry="80" fill="#536f9a" opacity=".14" filter="url(#softShadow)"/>
-          <ScreenLesson stage={stage} frame={frame}/>
-          <rect x="885" y="625" width="150" height="100" rx="15" fill="#9bb6d7"/>
-          <path d="M860 725 H1060 L1090 760 H830Z" fill="#6e91bc"/>
-          <rect x="910" y="635" width="100" height="12" rx="6" fill="#d8e8f7"/>
-          <g>
-            <rect x="330" y="700" width="310" height="36" rx="18" fill="#eaa0bd"/><path d="M360 735 L380 900 M610 735 L590 900" stroke="#bd799c" strokeWidth="22" strokeLinecap="round"/>
-            <rect x="1280" y="700" width="310" height="36" rx="18" fill="#eaa0bd"/><path d="M1310 735 L1330 900 M1560 735 L1540 900" stroke="#bd799c" strokeWidth="22" strokeLinecap="round"/>
-          </g>
-          <g transform="translate(485 445) scale(.43)"><Character kind="boy" x={0} scale={1} action={frame > 1550 ? 'wave' : 'idle'}/></g>
-          <g transform="translate(1435 445) scale(.43)"><Character kind="girl" x={0} scale={1} action={frame > 1550 ? 'wave' : 'idle'}/></g>
-          {Array.from({length:28},(_,i)=>{const x=280+(i*97)%1360;const y=205+((i*73+frame*1.35)%440);return <g key={i} opacity={sparkle*(.3+(i%3)*.15)}><path d={`M${x} ${y-8} l3 6 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z`} fill="#fff" /></g>;})}
-          <g><rect x="740" y="785" width="440" height="54" rx="27" fill="#fff" opacity=".9"/><text x="960" y="821" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">OUR LITTLE DIGITAL CLASSROOM</text></g>
-        </g>
-        <g opacity=".97"><rect x="72" y="48" width="500" height="78" rx="39" fill="#fff" fillOpacity=".9"/><text x="322" y="99" textAnchor="middle" fontSize="28" fontWeight="900" letterSpacing="1.5" fill="#49688f">{label}</text></g>
-        <g><rect x="145" y="900" width="1630" height="130" rx="34" fill="#fff" fillOpacity=".94" stroke="#b7cde8" strokeWidth="5"/>
-          <rect x="180" y="920" width="245" height="42" rx="21" fill={isAlex?'#d7f2e7':isLucia?'#ffe1eb':'#f6e5b4'}/>
-          <text x="302" y="949" textAnchor="middle" fontSize="22" fontWeight="900" fill="#49688f">{active.who}</text>
-          <text x="960" y="1000" textAnchor="middle" fontSize="35" fontWeight="700" fill="#405879">{active.text}</text>
-        </g>
-        <path d={`M0 1060 H${1920*(.5+Math.sin(frame/18)*.12)}`} stroke="#fff" strokeWidth="7" opacity=".75"/>
-      </svg>
-    </AbsoluteFill>
-  );
+export const BrushingTeethSample:React.FC=()=>{
+const f=useCurrentFrame();
+const idx=Math.min(11,Math.floor(f/450));
+const active=lines[idx];
+const zoom=interpolate(f,[0,450,900,1350,1800,2250,2700,3150,3600,4050,4500,4950,5400],[1,1.04,1.02,1.055,1.02,1.05,1.025,1.05,1.02,1.055,1.02,1.04,1],clamp);
+const pan=Math.sin(f/170)*18;
+const bob=Math.sin(f/9)*4;
+const stars=Array.from({length:34},(_,i)=>({x:80+(i*137)%1760,y:160+(i*83+f*.42)%600}));
+return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
+<Audio src={staticFile('final-audio.mp3')} volume={1}/>
+<svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#c9e2fb"/><stop offset="65%" stopColor="#f4e6f2"/><stop offset="100%" stopColor="#f7eaf0"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e9f2ff"/><stop offset="100%" stopColor="#b8cce5"/></linearGradient>
+<radialGradient id="glow"><stop offset="0%" stopColor="#fff" stopOpacity=".85"/><stop offset="100%" stopColor="#fff" stopOpacity="0"/></radialGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<g transform={'translate(960 540) scale('+zoom+') translate(-960 -540) translate('+pan+' 0)'}>
+<rect width="1920" height="1080" fill="url(#wall)"/><rect y="760" width="1920" height="320" fill="url(#floor)"/>
+<path d="M0 760 H1920" stroke="#fff" strokeWidth="9" opacity=".8"/>
+<g opacity=".8"><rect x="70" y="180" width="210" height="310" rx="24" fill="#fff"/><rect x="95" y="205" width="160" height="260" rx="12" fill="#d7efff"/><path d="M175 205 V465 M95 335 H255" stroke="#fff" strokeWidth="10"/><circle cx="175" cy="290" r="50" fill="#ffe4a5"/><path d="M115 435 Q175 350 235 435" fill="none" stroke="#82c7a8" strokeWidth="17"/></g>
+<g opacity=".8"><rect x="1640" y="180" width="210" height="310" rx="24" fill="#fff"/><rect x="1665" y="205" width="160" height="260" rx="12" fill="#e4dcff"/><path d="M1745 205 V465 M1665 335 H1825" stroke="#fff" strokeWidth="10"/><circle cx="1745" cy="290" r="50" fill="#f4bdd4"/><path d="M1685 435 Q1745 350 1805 435" fill="none" stroke="#82c7a8" strokeWidth="17"/></g>
+<ellipse cx="960" cy="870" rx="780" ry="80" fill="#455f88" opacity=".16" filter="url(#shadow)"/>
+<Screen stage={idx} frame={f}/>
+<rect x="875" y="660" width="170" height="80" rx="18" fill="#91acce"/><path d="M850 740 H1070 L1100 775 H820Z" fill="#6e8eb8"/>
+<g><rect x="285" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M325 748 L350 895 M625 748 L600 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/><rect x="1255" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M1295 748 L1320 895 M1595 748 L1570 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/></g>
+<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><Character kind="boy" name="الکس" action={active.who==='ALEX'?'wave':'idle'}/></g>
+<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><Character kind="girl" name="لوسیا" action={active.who==='LUCIA'?'wave':'idle'}/></g>
+{stars.map((s,i)=><g key={i} opacity={.25+Math.abs(Math.sin(f/18+i))*.55}><circle cx={s.x} cy={s.y} r={2+(i%4)} fill={i%2?'#fff':'#f39fc4'}/><path d={'M'+s.x+' '+(s.y-8)+' l3 6 6 2 -6 3 -3 6 -3 -6 -6 -3 6 -2Z'} fill="#fff"/></g>)}
+<g opacity=".9"><rect x="650" y="800" width="620" height="56" rx="28" fill="#fff"/><text x="960" y="837" textAnchor="middle" fontSize="25" fontWeight="900" fill="#55749a">TOONFLOW KIDS • LEARN BY CREATING</text></g>
+</g>
+<rect x="70" y="48" width="600" height="82" rx="41" fill="#fff" fillOpacity=".92"/><text x="370" y="101" textAnchor="middle" fontSize="27" fontWeight="900" fill="#49688f">آموزش طراحی سایت با الکس و لوسیا</text>
+<rect x="125" y="900" width="1670" height="135" rx="34" fill="#fff" fillOpacity=".96" stroke="#b7cde8" strokeWidth="5"/>
+<rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
+<text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'الکس':'لوسیا'}</text>
+<text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">LESSON 01 • WORDPRESS</text>
+</svg></AbsoluteFill>;
 };
