@@ -16,20 +16,30 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           mkdir -p public out
           base64 -d assets/alex-lucia-reference.jpg.b64 > public/alex-lucia-reference.jpg
-      - name: Download character voices
+      - name: Generate the correct alternating website-design dialogue
         run: |
-          curl --retry 4 --retry-all-errors -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/ed9feaf0-f307-48c1-a9ef-691a4b76c024.mp3' -o public/alex.mp3
-          curl --retry 4 --retry-all-errors -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/57fcde65-3042-4883-8cd3-432cd18fbfa4.mp3' -o public/lucia.mp3
-          file public/alex.mp3 public/lucia.mp3
-          test "$(head -c 3 public/alex.mp3 | xxd -p)" != "3c2144"
-          test "$(head -c 3 public/lucia.mp3 | xxd -p)" != "3c2144"
-      - name: Safely join voices and create gentle original music
-        run: |
-          ffmpeg -y -i public/alex.mp3 -ar 44100 -ac 2 -c:a pcm_s16le public/alex.wav
-          ffmpeg -y -i public/lucia.mp3 -ar 44100 -ac 2 -c:a pcm_s16le public/lucia.wav
-          printf "file '%s'\nfile '%s'\n" "$PWD/public/alex.wav" "$PWD/public/lucia.wav" > public/voices.txt
+          set -e
+          edge-tts --voice en-US-GuyNeural --text "Hello, little stars! Today, we will design a website together." --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "A website is a digital home. What should we add first?" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "A name and a logo! They help visitors recognize our website." --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "Next, a menu helps everyone find Home, About, Gallery, and Contact." --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "A bright welcome banner says hello. Let's add a colorful picture!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "These cards share stories, pictures, and information." --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "Finally, add contact details and test every button." --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "We made a website! Great teamwork, Alex!" --write-media public/line8.mp3
+          for i in 1 2 3 4 5 6 7 8; do
+            ffmpeg -y -i "public/line${i}.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line${i}.wav"
+          done
+          ffmpeg -y -f lavfi -i anullsrc=r=44100:cl=stereo -t 0.45 -c:a pcm_s16le public/pause.wav
+          : > public/voices.txt
+          for i in 1 2 3 4 5 6 7 8; do
+            printf "file '%s/public/line%s.wav'\n" "$PWD" "$i" >> public/voices.txt
+            if [ "$i" -lt 8 ]; then printf "file '%s/public/pause.wav'\n" "$PWD" >> public/voices.txt; fi
+          done
           ffmpeg -y -f concat -safe 0 -i public/voices.txt -c:a libmp3lame -b:a 192k public/dialogue.mp3
           python3 - <<'PY'
           import math, wave, struct
