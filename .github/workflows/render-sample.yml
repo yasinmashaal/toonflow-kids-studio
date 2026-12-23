@@ -1,4 +1,5 @@
 name: Render ToonFlow Kids WordPress lesson
+# Episode 3: build the WordPress website lesson with Alex and Lucia
 on:
   push:
     branches: [main]
