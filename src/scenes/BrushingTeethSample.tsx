@@ -3,78 +3,30 @@ import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'r
 import { Character } from '../components/Character';
 
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
-const lines=[{who:"ALEX",text:"Welcome back to Sunny Garden! Our website is growing. Today, we’ll discover WordPress plugins and learn how they add helpful features to a website!",topic:"EPISODE 06 • USEFUL WORDPRESS PLUGINS"},{who:"LUCIA",text:"A plugin is a small tool that adds a new ability to WordPress. Think of it like adding a useful tool to a backpack, whenever your website needs it!",topic:"1. WHAT IS A PLUGIN?"},{who:"ALEX",text:"Before choosing a plugin, check its rating, how often it is updated, whether it works with your WordPress version, and what other people say about it!",topic:"2. CHOOSE TRUSTWORTHY PLUGINS"},{who:"LUCIA",text:"In the dashboard, open Plugins and choose Add New. Search for the feature you need, read the details, and make sure you have selected the right plugin!",topic:"3. FIND A PLUGIN"},{who:"ALEX",text:"When you are ready, select Install and then Activate. The plugin is now switched on, and its settings may appear in the dashboard menu!",topic:"4. INSTALL AND ACTIVATE"},{who:"LUCIA",text:"Some plugins need a little setup. Open their settings, follow the instructions, and choose only the options your website really needs. Keep things simple!",topic:"5. SET UP PLUGIN OPTIONS"},{who:"ALEX",text:"A contact form plugin can send a message to the website owner. Check the notification email and send a test message to make sure it arrives!",topic:"6. CHECK FORM NOTIFICATIONS"},{who:"LUCIA",text:"An SEO plugin can help you write a page title and a short search description. Make each one clear, useful, and related to what the page is about!",topic:"7. BASIC SEO SETTINGS"},{who:"ALEX",text:"A backup plugin can save a copy of your website. Choose a safe schedule, keep backups somewhere separate, and check that a backup was created successfully!",topic:"8. SCHEDULE A BACKUP"},{who:"LUCIA",text:"A security plugin may help protect the login page and spot suspicious activity. Use a strong password too, and never install tools from unknown websites!",topic:"9. ADD BASIC PROTECTION"},{who:"ALEX",text:"Some caching plugins help pages load faster. After changing a page, clear the cache and check the website again. Before updates, make a fresh backup!",topic:"10. SPEED AND SAFE UPDATES"},{who:"LUCIA",text:"Great work! Sunny Garden now has carefully chosen tools for its website. Remember: use only what you need, keep plugins updated, and back up first!",topic:"PLUGINS READY • NEXT: ONLINE STORE"}];
+const lines=[{"who":"ALEX","text":"Welcome back to Sunny Garden! Today we are turning our flower website into an online shop, where visitors can explore beautiful flowers and learn how to order them!","topic":"EPISODE 07 • BUILD AN ONLINE STORE"},{"who":"LUCIA","text":"WordPress can become an online store with WooCommerce. It gives our website tools for products, prices, stock, and orders, all in one shop dashboard!","topic":"1. MEET WOOCOMMERCE"},{"who":"ALEX","text":"First, open the WordPress dashboard, find Plugins, and add WooCommerce from the official plugin directory. Check the publisher and details before installing it!","topic":"2. INSTALL WOOCOMMERCE"},{"who":"LUCIA","text":"Now activate WooCommerce and follow its setup guide. We will enter the shop details carefully, choose the store location, and select the right currency!","topic":"3. SET UP YOUR STORE"},{"who":"ALEX","text":"A store needs clear product groups. Let's create categories like Bouquets, Roses, Indoor Plants, and Gifts, so visitors can find the flowers they want!","topic":"4. CREATE PRODUCT CATEGORIES"},{"who":"LUCIA","text":"Let's add our first product! Choose Products, then Add New. Give this lovely Sunny Garden bouquet a clear name that tells shoppers what it is!","topic":"5. ADD YOUR FIRST PRODUCT"},{"who":"ALEX","text":"Write a helpful product description. Explain the flower type, colors, size, and what makes the bouquet special. Clear details help shoppers make good choices!","topic":"6. WRITE PRODUCT DETAILS"},{"who":"LUCIA","text":"Next, add a regular price and, if needed, a sale price. Set the stock quantity accurately, so the shop knows how many bouquets are available!","topic":"7. SET PRICE AND STOCK"},{"who":"ALEX","text":"Choose a bright, clear product photo. Add it as the product image, and use a few extra pictures in the gallery to show different details!","topic":"8. ADD PRODUCT PHOTOS"},{"who":"LUCIA","text":"Let's check the product page. Is the name easy to understand? Is the price correct? Do the photo and description match the bouquet?","topic":"9. REVIEW THE PRODUCT PAGE"},{"who":"ALEX","text":"Add a few more flowers, place each one in the right category, and check that every product has a useful photo, description, price, and stock number!","topic":"10. BUILD YOUR CATALOG"},{"who":"LUCIA","text":"Amazing! Sunny Garden now has an online product catalog. Next time, we will explore the shopping cart and learn how customers can place an order!","topic":"ONLINE STORE CATALOG READY • NEXT: CART & ORDERS"}];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
-const titles=["EPISODE 06 • USEFUL WORDPRESS PLUGINS","1. WHAT IS A PLUGIN?","2. CHOOSE TRUSTWORTHY PLUGINS","3. FIND A PLUGIN","4. INSTALL AND ACTIVATE","5. SET UP PLUGIN OPTIONS","6. CHECK FORM NOTIFICATIONS","7. BASIC SEO SETTINGS","8. SCHEDULE A BACKUP","9. ADD BASIC PROTECTION","10. SPEED AND SAFE UPDATES","PLUGINS READY • NEXT: ONLINE STORE"];
-const accents=['#f5a9c5','#f6c76b','#7ac9b1','#8bb7ed'];
+const titles=["EPISODE 07 • BUILD AN ONLINE STORE","1. MEET WOOCOMMERCE","2. INSTALL WOOCOMMERCE","3. SET UP YOUR STORE","4. CREATE PRODUCT CATEGORIES","5. ADD YOUR FIRST PRODUCT","6. WRITE PRODUCT DETAILS","7. SET PRICE AND STOCK","8. ADD PRODUCT PHOTOS","9. REVIEW THE PRODUCT PAGE","10. BUILD YOUR CATALOG","ONLINE STORE CATALOG READY"];
+const labels=["Bouquets","Roses","Indoor Plants","Gifts"];
+const colors=["#f5a9c5","#f6c76b","#7ac9b1","#8bb7ed"];
 const pulse=1+Math.sin(frame/13)*.025;
 return <g>
 <rect x="320" y="95" width="1280" height="565" rx="38" fill="#263956" stroke="#fff" strokeWidth="15"/>
 <rect x="340" y="115" width="1240" height="525" rx="25" fill="#f8fbff"/>
 <path d="M340 140 Q340 115 365 115 H1555 Q1580 115 1580 140 V188 H340Z" fill="#233c63"/>
-{['#ff9bb5','#ffd16f','#80d7b5'].map((c,i)=><circle key={i} cx={380+i*32} cy="151" r="10" fill={c}/>)}
+{["#ff9bb5","#ffd16f","#80d7b5"].map((c,i)=><circle key={i} cx={380+i*32} cy="151" r="10" fill={c}/>)}
 <text x="960" y="160" textAnchor="middle" fontSize="27" fontWeight="900" fill="#fff">{titles[stage]}</text>
-{stage===0&&<g>
-<circle cx="960" cy="340" r="105" fill="#ffe2a0"/><path d="M915 350 Q960 270 1005 350" fill="none" stroke="#fff" strokeWidth="20" strokeLinecap="round"/>
-<text x="960" y="500" textAnchor="middle" fontSize="53" fontWeight="900" fill="#29476f">LET'S BUILD A WEBSITE!</text>
-<text x="960" y="550" textAnchor="middle" fontSize="28" fill="#7186a1">A story with Alex &amp; Lucia</text>
-</g>}
-{stage===1&&<g>
-<rect x="515" y="235" width="890" height="315" rx="28" fill="#eaf3ff"/>
-<path d="M960 285 L1040 355 L960 425 L880 355Z" fill="#f4b4ce"/>
-<circle cx="960" cy="355" r="45" fill="#fff"/>
-<text x="960" y="485" textAnchor="middle" fontSize="42" fontWeight="900" fill="#31517e">A DIGITAL HOME ON THE INTERNET</text>
-</g>}
-{stage===2&&<g>
-<rect x="520" y="230" width="880" height="325" rx="24" fill="#fff" stroke="#dbe7f6" strokeWidth="5"/>
-<rect x="550" y="255" width="820" height="60" rx="15" fill="#e7f0ff"/>
-<text x="590" y="295" fontSize="25" fontWeight="900" fill="#31517e">MY WEBSITE</text>
-{['HOME','ABOUT','PHOTOS'].map((t,i)=><g key={t}><rect x={930+i*130} y="270" width="112" height="32" rx="16" fill="#d3e6f7"/><text x={986+i*130} y="292" textAnchor="middle" fontSize="14" fontWeight="800" fill="#31517e">{t}</text></g>)}
-<rect x="570" y="340" width="360" height="175" rx="18" fill="#c8eadf"/>
-<circle cx="750" cy="420" r="57" fill="#f3bd72"/><path d="M750 480 Q680 415 750 365 Q820 415 750 480Z" fill="#68b991"/>
-<rect x="965" y="350" width="350" height="28" rx="14" fill="#d8e5f4"/><rect x="965" y="400" width="290" height="20" rx="10" fill="#e5edf7"/><rect x="965" y="440" width="320" height="20" rx="10" fill="#e5edf7"/>
-</g>}
-{stage===3&&<g>
-<rect x="515" y="235" width="890" height="320" rx="25" fill="#e4f6ed"/>
-<circle cx="700" cy="380" r="90" fill="#ffdb8d"/><path d="M700 465 Q620 385 700 300 Q780 385 700 465Z" fill="#55b88b"/>
-<text x="835" y="345" fontSize="45" fontWeight="900" fill="#31517e">SUNNY GARDEN</text><text x="835" y="395" fontSize="26" fill="#66829f">Flowers, joy &amp; little moments</text>
-<rect x="835" y="435" width="230" height="55" rx="27" fill="#f18daf"/><text x="950" y="471" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">VISIT OUR GARDEN</text>
-</g>}
-{stage===4&&<g>
-<rect x="540" y="235" width="840" height="320" rx="24" fill="#e9eaff"/>
-{[0,1,2,3].map((n)=><g key={n}><rect x={610+n*190} y={300+(n%2)*45} width="145" height="150" rx="22" fill={accents[n]}/><rect x={640+n*190} y={330+(n%2)*45} width="85" height="85" rx="18" fill="#fff" opacity=".8"/></g>)}
-<text x="960" y="515" textAnchor="middle" fontSize="34" fontWeight="900" fill="#405879">WORDPRESS = WEBSITE BUILDING BLOCKS</text>
-</g>}
-{stage===5&&<g>
-<rect x="540" y="235" width="840" height="320" rx="25" fill="#fff0f6"/>
-{['COLOR','LAYOUT','FONT'].map((t,i)=><g key={t}><rect x={610+i*250} y="300" width="210" height="165" rx="20" fill={['#ffd1e1','#d9eaff','#d9f2e7'][i]}/><circle cx={715+i*250} cy="360" r="37" fill={accents[i]}/><text x={715+i*250} y="430" textAnchor="middle" fontSize="21" fontWeight="900" fill="#405879">{t}</text></g>)}
-</g>}
-{stage===6&&<g>
-{['HOME','ABOUT','FLOWERS','CONTACT'].map((t,i)=><g key={t}><rect x={525+i*225} y="275" width="205" height="210" rx="20" fill={['#dceeff','#ffe4ee','#e1f4e9','#fff0d6'][i]}/><circle cx={627+i*225} cy="345" r="38" fill={accents[i]}/><text x={627+i*225} y="435" textAnchor="middle" fontSize="22" fontWeight="900" fill="#405879">{t}</text></g>)}
-</g>}
-{stage===7&&<g>
-{['HEADING','PHOTO','TEXT','BUTTON'].map((t,i)=><g key={t}><rect x={540+i*210} y="280" width="180" height="205" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/><rect x={565+i*210} y="310" width="130" height="100" rx="14" fill={accents[i]}/><text x={630+i*210} y="450" textAnchor="middle" fontSize="19" fontWeight="900" fill="#405879">{t}</text></g>)}
-</g>}
-{stage===8&&<g>
-<rect x="520" y="245" width="880" height="280" rx="25" fill="#fff"/>
-<rect x="550" y="275" width="820" height="70" rx="16" fill="#e8f0ff"/>
-<text x="590" y="320" fontSize="26" fontWeight="900" fill="#31517e">SUNNY GARDEN</text>
-{['HOME','ABOUT','FLOWERS','CONTACT'].map((t,i)=><g key={t}><rect x={820+i*135} y="294" width="120" height="34" rx="17" fill="#cfe9df"/><text x={880+i*135} y="317" textAnchor="middle" fontSize="15" fontWeight="900" fill="#31517e">{t}</text></g>)}
-<text x="960" y="445" textAnchor="middle" fontSize="36" fontWeight="900" fill="#49688f">A CLEAR MENU IS A LITTLE MAP</text>
-</g>}
-{stage===9&&<g>
-{['CONTACT FORM','PHOTO GALLERY','ONLINE SHOP'].map((t,i)=><g key={t}><rect x={550+i*280} y="275" width="240" height="205" rx="22" fill={['#e1efff','#ffe3ee','#e2f5e9'][i]}/><circle cx={670+i*280} cy="350" r="42" fill={accents[i]}/><text x={670+i*280} y="440" textAnchor="middle" fontSize="19" fontWeight="900" fill="#405879">{t}</text></g>)}
-</g>}
-{stage===10&&<g>
-<rect x="600" y="245" width="510" height="285" rx="24" fill="#e5f2ff"/><rect x="650" y="280" width="410" height="35" rx="17" fill="#fff"/><rect x="650" y="340" width="320" height="22" rx="11" fill="#c5d9ef"/><rect x="650" y="385" width="365" height="22" rx="11" fill="#c5d9ef"/>
-<rect x="1180" y="260" width="150" height="270" rx="28" fill="#243c61"/><rect x="1192" y="280" width="126" height="220" rx="15" fill="#e5f2ff"/><circle cx="1255" cy="475" r="8" fill="#8bb7ed"/>
-<text x="960" y="585" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">COMPUTER + PHONE = READY!</text>
-</g>}
-{stage===11&&<g>
-<circle cx="960" cy="355" r={110*pulse} fill="#ffe1a0"/><path d="M905 355 L945 395 L1025 300" fill="none" stroke="#fff" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/>
-<text x="960" y="505" textAnchor="middle" fontSize="52" fontWeight="900" fill="#31517e">WE BUILT IT TOGETHER!</text>
-<text x="960" y="555" textAnchor="middle" fontSize="25" fill="#7186a1">Your ideas can become websites too.</text>
-</g>}
+{stage===0&&<g><circle cx="960" cy="345" r="112" fill="#ffe2a0"/><path d="M960 420 Q850 335 960 245 Q1070 335 960 420Z" fill="#78bf98"/><circle cx="960" cy="320" r="42" fill="#f4a8c6"/><text x="960" y="510" textAnchor="middle" fontSize="50" fontWeight="900" fill="#29476f">SUNNY GARDEN ONLINE SHOP</text><text x="960" y="555" textAnchor="middle" fontSize="26" fill="#7186a1">Flowers delivered with a smile!</text></g>}
+{stage===1&&<g><rect x="540" y="235" width="840" height="300" rx="26" fill="#e9f4ed"/><rect x="700" y="280" width="520" height="190" rx="24" fill="#fff"/><circle cx="820" cy="375" r="55" fill="#f4b4ce"/><path d="M820 440 Q750 360 820 310 Q890 360 820 440Z" fill="#70bd94"/><text x="1010" y="355" fontSize="46" fontWeight="900" fill="#31517e">WooCommerce</text><text x="1010" y="405" fontSize="24" fill="#66829f">Tools for your online store</text></g>}
+{stage===2&&<g><rect x="560" y="235" width="800" height="315" rx="25" fill="#e9efff"/><rect x="650" y="280" width="620" height="65" rx="15" fill="#fff"/><text x="700" y="322" fontSize="28" fontWeight="900" fill="#31517e">WordPress Dashboard</text><rect x="650" y="370" width="260" height="115" rx="18" fill="#d4e8ff"/><text x="780" y="435" textAnchor="middle" fontSize="27" fontWeight="900" fill="#31517e">PLUGINS</text><path d="M950 425 H1050" stroke="#77b99a" strokeWidth="12" strokeLinecap="round"/><path d="M1030 400 L1060 425 L1030 450" fill="none" stroke="#77b99a" strokeWidth="12" strokeLinecap="round"/></g>}
+{stage===3&&<g><rect x="560" y="230" width="800" height="330" rx="24" fill="#fff" stroke="#dbe7f6" strokeWidth="5"/>{["Store name","Country / Region","Currency","Store details"].map((v,i)=><g key={v}><text x="640" y={295+i*62} fontSize="24" fontWeight="800" fill="#456489">{v}</text><rect x="900" y={265+i*62} width="360" height="38" rx="12" fill="#e8f1fb"/></g>)}</g>}
+{stage===4&&<g>{labels.map((v,i)=><g key={v}><rect x={510+i*225} y="265" width="200" height="230" rx="24" fill={["#fff0f5","#fff4df","#e5f5ec","#eaf1ff"][i]}/><circle cx={610+i*225} cy="355" r="52" fill={colors[i]}/><path d={`M${610+i*225} 420 Q${560+i*225} 350 ${610+i*225} 305 Q${660+i*225} 350 ${610+i*225} 420Z`} fill="#70bd94"/><text x={610+i*225} y="465" textAnchor="middle" fontSize="20" fontWeight="900" fill="#405879">{v}</text></g>)}</g>}
+{stage===5&&<g><rect x="550" y="230" width="820" height="330" rx="24" fill="#fff0f5"/><rect x="600" y="270" width="300" height="245" rx="18" fill="#f5c5d8"/><circle cx="750" cy="365" r="58" fill="#fff1a8"/><path d="M750 450 Q660 355 750 295 Q840 355 750 450Z" fill="#70bd94"/><rect x="950" y="285" width="350" height="35" rx="16" fill="#dce8f5"/><rect x="950" y="350" width="280" height="22" rx="11" fill="#e5edf7"/><rect x="950" y="390" width="315" height="22" rx="11" fill="#e5edf7"/><rect x="950" y="445" width="170" height="48" rx="24" fill="#f18daf"/><text x="1035" y="477" textAnchor="middle" fontSize="20" fontWeight="900" fill="#fff">ADD PRODUCT</text></g>}
+{stage===6&&<g><rect x="540" y="235" width="840" height="320" rx="24" fill="#fff"/><text x="620" y="300" fontSize="34" fontWeight="900" fill="#31517e">SUNNY BOUQUET</text><rect x="620" y="330" width="680" height="18" rx="9" fill="#d8e5f4"/><rect x="620" y="370" width="620" height="18" rx="9" fill="#e5edf7"/><rect x="620" y="410" width="650" height="18" rx="9" fill="#e5edf7"/><rect x="620" y="465" width="300" height="45" rx="20" fill="#d9f1e4"/><text x="770" y="495" textAnchor="middle" fontSize="20" fontWeight="900" fill="#39765b">FLOWER DETAILS</text></g>}
+{stage===7&&<g><rect x="570" y="235" width="780" height="310" rx="24" fill="#edf5ff"/><text x="660" y="310" fontSize="28" fontWeight="900" fill="#31517e">PRODUCT PRICE</text><text x="660" y="390" fontSize="25" fill="#55749a">Regular price</text><rect x="940" y="355" width="300" height="48" rx="14" fill="#fff"/><text x="1090" y="388" textAnchor="middle" fontSize="25" fontWeight="900" fill="#31517e">$24.00</text><text x="660" y="465" fontSize="25" fill="#55749a">Stock quantity</text><rect x="940" y="430" width="300" height="48" rx="14" fill="#fff"/><text x="1090" y="463" textAnchor="middle" fontSize="25" fontWeight="900" fill="#31517e">12 bouquets</text></g>}
+{stage===8&&<g>{[0,1,2].map(i=><g key={i}><rect x={570+i*270} y="250" width="230" height="260" rx="22" fill={["#fce5ee","#e2f4e9","#e8efff"][i]}/><circle cx={685+i*270} cy="365" r="58" fill={colors[i]}/><path d={`M${685+i*270} 455 Q${625+i*270} 360 ${685+i*270} 300 Q${745+i*270} 360 ${685+i*270} 455Z`} fill="#70bd94"/><text x={685+i*270} y="490" textAnchor="middle" fontSize="19" fontWeight="900" fill="#405879">{["MAIN PHOTO","GALLERY 1","GALLERY 2"][i]}</text></g>)}</g>}
+{stage===9&&<g><rect x="560" y="230" width="800" height="320" rx="24" fill="#fff"/><rect x="600" y="270" width="270" height="235" rx="18" fill="#f8d7e4"/><circle cx="735" cy="370" r="60" fill="#f4b1c8"/><path d="M735 455 Q665 365 735 310 Q805 365 735 455Z" fill="#70bd94"/><text x="930" y="315" fontSize="31" fontWeight="900" fill="#31517e">SUNNY BOUQUET</text><text x="930" y="375" fontSize="27" fill="#55749a">$24.00</text><text x="930" y="435" fontSize="21" fill="#66829f">Fresh flowers, carefully arranged.</text><rect x="930" y="465" width="220" height="48" rx="22" fill="#f18daf"/><text x="1040" y="496" textAnchor="middle" fontSize="19" fontWeight="900" fill="#fff">VIEW PRODUCT</text></g>}
+{stage===10&&<g>{[0,1,2,3].map(i=><g key={i}><rect x={515+i*225} y="250" width="200" height="270" rx="22" fill="#fff" stroke="#e0e9f4" strokeWidth="3"/><rect x={535+i*225} y="270" width="160" height="130" rx="16" fill={["#f9dbe7","#e1f3e8","#e7efff","#fff0d9"][i]}/><circle cx={615+i*225} cy="330" r="36" fill={colors[i]}/><text x={615+i*225} y="445" textAnchor="middle" fontSize="18" fontWeight="900" fill="#405879">{["BOUQUET","ROSES","PLANT","GIFT"][i]}</text><text x={615+i*225} y="480" textAnchor="middle" fontSize="17" fill="#66829f">In stock</text></g>)}</g>}
+{stage===11&&<g><circle cx="960" cy="350" r={110*pulse} fill="#ffe1a0"/><path d="M905 350 L945 390 L1025 295" fill="none" stroke="#fff" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/><text x="960" y="505" textAnchor="middle" fontSize="48" fontWeight="900" fill="#31517e">OUR ONLINE SHOP IS GROWING!</text><text x="960" y="555" textAnchor="middle" fontSize="25" fill="#7186a1">Next: carts and customer orders</text></g>}
 </g>;
 };
 export const BrushingTeethSample:React.FC=()=>{
@@ -122,6 +74,6 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
 <text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'Alex':'Lucia'}</text>
 <text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
-<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 06</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 07</text>
 </svg></AbsoluteFill>;
 };
