@@ -6,7 +6,7 @@ const VOICE_URL = staticFile('final-audio.mp3');
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
 export const BrushingTeethSample: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useCurrentFrame() / 2;
   const cameraZoom = interpolate(frame, [0, 145, 290, 430, 620, 760, 899], [1, 1.18, 1.22, 1.02, 1.13, 1.08, 1], clamp);
   const cameraX = interpolate(frame, [0, 145, 290, 430, 620, 760, 899], [0, -235, 260, 0, -70, 120, 0], clamp);
   const cameraY = interpolate(frame, [0, 145, 290, 430, 620, 760, 899], [0, -35, -20, 0, -20, 10, 0], clamp);
@@ -18,21 +18,21 @@ export const BrushingTeethSample: React.FC = () => {
   const shotLabel = frame < 145 ? 'GOOD MORNING!' : frame < 290 ? 'ALEX SHOWS HOW' : frame < 430 ? 'LUCIA HAS A TURN' : frame < 620 ? 'BRUSH EVERY SIDE' : frame < 760 ? 'SPARKLING SMILES' : 'TWICE A DAY!';
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#b8e3e7', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: '#f9d6e5', overflow: 'hidden' }}>
       <Audio src={VOICE_URL} volume={1} />
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0 }}>
         <defs>
           <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#d8f3f0" />
-            <stop offset="100%" stopColor="#a8d7dc" />
+            <stop offset="0%" stopColor="#ffeaf2" />
+            <stop offset="100%" stopColor="#f2b9d1" />
           </linearGradient>
           <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#d9e8e7" />
-            <stop offset="100%" stopColor="#a8c6cc" />
+            <stop offset="0%" stopColor="#fbeaf0" />
+            <stop offset="100%" stopColor="#eabbd0" />
           </linearGradient>
           <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#faffff" />
-            <stop offset="100%" stopColor="#8dc5d0" />
+            <stop offset="100%" stopColor="#f2bfd5" />
           </linearGradient>
           <radialGradient id="glow"><stop offset="0%" stopColor="#fffbd0" stopOpacity=".85"/><stop offset="100%" stopColor="#fffbd0" stopOpacity="0"/></radialGradient>
           <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
@@ -45,7 +45,7 @@ export const BrushingTeethSample: React.FC = () => {
           {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${i * 220} 0 V790`} stroke="#ffffff" strokeOpacity=".14" strokeWidth="3" />)}
           <rect y="790" width="1920" height="290" fill="url(#floor)" />
           <path d="M0 790 H1920" stroke="#fff" strokeWidth="8" opacity=".55" />
-          <ellipse cx="960" cy="790" rx="760" ry="80" fill="#6b9da7" opacity=".15" filter="url(#softShadow)" />
+          <ellipse cx="960" cy="790" rx="760" ry="80" fill="#c77f9b" opacity=".15" filter="url(#softShadow)" />
 
           <rect x="650" y="72" width="620" height="365" rx="52" fill="#eaf9f8" stroke="#ffffff" strokeWidth="22" />
           <rect x="674" y="96" width="572" height="317" rx="35" fill="url(#mirror)" />
@@ -68,8 +68,8 @@ export const BrushingTeethSample: React.FC = () => {
 
           <g>
             <ellipse cx="575" cy="865" rx="190" ry="32" fill="#5b8491" opacity=".18" />
-            <rect x="455" y="670" width="245" height="35" rx="17" fill="#4a9eb0" />
-            <path d="M485 700 L500 850 M670 700 L650 850" stroke="#397e91" strokeWidth="22" strokeLinecap="round" />
+            <rect x="455" y="670" width="245" height="35" rx="17" fill="#e98fb5" />
+            <path d="M485 700 L500 850 M670 700 L650 850" stroke="#c96f94" strokeWidth="22" strokeLinecap="round" />
             <rect x="1160" y="670" width="245" height="35" rx="17" fill="#e98f9d" />
             <path d="M1190 700 L1205 850 M1375 700 L1355 850" stroke="#c96f83" strokeWidth="22" strokeLinecap="round" />
           </g>
@@ -86,7 +86,7 @@ export const BrushingTeethSample: React.FC = () => {
               <g transform={`translate(${650 + brushX} ${505 + brushY}) rotate(-28)`}>
                 <rect x="-9" y="-75" width="18" height="132" rx="9" fill="#ffcf58" stroke="#fff" strokeWidth="4" />
                 <rect x="-16" y="-91" width="32" height="27" rx="8" fill="#fff" />
-                {Array.from({length:5},(_,i)=><path key={i} d={`M${-12+i*6} -88 v18`} stroke="#75c8d0" strokeWidth="3"/>)}
+                {Array.from({length:5},(_,i)=><path key={i} d={`M${-12+i*6} -88 v18`} stroke="#e88fb5" strokeWidth="3"/>)}
               </g>
               <g transform={`translate(${1425 - brushX*.7} ${500 + brushY}) rotate(24)`} opacity={frame > 285 ? 1 : .15}>
                 <rect x="-9" y="-75" width="18" height="132" rx="9" fill="#ec91a3" stroke="#fff" strokeWidth="4" />
@@ -134,9 +134,9 @@ export const BrushingTeethSample: React.FC = () => {
         <rect x="0" y="0" width="1920" height="130" fill="url(#wall)" opacity=".0" />
         <g opacity=".9">
           <rect x="72" y="62" width="390" height="72" rx="36" fill="#ffffff" fillOpacity=".76" />
-          <text x="267" y="108" textAnchor="middle" fontSize="29" fontWeight="800" letterSpacing="3" fill="#367d8b">{shotLabel}</text>
+          <text x="267" y="108" textAnchor="middle" fontSize="29" fontWeight="800" letterSpacing="3" fill="#a94d78">{shotLabel}</text>
         </g>
-        <rect x="0" y="1010" width="1920" height="70" fill="#164b5b" opacity=".08" />
+        <rect x="0" y="1010" width="1920" height="70" fill="#8d4668" opacity=".08" />
         <path d={`M0 1010 H${1920*lightPulse}`} stroke="#fff4ba" strokeWidth="7" opacity=".7" />
       </svg>
     </AbsoluteFill>
