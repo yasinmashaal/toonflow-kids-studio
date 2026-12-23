@@ -74,6 +74,6 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
 <text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'Alex':'Lucia'}</text>
 <text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
-<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 07</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 08</text>
 </svg></AbsoluteFill>;
 };
