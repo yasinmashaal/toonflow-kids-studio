@@ -41,10 +41,20 @@ export const RobotDiscoversRain: React.FC = () => {
     "The robot touches the cold window. Outside, the city glows beneath the storm. Beside it, a warm cup sends steam into the air.",
     "Perhaps wonder is not something you are born with. Perhaps it begins when you pause, look closer, and discover the world."
   ];
+  const shot = Math.min(14, Math.floor(f / 80));
+  // Fifteen deliberate camera setups across the apartment, window, tabletop and city-facing views.
+  const cameraViews = [
+    "0 0 1080 1920", "80 180 900 1600", "120 250 760 1350",
+    "390 300 560 1000", "610 360 420 750", "420 40 620 1100",
+    "0 500 1080 1920", "560 900 480 850", "650 1080 360 640",
+    "180 650 720 1280", "300 220 650 1155", "0 300 1080 1920",
+    "470 520 520 925", "90 700 900 1600", "0 0 1080 1920"
+  ];
+  const camera = { viewBox: cameraViews[shot] };
   const fade = interpolate(f % 300, [0,18,282,300],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   return <AbsoluteFill style={{backgroundColor:'#091827',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
     <Audio src={staticFile('robot-narration.wav')} volume={1}/>
-    <svg width="100%" height="100%" viewBox="0 0 1080 1920">
+    <svg width="100%" height="100%" viewBox={camera.viewBox}>
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#091a30"/><stop offset=".48" stopColor="#294765"/><stop offset="1" stopColor="#70849a"/></linearGradient>
         <linearGradient id="porcelain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff"/><stop offset=".32" stopColor="#dce5eb"/><stop offset=".7" stopColor="#aab9c5"/><stop offset="1" stopColor="#f4f6f7"/></linearGradient>
