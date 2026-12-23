@@ -2,11 +2,12 @@
   "name": "toonflow-kids-studio",
   "version": "0.1.0",
   "private": true,
-  "description": "A free-first 2D educational animation studio for children, powered by Remotion.",
+  "description": "A free-first educational and cinematic video studio powered by Remotion.",
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render:sample": "remotion render src/index.ts WordPressLesson out/wordpress-lesson-3min.mp4",
     "render:robot": "remotion render src/index.ts RobotDiscoversRain out/the-robot-who-discovered-rain.mp4",
+    "render:youtube-income": "remotion render src/index.ts YouTubeIncomeFilm out/youtube-income-with-chatgpt.mp4 --codec h264 --crf 18",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
