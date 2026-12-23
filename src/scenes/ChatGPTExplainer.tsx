@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 
-const wrapCaption = (value:string, limit=48):string[] => { const words=value.split(' '); const lines:string[]=[]; let line=''; for (const word of words) { const next=line ? line+' '+word : word; if (next.length>limit && line) { lines.push(line); line=word; } else line=next; } if (line) lines.push(line); return lines.slice(0,4); };
+const wrapCaption = (value:string, limit=36):string[] => { const words=value.split(' '); const lines:string[]=[]; let line=''; for (const word of words) { const next=line ? line+' '+word : word; if (next.length>limit && line) { lines.push(line); line=word; } else line=next; } if (line) lines.push(line); return lines.slice(0,4); };
 
 const scenes = [
  {title:'MEET CHATGPT',line:'Hello! I am your AI guide to ChatGPT.',panel:'INTRO'},
@@ -61,8 +61,7 @@ const ScreenPanel:React.FC<{kind:string;f:number}> = ({kind,f}) => {
   <rect x="18" y="18" width="484" height="1004" rx="25" fill="url(#screen)"/>
   <rect x="35" y="40" width="450" height="74" rx="18" fill="#0b2032"/>
   <g transform="translate(77 77)" fill="none" stroke="#a8f4fa" strokeWidth="8" strokeLinecap="round">
-   <path d="M-22 -8 Q-20 -30 3 -30 Q20 -30 25 -12 Q43 -4 37 15 Q31 31 12 28 Q0 46 -18 33 Q-36 25 -30 6 Q-43 -6 -22 -8Z"/>
-   <path d="M-13 -16 L14 16 M13 -17 L-14 16"/>
+   <ellipse cx="0" cy="-17" rx="14" ry="23"/><ellipse cx="0" cy="-17" rx="14" ry="23" transform="rotate(60)"/><ellipse cx="0" cy="-17" rx="14" ry="23" transform="rotate(120)"/>
   </g>
   <text x="125" y="88" fill="#f3fbff" fontSize="31" fontWeight="700">ChatGPT</text>
   <text x="60" y="170" fill="#8fb5cb" fontSize="17" letterSpacing="3">{kind}</text>
