@@ -4,78 +4,130 @@ import { Character } from '../components/Character';
 
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 const captions = [
-  { start: 0, end: 175, who: 'ALEX', text: "Hi, friends! Today we're learning how to brush our teeth." },
-  { start: 175, end: 355, who: 'ALEX', text: 'Use just a tiny, pea-sized dot of toothpaste.' },
-  { start: 355, end: 535, who: 'ALEX', text: 'Brush the outside, then the inside of every tooth.' },
-  { start: 535, end: 720, who: 'LUCIA', text: 'Hold your toothbrush softly and use little circles.' },
-  { start: 720, end: 910, who: 'LUCIA', text: "Don't forget your back teeth and the gumline!" },
-  { start: 910, end: 1120, who: 'LUCIA', text: 'When you finish, spit, then rinse your toothbrush.' },
-  { start: 1120, end: 1370, who: 'ALEX & LUCIA', text: 'Great job! Brush gently for two minutes, twice a day.' },
-  { start: 1370, end: 1800, who: 'ALEX & LUCIA', text: 'Keep smiling, little stars!' },
+  { start: 0, end: 180, who: 'ALEX', text: 'Hello, little stars! Welcome to our classroom.' },
+  { start: 180, end: 430, who: 'ALEX', text: 'Today we will learn how to design a website.' },
+  { start: 430, end: 690, who: 'ALEX', text: 'A website is like a digital home. It needs a name and a welcoming front door.' },
+  { start: 690, end: 960, who: 'LUCIA', text: 'The logo tells everyone whose website this is. The menu helps visitors explore.' },
+  { start: 960, end: 1200, who: 'LUCIA', text: 'A bright banner says hello. Colorful cards show what the website offers.' },
+  { start: 1200, end: 1450, who: 'LUCIA', text: 'The contact section helps people get in touch. Let’s check every button!' },
+  { start: 1450, end: 1650, who: 'ALEX & LUCIA', text: 'Hooray! We designed a website together!' },
+  { start: 1650, end: 1800, who: 'ALEX & LUCIA', text: 'Keep learning, little stars!' },
 ];
+
+const ScreenLesson: React.FC<{ stage: number; frame: number }> = ({ stage, frame }) => {
+  const pulse = 0.94 + Math.sin(frame / 10) * 0.035;
+  const titles = ['OUR DIGITAL HOME', '1. THE LOGO', '2. THE MENU', '3. THE WELCOME BANNER', '4. COLORFUL CONTENT CARDS', '5. CONTACT & TEST'];
+  return (
+    <g>
+      <rect x="365" y="115" width="1190" height="510" rx="28" fill="#16294b" stroke="#fff" strokeWidth="13" />
+      <rect x="382" y="132" width="1156" height="476" rx="17" fill="#f8fbff" />
+      <rect x="382" y="132" width="1156" height="62" rx="17" fill="#243b67" />
+      <circle cx="414" cy="163" r="9" fill="#ff8fa8"/><circle cx="443" cy="163" r="9" fill="#ffd36c"/><circle cx="472" cy="163" r="9" fill="#8de0c0"/>
+      <text x="960" y="173" textAnchor="middle" fontSize="25" fontWeight="800" fill="#fff" letterSpacing="2">{titles[stage]}</text>
+      {stage === 0 && <g>
+        <rect x="550" y="235" width="820" height="285" rx="24" fill="#eaf3ff" />
+        <circle cx="960" cy="335" r="62" fill="#ffca65" />
+        <path d="M925 340 L950 365 L1000 300" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round"/>
+        <text x="960" y="445" textAnchor="middle" fontSize="46" fontWeight="900" fill="#31517e">A WEBSITE IS A DIGITAL HOME</text>
+        <text x="960" y="485" textAnchor="middle" fontSize="24" fill="#617797">Let's build one together!</text>
+      </g>}
+      {stage === 1 && <g>
+        <rect x="540" y="245" width="840" height="260" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
+        <circle cx="680" cy="375" r="72" fill="#ffca65"/>
+        <path d="M650 380 L680 335 L710 380 L680 420Z" fill="#fff"/>
+        <text x="800" y="365" fontSize="53" fontWeight="900" fill="#29466f">SUNNY STUDIO</text>
+        <text x="800" y="410" fontSize="27" fill="#6a7f9d">A logo is your website's name and symbol.</text>
+        <path d="M650 485 H1270" stroke="#a9c5e8" strokeWidth="5" strokeDasharray="12 12"/>
+      </g>}
+      {stage === 2 && <g>
+        <rect x="520" y="235" width="880" height="300" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
+        <rect x="550" y="260" width="820" height="65" rx="12" fill="#e8f0ff"/>
+        <text x="590" y="303" fontSize="29" fontWeight="900" fill="#31517e">SUNNY STUDIO</text>
+        {['HOME','ABOUT','GALLERY','CONTACT'].map((t,i)=><g key={t}><rect x={850+i*125} y="276" width="110" height="34" rx="17" fill={i===0?'#8edcc7':'#d7e4f6'}/><text x={905+i*125} y="299" textAnchor="middle" fontSize="15" fontWeight="800" fill="#29466f">{t}</text></g>)}
+        <text x="960" y="415" textAnchor="middle" fontSize="34" fontWeight="800" fill="#385a85">A MENU MAKES IT EASY TO EXPLORE</text>
+        <text x="960" y="463" textAnchor="middle" fontSize="23" fill="#7186a1">Home • About • Gallery • Contact</text>
+      </g>}
+      {stage === 3 && <g>
+        <rect x="520" y="235" width="880" height="300" rx="20" fill="#dff4f2"/>
+        <circle cx="1220" cy="350" r={88*pulse} fill="#ffca65"/>
+        <path d="M1170 365 Q1220 285 1270 365" fill="none" stroke="#fff" strokeWidth="15" strokeLinecap="round"/>
+        <text x="600" y="335" fontSize="46" fontWeight="900" fill="#31517e">HELLO, FRIENDS!</text>
+        <text x="600" y="390" fontSize="27" fill="#4d718d">Welcome to our happy place.</text>
+        <rect x="600" y="430" width="230" height="58" rx="29" fill="#f18daf"/>
+        <text x="715" y="468" textAnchor="middle" fontSize="22" fontWeight="900" fill="#fff">EXPLORE</text>
+      </g>}
+      {stage === 4 && <g>
+        {[0,1,2].map((i)=><g key={i}>
+          <rect x={555+i*275} y="245" width="245" height="245" rx="18" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
+          <rect x={575+i*275} y="265" width="205" height="115" rx="13" fill={['#ffd6e5','#d6e9ff','#d7f3e7'][i]}/>
+          <circle cx={677+i*275} cy="322" r="34" fill={['#f18daf','#73aee8','#6dc6a4'][i]}/>
+          <text x={677+i*275} y="420" textAnchor="middle" fontSize="24" fontWeight="900" fill="#31517e">{['ABOUT US','OUR WORK','OUR IDEAS'][i]}</text>
+          <text x={677+i*275} y="457" textAnchor="middle" fontSize="18" fill="#7186a1">A little info card</text>
+        </g>)}
+      </g>}
+      {stage >= 5 && <g>
+        <rect x="540" y="235" width="840" height="300" rx="20" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
+        <rect x="590" y="280" width="360" height="205" rx="16" fill="#e8f0ff"/>
+        <text x="770" y="325" textAnchor="middle" fontSize="28" fontWeight="900" fill="#31517e">CONTACT US</text>
+        <rect x="640" y="350" width="260" height="36" rx="10" fill="#fff" stroke="#bdd0e8" strokeWidth="2"/>
+        <rect x="640" y="400" width="260" height="36" rx="10" fill="#fff" stroke="#bdd0e8" strokeWidth="2"/>
+        <rect x="1010" y="315" width="270" height="120" rx="20" fill="#d7f3e7"/>
+        <path d="M1060 375 L1100 410 L1230 340" fill="none" stroke="#48ae87" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round"/>
+        <text x="1145" y="475" textAnchor="middle" fontSize="25" fontWeight="900" fill="#31517e">BUTTONS WORK!</text>
+      </g>}
+      <text x="960" y="574" textAnchor="middle" fontSize="22" fontWeight="800" fill="#7186a1">WATCH • LEARN • CREATE</text>
+    </g>
+  );
+};
 
 export const BrushingTeethSample: React.FC = () => {
   const frame = useCurrentFrame();
-  const cameraZoom = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [1, 1.08, 1.14, 1.08, 1.12, 1], clamp);
-  const cameraX = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [0, -85, 95, 0, -45, 0], clamp);
-  const cameraY = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [0, -12, -18, 0, -10, 0], clamp);
+  const cameraZoom = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [1, 1.035, 1.07, 1.035, 1.06, 1], clamp);
+  const cameraX = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [0, -22, 24, 0, -15, 0], clamp);
+  const cameraY = interpolate(frame, [0, 360, 720, 1080, 1440, 1800], [0, -8, -12, 0, -7, 0], clamp);
   const active = captions.find(c => frame >= c.start && frame < c.end) ?? captions[captions.length - 1];
   const isAlex = active.who === 'ALEX';
   const isLucia = active.who === 'LUCIA';
-  const brushing = frame > 160 && frame < 1120;
-  const foam = interpolate(frame, [260, 440, 1040, 1190], [0, 1, 1, 0], clamp);
-  const sparkle = interpolate(frame, [1120, 1240, 1800], [0, 1, 0.65], clamp);
-  const pulse = 0.5 + Math.sin(frame / 22) * 0.12;
-  const label = frame < 360 ? 'HELLO, LITTLE STARS!' : frame < 720 ? 'ALEX SHOWS US' : frame < 1120 ? 'LUCIA SHOWS US' : frame < 1440 ? 'CLEAN & SHINY!' : 'BRUSH TWICE A DAY!';
+  const stage = frame < 360 ? 0 : frame < 620 ? 1 : frame < 880 ? 2 : frame < 1120 ? 3 : frame < 1380 ? 4 : 5;
+  const sparkle = interpolate(frame, [0, 120, 1800], [0, 1, 0.7], clamp);
+  const label = frame < 360 ? 'WELCOME TO OUR CLASS!' : frame < 620 ? 'WHAT IS A WEBSITE?' : frame < 880 ? 'MAKE A LOGO & MENU' : frame < 1120 ? 'DESIGN THE BANNER' : frame < 1380 ? 'ADD CONTENT CARDS' : 'CHECK YOUR WEBSITE!';
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#f9d6e5', overflow: 'hidden' }}>
+    <AbsoluteFill style={{ backgroundColor: '#d9e8f7', overflow: 'hidden' }}>
       <Audio src={staticFile('final-audio.mp3')} volume={1} />
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{ position: 'absolute', inset: 0 }}>
         <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fff1f7"/><stop offset="100%" stopColor="#f4c4d9"/></linearGradient>
-          <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#fff7fa"/><stop offset="100%" stopColor="#e9b9cf"/></linearGradient>
-          <linearGradient id="mirror" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#faffff"/><stop offset="100%" stopColor="#d7f4f3"/></linearGradient>
-          <radialGradient id="glow"><stop offset="0%" stopColor="#fffbd0" stopOpacity=".9"/><stop offset="100%" stopColor="#fffbd0" stopOpacity="0"/></radialGradient>
-          <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
+          <linearGradient id="classWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#dcecff"/><stop offset="100%" stopColor="#f4e9f8"/></linearGradient>
+          <linearGradient id="classFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e9f3ff"/><stop offset="100%" stopColor="#c8d9ef"/></linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
         </defs>
         <g transform={`translate(960 540) scale(${cameraZoom}) translate(-960 -540) translate(${cameraX} ${cameraY})`}>
-          <rect width="1920" height="1080" fill="url(#wall)"/>
-          {Array.from({length:10},(_,i)=><path key={i} d={`M${i*220} 0 V790`} stroke="#fff" strokeOpacity=".2" strokeWidth="3"/>)}
-          <rect y="790" width="1920" height="290" fill="url(#floor)"/>
-          <path d="M0 790 H1920" stroke="#fff" strokeWidth="8" opacity=".65"/>
-          <ellipse cx="960" cy="820" rx="760" ry="70" fill="#b86d91" opacity=".16" filter="url(#shadow)"/>
-          <rect x="650" y="72" width="620" height="365" rx="52" fill="#d8f1ef" stroke="#fff" strokeWidth="22"/>
-          <rect x="674" y="96" width="572" height="317" rx="35" fill="url(#mirror)"/>
-          <path d="M710 340 Q900 120 1190 135" fill="none" stroke="#fff" strokeWidth="24" opacity=".45"/>
-          <rect x="805" y="447" width="320" height="18" rx="9" fill="#8bbbc0"/>
-          <rect x="710" y="464" width="510" height="38" rx="18" fill="#f8ffff"/>
-          <path d="M825 500 Q960 520 1095 500 L1070 545 Q960 570 850 545Z" fill="#8cc7d0"/>
-          <ellipse cx="960" cy="520" rx="112" ry="18" fill="#e9ffff"/>
-          <path d="M910 540 Q960 600 1010 540" fill="none" stroke="#6faab5" strokeWidth="16" strokeLinecap="round"/>
-          <path d="M960 600 V690" stroke="#75aeb8" strokeWidth="20" strokeLinecap="round"/>
-          <g><rect x="355" y="570" width="110" height="105" rx="18" fill="#fff"/><rect x="370" y="585" width="80" height="75" rx="12" fill="#a5dce0"/><rect x="1450" y="565" width="110" height="110" rx="18" fill="#fff"/><rect x="1465" y="580" width="80" height="80" rx="12" fill="#f5c5d0"/></g>
+          <rect width="1920" height="1080" fill="url(#classWall)"/>
+          <path d="M0 760 H1920 V1080 H0Z" fill="url(#classFloor)"/>
+          <path d="M0 760 H1920" stroke="#fff" strokeWidth="8" opacity=".8"/>
+          <g opacity=".55"><rect x="95" y="175" width="190" height="300" rx="18" fill="#fff"/><path d="M190 175 V475 M95 325 H285" stroke="#b6d2ee" strokeWidth="8"/><circle cx="190" cy="275" r="55" fill="#ffdf91"/><path d="M130 430 Q190 350 250 430" fill="none" stroke="#8acbb4" strokeWidth="16"/></g>
+          <g opacity=".65"><rect x="1640" y="175" width="185" height="300" rx="18" fill="#fff"/><path d="M1732 175 V475 M1640 325 H1825" stroke="#b6d2ee" strokeWidth="8"/><circle cx="1732" cy="275" r="55" fill="#f6c6d9"/><path d="M1670 430 Q1732 350 1794 430" fill="none" stroke="#8acbb4" strokeWidth="16"/></g>
+          <ellipse cx="960" cy="870" rx="780" ry="80" fill="#536f9a" opacity=".14" filter="url(#softShadow)"/>
+          <ScreenLesson stage={stage} frame={frame}/>
+          <rect x="885" y="625" width="150" height="100" rx="15" fill="#9bb6d7"/>
+          <path d="M860 725 H1060 L1090 760 H830Z" fill="#6e91bc"/>
+          <rect x="910" y="635" width="100" height="12" rx="6" fill="#d8e8f7"/>
           <g>
-            <ellipse cx="575" cy="865" rx="190" ry="32" fill="#5b8491" opacity=".18"/>
-            <rect x="455" y="670" width="245" height="35" rx="17" fill="#e98fb5"/><path d="M485 700 L500 850 M670 700 L650 850" stroke="#c96f94" strokeWidth="22" strokeLinecap="round"/>
-            <rect x="1160" y="670" width="245" height="35" rx="17" fill="#e98f9d"/><path d="M1190 700 L1205 850 M1375 700 L1355 850" stroke="#c96f83" strokeWidth="22" strokeLinecap="round"/>
+            <rect x="330" y="700" width="310" height="36" rx="18" fill="#eaa0bd"/><path d="M360 735 L380 900 M610 735 L590 900" stroke="#bd799c" strokeWidth="22" strokeLinecap="round"/>
+            <rect x="1280" y="700" width="310" height="36" rx="18" fill="#eaa0bd"/><path d="M1310 735 L1330 900 M1560 735 L1540 900" stroke="#bd799c" strokeWidth="22" strokeLinecap="round"/>
           </g>
-          <g transform="translate(560 295) scale(.48)"><Character kind="boy" x={0} scale={1} action={brushing ? 'brush' : frame > 1370 ? 'wave' : 'idle'}/></g>
-          <g transform="translate(1335 295) scale(.48)"><Character kind="girl" x={0} scale={1} action={brushing ? 'brush' : frame > 1370 ? 'wave' : 'idle'}/></g>
-          {brushing && <g>
-            <g transform={`translate(${650+Math.sin(frame/7)*15} ${505+Math.cos(frame/8)*8}) rotate(-28)`}><rect x="-9" y="-75" width="18" height="132" rx="9" fill="#ffcf58" stroke="#fff" strokeWidth="4"/><rect x="-16" y="-91" width="32" height="27" rx="8" fill="#fff"/></g>
-            <g transform={`translate(${1425-Math.sin(frame/7)*11} ${500+Math.cos(frame/8)*8}) rotate(24)`} opacity={frame>700?1:.18}><rect x="-9" y="-75" width="18" height="132" rx="9" fill="#ec91a3" stroke="#fff" strokeWidth="4"/><rect x="-16" y="-91" width="32" height="27" rx="8" fill="#fff"/></g>
-          </g>}
-          {Array.from({length:24},(_,i)=>{const x=390+(i*83)%1150;const y=520+((i*71+frame*1.1)%300);return <circle key={i} cx={x} cy={y} r={5+(i%4)*3} fill="#fff" opacity={foam*(.2+(i%3)*.1)}/>;})}
-          <g opacity={sparkle}>{Array.from({length:22},(_,i)=>{const x=350+(i*137)%1220;const y=170+((i*83)%500)+Math.sin(frame/12+i)*14;return <path key={i} d={`M${x} ${y-15} l5 11 12 4 -12 5 -5 12 -5 -12 -12 -5 12 -4Z`} fill="#fff5a8" stroke="#fff" strokeWidth="2"/>;})}<circle cx="960" cy="390" r="310" fill="url(#glow)" opacity=".25"/></g>
+          <g transform="translate(485 445) scale(.43)"><Character kind="boy" x={0} scale={1} action={frame > 1550 ? 'wave' : 'idle'}/></g>
+          <g transform="translate(1435 445) scale(.43)"><Character kind="girl" x={0} scale={1} action={frame > 1550 ? 'wave' : 'idle'}/></g>
+          {Array.from({length:28},(_,i)=>{const x=280+(i*97)%1360;const y=205+((i*73+frame*1.35)%440);return <g key={i} opacity={sparkle*(.3+(i%3)*.15)}><path d={`M${x} ${y-8} l3 6 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3Z`} fill="#fff" /></g>;})}
+          <g><rect x="740" y="785" width="440" height="54" rx="27" fill="#fff" opacity=".9"/><text x="960" y="821" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">OUR LITTLE DIGITAL CLASSROOM</text></g>
         </g>
-        <g opacity=".95"><rect x="72" y="55" width="440" height="78" rx="39" fill="#fff" fillOpacity=".82"/><text x="292" y="105" textAnchor="middle" fontSize="29" fontWeight="800" letterSpacing="2" fill="#a94d78">{label}</text></g>
-        <g><rect x="170" y="875" width="1580" height="150" rx="38" fill="#fff" fillOpacity=".91" stroke="#f3a9c8" strokeWidth="5"/>
-          <rect x="205" y="895" width="240" height="42" rx="21" fill={isAlex?'#d7f2e7':isLucia?'#ffe1eb':'#f6e5b4'}/>
-          <text x="325" y="924" textAnchor="middle" fontSize="23" fontWeight="800" fill="#7d4965">{active.who}</text>
-          <text x="960" y="982" textAnchor="middle" fontSize="36" fontWeight="700" fill="#65445a">{active.text}</text>
+        <g opacity=".97"><rect x="72" y="48" width="500" height="78" rx="39" fill="#fff" fillOpacity=".9"/><text x="322" y="99" textAnchor="middle" fontSize="28" fontWeight="900" letterSpacing="1.5" fill="#49688f">{label}</text></g>
+        <g><rect x="145" y="900" width="1630" height="130" rx="34" fill="#fff" fillOpacity=".94" stroke="#b7cde8" strokeWidth="5"/>
+          <rect x="180" y="920" width="245" height="42" rx="21" fill={isAlex?'#d7f2e7':isLucia?'#ffe1eb':'#f6e5b4'}/>
+          <text x="302" y="949" textAnchor="middle" fontSize="22" fontWeight="900" fill="#49688f">{active.who}</text>
+          <text x="960" y="1000" textAnchor="middle" fontSize="35" fontWeight="700" fill="#405879">{active.text}</text>
         </g>
-        <path d={`M0 1060 H${1920*pulse}`} stroke="#fff" strokeWidth="7" opacity=".7"/>
+        <path d={`M0 1060 H${1920*(.5+Math.sin(frame/18)*.12)}`} stroke="#fff" strokeWidth="7" opacity=".75"/>
       </svg>
     </AbsoluteFill>
   );
