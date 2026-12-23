@@ -1,4 +1,5 @@
 name: Render Robot Discovers Rain
+# Free hosted runner probe passed; render the updated 15-shot cut.
 on:
   push:
     paths:
