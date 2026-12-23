@@ -39,6 +39,19 @@ const Robot: React.FC<{ frame:number; x?:number; y?:number; scale?:number; reach
  </g>;
 };
 
+const Human:React.FC<{x:number;y:number;scale?:number;coat?:string;skin?:string;frame:number;walk?:boolean}> = ({x,y,scale=1,coat='#435b72',skin='#d9a77f',frame,walk=false}) => {
+ const step=walk?Math.sin(frame/5)*17:0;
+ return <g transform={"translate("+x+" "+y+") scale("+scale+")"}>
+  <ellipse cx="0" cy="220" rx="48" ry="12" fill="#050b12" opacity=".45"/>
+  <circle cx="0" cy="-92" r="37" fill={skin}/>
+  <path d="M-34 -111 Q-38 -151 0 -151 Q40 -145 35 -103 L20 -122 L-18 -124Z" fill="#302b2a"/>
+  <path d="M-48 -48 Q0 -72 48 -48 L58 90 L-58 90Z" fill={coat} stroke="#b5c3cb" strokeWidth="4"/>
+  <path d={"M-38 85 L-42 "+(170+step)+" L-20 "+(218+step)+" M38 85 L42 "+(170-step)+" L20 "+(218-step)} fill="none" stroke="#263746" strokeWidth="23" strokeLinecap="round"/>
+  <path d="M-43 -35 L-82 45 M43 -35 L82 45" stroke={coat} strokeWidth="19" strokeLinecap="round"/>
+  <path d="M-12 -35 L0 65 L12 -35" stroke="#d7e0e5" strokeWidth="4" opacity=".45"/>
+ </g>;
+};
+
 const City:React.FC<{f:number}> = ({f}) => <g>
  <rect width="1080" height="1920" fill="url(#nightSky)"/>
  <circle cx="850" cy="300" r="158" fill="#e6f0ff" opacity=".13" filter="url(#soft)"/>
@@ -105,6 +118,8 @@ const LivingRoom:React.FC<{f:number; showRobot?:boolean}> = ({f,showRobot=true})
  {/* side table and coffee */}
  <rect x="420" y="1570" width="240" height="26" rx="12" fill="#95694f"/><path d="M450 1595 V1745 M630 1595 V1745" stroke="#65483a" strokeWidth="15"/>
  <g transform="translate(550 1510)"><path d="M-38 0 H38 L30 62 Q0 83 -30 62Z" fill="#f0e5d7" stroke="#b6a99b" strokeWidth="5"/><path d="M38 10 Q85 0 75 37 Q68 57 34 50" fill="none" stroke="#f0e5d7" strokeWidth="10"/><path d="M-12 -10 Q-40 -60 -5 -85 M10 -10 Q-5 -54 25 -90" stroke="#fff" strokeWidth="5" opacity=".7" fill="none"/></g>
+ <Human x={285} y={1300} scale={.57} coat="#8a5148" skin="#c98e6c" frame={f}/>
+ <Human x={815} y={1300} scale={.57} coat="#415d78" skin="#e0b28c" frame={f}/>
  {showRobot && <Robot frame={f} x={555} y={1100} scale={.73} reach={true}/>}
 </g>;
 
@@ -158,6 +173,13 @@ export const RobotDiscoversRain:React.FC = () => {
     <Car x={100+((f*2)%760)} y={1500} scale={shot.scene==='car'?1.5:1} color="#b6c8d6" light/>
     <Car x={800-((f*1.3)%650)} y={1680} scale={.85} color="#812f3d" light/>
     <Weather f={f} amount={100}/>
+    {shot.scene==='street' && <g>
+      <Human x={190+((f*1.1)%160)} y={1280} scale={.82} coat="#9a4f48" skin="#d9a27c" frame={f} walk/>
+      <Human x={520+((f*.8)%130)} y={1330} scale={.7} coat="#536b86" skin="#8d6048" frame={f+22} walk/>
+      <Human x={900-((f*.9)%150)} y={1270} scale={.88} coat="#7b7650" skin="#e4b58e" frame={f+11} walk/>
+      <Robot frame={f} x={360+Math.sin(f/20)*35} y={1170} scale={.42}/>
+      <Robot frame={f+40} x={720+Math.sin(f/23)*30} y={1210} scale={.36}/>
+    </g>}
     {shot.scene==='puddle' && <g><ellipse cx="540" cy="1660" rx="400" ry="105" fill="#314e68" opacity=".85"/><ellipse cx="540" cy="1660" rx="300" ry="50" fill="#e9c47d" opacity=".22"/><circle cx="540" cy="1635" r="32" fill="#e8f4ff" opacity=".6"/></g>}
    </g>}
    {shot.scene==='eye' && <g><rect width="1080" height="1920" fill="#091a2b"/><Robot frame={f} x={560} y={950} scale={1.7}/><circle cx="560" cy="1090" r="110" fill="#d8f3ff" opacity=".08" filter="url(#soft)"/><path d="M0 420 Q540 280 1080 420" stroke="#b6dfff" strokeWidth="5" opacity=".2" fill="none"/></g>}
