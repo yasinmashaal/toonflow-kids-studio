@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "render:sample": "remotion render src/index.ts WordPressLesson out/wordpress-lesson-3min.mp4",
+    "render:robot": "remotion render src/index.ts RobotDiscoversRain out/the-robot-who-discovered-rain.mp4",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
