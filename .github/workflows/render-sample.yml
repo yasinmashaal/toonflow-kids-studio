@@ -40,7 +40,25 @@ jobs:
             printf "file '%s/public/line%s.wav'\n" "$PWD" "$i" >> public/voices.txt
             if [ "$i" -lt 8 ]; then printf "file '%s/public/pause.wav'\n" "$PWD" >> public/voices.txt; fi
           done
-          ffmpeg -y -f concat -safe 0 -i public/voices.txt -c:a libmp3lame -b:a 192k public/dialogue.mp3
+          python3 - <<'PY'
+          import subprocess
+          slots=[145/30,135/30,160/30,180/30,170/30,130/30,160/30,720/30]
+          concat=[]
+          for i,slot in enumerate(slots,1):
+              src=f"public/line{i}.wav"
+              probe=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",src],text=True)
+              duration=float(probe.strip())
+              target=max(0.5,slot-0.12)
+              tempo=max(1.0,duration/target)
+              if tempo>1.5:
+                  raise SystemExit(f"Dialogue line {i} is too long ({duration:.2f}s) for its caption window ({slot:.2f}s).")
+              out=f"public/line{i}-timed.wav"
+              subprocess.run(["ffmpeg","-y","-i",src,"-af",f"atempo={tempo:.5f},apad,atrim=duration={slot:.5f}","-ar","44100","-ac","2","-c:a","pcm_s16le",out],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+              concat.append(f"file '{out}'")
+          with open("public/voices-timed.txt","w") as f:
+              f.write("\\n".join(concat)+"\\n")
+          subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i","public/voices-timed.txt","-c:a","libmp3lame","-b:a","192k","public/dialogue.mp3"],check=True)
+          PY
           python3 - <<'PY'
           import math, wave, struct
           sr=44100; duration=60
