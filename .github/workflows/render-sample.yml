@@ -1,5 +1,5 @@
 name: Render ToonFlow Kids Website Design lesson
-# Episode 4: design beautiful website pages with Alex and Lucia
+# Episode 5: create and manage website content and pictures with Alex and Lucia
 on:
   push:
     branches: [main]
@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Welcome back! Last time, we built the pages of Sunny Garden. Today, we will make each page look beautiful and easy to explore!" --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "A great page has a clear order. Make the most important message big, keep supporting details smaller, and help visitors know where to look first!" --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "Start with a hero section. It is the first big area visitors see, with a welcoming headline, a lovely flower photo, and one helpful button!" --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "Under the hero, arrange sections in a helpful order. Introduce the shop, show popular flowers, and then share what makes Sunny Garden special!" --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "Show flowers in neat cards. Give each card a clear photo, a short name, and a simple detail so visitors can compare choices quickly!" --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "Keep the design consistent. Reuse the same colors, button shapes, and heading styles across the pages so the whole website feels like one place!" --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "Choose easy-to-read fonts. Use just a few font sizes, make headings stand out, and leave enough space around every line of text!" --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "Give every section room to breathe. Align pictures and text, keep even gaps, and avoid squeezing too many things into one small space!" --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "Now improve the About page. Add a friendly story about the flower shop, a real team picture, and a short note about what you care about!" --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "Make the Contact page easy to use. Show the shop address, opening hours, phone number, and contact form in a clear, tidy layout!" --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "Add a clear call to action. Tell visitors exactly what to do next, like explore the flowers or send a message, and make the button easy to spot!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "Look at every page together. Check the headings, photos, spacing, and buttons. Sunny Garden now has a beautiful design ready for its next improvements!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our pages look beautiful. Today, let’s fill them with helpful words, lovely pictures, and fresh stories for every visitor!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "First, plan the message for each page. The Home page welcomes visitors, About tells our story, Flowers introduces the collection, and Contact helps people reach us!" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "Open the WordPress Media Library. It keeps your uploaded pictures and files together, so you can find and reuse the right image whenever you need it!" --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "Give every image a clear file name before uploading. Names like sunny-yellow-tulips are much easier to recognize than a camera number!" --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "Choose pictures that match your message. A bright flower photo can show the feeling of Sunny Garden, while a team photo helps visitors meet the people behind it!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Use the image settings to choose how a picture fits its space. Keep the important part visible, and make sure the photo looks good without stretching!" --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "Now write short, friendly paragraphs. Start with the main idea, use simple words, and split long text into small sections that are easy to read!" --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "Add useful details to each flower description: its name, color, a little about it, and the occasion it might brighten. Help visitors understand what makes it special!" --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "Use headings to organize longer content. A clear heading tells readers what the next section is about, and short paragraphs make the page feel welcoming!" --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "A photo gallery can tell a story. Group pictures that belong together, choose a tidy layout, and check that every image supports the page topic!" --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "Before saving, read everything aloud. Fix spelling, check names and details, and make sure every picture and paragraph belongs on the page!" --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "Wonderful work! Sunny Garden now has clear page content, organized pictures, and helpful flower descriptions. Next time, we’ll add more useful website features!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
@@ -78,6 +78,6 @@ jobs:
           test -s out/wordpress-lesson-3min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-episode4-website-design-3min
+          name: toonflow-episode5-content-and-pictures-3min
           path: out/wordpress-lesson-3min.mp4
           if-no-files-found: error
