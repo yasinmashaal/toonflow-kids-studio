@@ -20,8 +20,8 @@ jobs:
           base64 -d assets/alex-lucia-reference.jpg.b64 > public/alex-lucia-reference.jpg
       - name: Download character voices
         run: |
-          curl --retry 4 --retry-all-errors -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/8ffc1e23-49bb-44ab-81af-c34c350027c4.mp3' -o public/alex.mp3
-          curl --retry 4 --retry-all-errors -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/5557a42f-c98f-4028-b2cb-620091909ba6.mp3' -o public/lucia.mp3
+          curl --retry 4 --retry-all-errors -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/ed9feaf0-f307-48c1-a9ef-691a4b76c024.mp3' -o public/alex.mp3
+          curl --retry 4 --retry-all-errors -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/57fcde65-3042-4883-8cd3-432cd18fbfa4.mp3' -o public/lucia.mp3
           file public/alex.mp3 public/lucia.mp3
           test "$(head -c 3 public/alex.mp3 | xxd -p)" != "3c2144"
           test "$(head -c 3 public/lucia.mp3 | xxd -p)" != "3c2144"
