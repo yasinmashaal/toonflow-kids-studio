@@ -1,0 +1,75 @@
+name: Render YouTube Income Film
+on:
+  push:
+    paths:
+      - "src/scenes/YouTubeIncomeFilm.tsx"
+      - "src/Root.tsx"
+      - "public/youtube-income-narration.txt"
+      - ".github/workflows/render-youtube-income.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-youtube-income
+  cancel-in-progress: true
+
+jobs:
+  render-youtube-income:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install FFmpeg and free offline voice engine
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install piper-tts
+          mkdir -p public out voices
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o voices/en_US-lessac-medium.onnx
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o voices/en_US-lessac-medium.onnx.json
+          test -s voices/en_US-lessac-medium.onnx
+          test -s voices/en_US-lessac-medium.onnx.json
+      - name: Generate English narration
+        shell: bash
+        run: |
+          set -euxo pipefail
+          .venv/bin/piper --model voices/en_US-lessac-medium.onnx --config voices/en_US-lessac-medium.onnx.json --output_file public/youtube-income-narration.wav < public/youtube-income-narration.txt
+          test -s public/youtube-income-narration.wav
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/youtube-income-narration.wav
+      - name: Compose original cinematic score
+        shell: bash
+        run: |
+          set -euxo pipefail
+          ffmpeg -y -f lavfi -i "aevalsrc=0.026*sin(2*PI*55*t)+0.018*sin(2*PI*82.41*t)+0.021*sin(2*PI*110*t)+0.016*sin(2*PI*164.81*t)+0.013*sin(2*PI*220*t)+0.009*sin(2*PI*(261.63+1.5*sin(2*PI*0.07*t))*t):s=48000:d=240" -af "lowpass=f=1800,acompressor=threshold=0.08:ratio=2:attack=120:release=900,afade=t=in:st=0:d=6,afade=t=out:st=228:d=12" -c:a pcm_s16le public/youtube-income-score.wav
+          test -s public/youtube-income-score.wav
+      - name: Install dependencies and typecheck
+        shell: bash
+        run: |
+          set -euxo pipefail
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Render cinematic widescreen film
+        shell: bash
+        run: |
+          set -euxo pipefail
+          npm run render:youtube-income
+          test -s out/youtube-income-with-chatgpt.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of json out/youtube-income-with-chatgpt.mp4
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-income-with-chatgpt
+          path: out/youtube-income-with-chatgpt.mp4
+          if-no-files-found: error
+          retention-days: 7
