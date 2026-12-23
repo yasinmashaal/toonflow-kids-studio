@@ -1,7 +1,9 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 
-const subtitles = ["To us, rain is ordinary.","But to a curious machine, every drop is a mystery.","Beyond the glass, a whole city is waiting.","A silver trail dances down the window.","Inside, the fire keeps the little room warm.","A quiet cup of coffee sends steam into the light.","The robot reaches out, gently.","Snow drifts beneath the watchful moon.","People hurry home through the shining streets.","Cars glide past, painting the rain with light.","Even a puddle can hold a tiny universe.","The city breathes beneath the winter sky.","Someone is watching from the warmth within.","For the first time, the robot feels wonder.","Maybe magic begins when we stop and look."];\n\nconst shots = [
+const subtitles = ["To us, rain is ordinary.","But to a curious machine, every drop is a mystery.","Beyond the glass, a whole city is waiting.","A silver trail dances down the window.","Inside, the fire keeps the little room warm.","A quiet cup of coffee sends steam into the light.","The robot reaches out, gently.","Snow drifts beneath the watchful moon.","People hurry home through the shining streets.","Cars glide past, painting the rain with light.","Even a puddle can hold a tiny universe.","The city breathes beneath the winter sky.","Someone is watching from the warmth within.","For the first time, the robot feels wonder.","Maybe magic begins when we stop and look."];
+
+const shots = [
   { place: 'MOONLIT CITY • ESTABLISHING', box: [0,0,1080,1920], scene: 'room' },
   { place: 'WARM LIVING ROOM • SLOW PUSH IN', box: [40,300,1000,1450], scene: 'room' },
   { place: 'OUTSIDE THE GLASS • ROBOT IN SILHOUETTE', box: [430,230,620,930], scene: 'outside' },
@@ -61,7 +63,8 @@ const City:React.FC<{f:number}> = ({f}) => <g>
   <path d={`M${i*48-15} 1080 V${500+(i%6)*75} l28 -34 l28 34 V1080Z`} fill={i%2?'#142b43':'#1b3853'}/>
   {Array.from({length:7},(_,j)=><rect key={j} x={i*48+3} y={560+(i%6)*75+j*53} width="12" height="23" rx="2" fill={['#ffd18a','#7ad9ef','#ffb46e'][(i+j)%3]} opacity={.35+((i+j)%4)*.12}/>)}
  </g>)}
- <path d="M0 1080 Q250 1000 500 1090 T1080 1040 V1920 H0Z" fill="#101d2e"/>\n {Array.from({length:10},(_,i)=><g key={i} transform={"translate("+(i*122-20)+" 1040)"} opacity=".8"><path d="M0 0 V250" stroke="#172a2c" strokeWidth="18"/><circle cx="-24" cy="-25" r="62" fill="#193c3b"/><circle cx="28" cy="-55" r="76" fill="#214b43"/><circle cx="5" cy="-100" r="48" fill="#2a5948"/></g>)}
+ <path d="M0 1080 Q250 1000 500 1090 T1080 1040 V1920 H0Z" fill="#101d2e"/>
+ {Array.from({length:10},(_,i)=><g key={i} transform={"translate("+(i*122-20)+" 1040)"} opacity=".8"><path d="M0 0 V250" stroke="#172a2c" strokeWidth="18"/><circle cx="-24" cy="-25" r="62" fill="#193c3b"/><circle cx="28" cy="-55" r="76" fill="#214b43"/><circle cx="5" cy="-100" r="48" fill="#2a5948"/></g>)}
  {Array.from({length:24},(_,i)=><g key={i} opacity=".7"><path d={`M${(i*97+f*2)%1200-60} 1250 l-10 48`} stroke="#bfe7ff" strokeWidth="3"/><path d={`M${(i*131+f*1.3)%1200-60} 1400 l-7 32`} stroke="#f4fbff" strokeWidth="2"/></g>)}
  <Car x={140+((f*1.5)%820)} y={1510} scale={.85} color="#b8d5e8" light/>
  <Car x={790-((f*1.1)%600)} y={1640} scale={1.05} color="#9d3945" light/>
@@ -113,7 +116,9 @@ const LivingRoom:React.FC<{f:number; showRobot?:boolean}> = ({f,showRobot=true})
  <rect x="765" y="1510" width="240" height="135" rx="6" fill="#142d43"/>
  <path d="M820 1595 Q880 1530 950 1595" stroke="#68b8d5" strokeWidth="5" fill="none" opacity=".5"/>
  <rect x="865" y="1665" width="45" height="42" fill="#65554a"/>
- <g transform="translate(70 1280)"><path d="M0 130 Q-55 45 -20 -10 Q35 25 0 130 M0 130 Q55 30 88 0 Q100 75 0 130 M0 130 Q-5 25 35 -55 Q75 25 0 130" fill="#426d55" stroke="#7ea77c" strokeWidth="5"/><path d="M-38 130 H45 L34 230 H-28Z" fill="#9b6650"/></g>\n <g transform="translate(1000 1260)"><path d="M0 145 Q-65 60 -30 0 Q25 35 0 145 M0 145 Q60 40 95 5 Q110 85 0 145" fill="#527e5d" stroke="#9bbd8c" strokeWidth="5"/><path d="M-38 145 H48 L36 240 H-28Z" fill="#b27c58"/></g>\n {/* lamp */}
+ <g transform="translate(70 1280)"><path d="M0 130 Q-55 45 -20 -10 Q35 25 0 130 M0 130 Q55 30 88 0 Q100 75 0 130 M0 130 Q-5 25 35 -55 Q75 25 0 130" fill="#426d55" stroke="#7ea77c" strokeWidth="5"/><path d="M-38 130 H45 L34 230 H-28Z" fill="#9b6650"/></g>
+ <g transform="translate(1000 1260)"><path d="M0 145 Q-65 60 -30 0 Q25 35 0 145 M0 145 Q60 40 95 5 Q110 85 0 145" fill="#527e5d" stroke="#9bbd8c" strokeWidth="5"/><path d="M-38 145 H48 L36 240 H-28Z" fill="#b27c58"/></g>
+ {/* lamp */}
  <path d="M440 1110 V1370" stroke="#493b35" strokeWidth="18"/><path d="M370 1125 Q440 1000 510 1125Z" fill="#e6b77d"/><ellipse cx="440" cy="1160" rx="140" ry="170" fill="#ffc77d" opacity=".12" filter="url(#soft)"/>
  {/* side table and coffee */}
  <rect x="420" y="1570" width="240" height="26" rx="12" fill="#95694f"/><path d="M450 1595 V1745 M630 1595 V1745" stroke="#65483a" strokeWidth="15"/>
@@ -130,7 +135,9 @@ export const RobotDiscoversRain:React.FC = () => {
  const local=f%80;
  const fade=interpolate(local,[0,8,72,80],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const [x,y,w,h]=shot.box;
- const zoom=1+0.065*Math.sin((local/80)*Math.PI);\n const panX=Math.sin(local/80*Math.PI*2)*w*.018;\n const panY=Math.cos(local/80*Math.PI*2)*h*.012;
+ const zoom=1+0.065*Math.sin((local/80)*Math.PI);
+ const panX=Math.sin(local/80*Math.PI*2)*w*.018;
+ const panY=Math.cos(local/80*Math.PI*2)*h*.012;
  const vw=w/zoom, vh=h/zoom;
  const vx=x+(w-vw)/2+panX, vy=y+(h-vh)/2+panY;
  return <AbsoluteFill style={{backgroundColor:'#071321',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
