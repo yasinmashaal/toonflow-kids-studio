@@ -1,0 +1,77 @@
+name: Render ChatGPT Explainer
+on:
+  push:
+    paths:
+      - "src/scenes/ChatGPTExplainer.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - ".github/workflows/render-chatgpt.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: render-chatgpt
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install piper-tts
+          mkdir -p public out voices
+          curl --fail --location --retry 5 --retry-all-errors "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o voices/en_US-lessac-medium.onnx
+          curl --fail --location --retry 5 --retry-all-errors "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o voices/en_US-lessac-medium.onnx.json
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Generate full English narration
+        run: |
+          set -euxo pipefail
+          cat > /tmp/chatgpt-script.txt <<'EOF'
+Hello! I am your AI guide to ChatGPT. You may have seen my name on a phone, a laptop, or a screen. But what exactly am I?
+
+ChatGPT is an artificial intelligence assistant created by OpenAI. You can talk with it in everyday language. Ask a question, explore an idea, learn a difficult topic, or work through a problem. It is designed to understand the context of a conversation and respond in a useful way. It can still make mistakes, so important information should be checked.
+
+The story began before the ChatGPT app. Researchers at OpenAI developed a family of language models called GPT. GPT stands for Generative Pre-trained Transformer. These models learned patterns in language and became better at generating and understanding text.
+
+On November thirtieth, twenty twenty-two, ChatGPT was introduced to the public as a research preview, powered by GPT three point five. People could simply type a message and have a conversation. In March twenty twenty-three, GPT four brought stronger reasoning and broader capabilities. In May twenty twenty-four, GPT four o made interaction more naturally multimodal, bringing text, images, and audio closer together.
+
+Since then, ChatGPT has continued to evolve. Today, depending on the model, plan, settings, and region, it can help write and rewrite, translate, explain, brainstorm, and tutor. It can analyze uploaded documents, spreadsheets, and images. It can help understand data, create charts, and work with code. It can generate and edit images, and voice conversations can make interaction feel more natural.
+
+When web search is available, it can look for current information and provide sources. Deep research can investigate a topic across many sources. Some experiences can use tools, connected apps, or agent-like workflows to help complete multi-step tasks, while keeping important actions under user control.
+
+Think of this screen as a creative workspace. One moment, ChatGPT can help plan a lesson. The next, it can draft a presentation, explain a line of code, summarize a file, or help shape a new idea. It is not magic, and it does not know everything. It works best when you give it clear goals, useful context, and check the results.
+
+And what comes next? AI assistants may become more capable at understanding different kinds of information, collaborating across tools, and helping with longer projects. Future systems could become more personal, more accessible, and more helpful in everyday life. But the exact features and timing are not guaranteed.
+
+I am ChatGPT: a tool for thinking, creating, learning, and getting things done. The most interesting part is not just what I can do. It is what you can imagine doing with me.
+EOF
+          .venv/bin/piper --model voices/en_US-lessac-medium.onnx --config voices/en_US-lessac-medium.onnx.json --output_file public/chatgpt-narration.wav < /tmp/chatgpt-script.txt
+          test -s public/chatgpt-narration.wav
+      - name: Compose original cinematic ambient score
+        run: |
+          set -euxo pipefail
+          ffmpeg -y -f lavfi -i "aevalsrc=0.024*sin(2*PI*82.41*t)+0.018*sin(2*PI*123.47*t)+0.022*sin(2*PI*164.81*t)+0.016*sin(2*PI*246.94*t)+0.013*sin(2*PI*329.63*t)+0.009*sin(2*PI*(392+1.5*sin(2*PI*0.06*t))*t):s=48000:d=160" -af "lowpass=f=1800,afade=t=in:st=0:d=5,afade=t=out:st=150:d=10" -c:a pcm_s16le public/chatgpt-ambient.wav
+          test -s public/chatgpt-ambient.wav
+      - name: Render 160-second vertical film
+        run: |
+          set -euxo pipefail
+          npx remotion render src/index.ts ChatGPTExplainer out/chatgpt-explained.mp4 --codec h264 --crf 18
+          test -s out/chatgpt-explained.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height,r_frame_rate -of json out/chatgpt-explained.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-explainer-film
+          path: out/chatgpt-explained.mp4
+          if-no-files-found: error
+          retention-days: 7
