@@ -30,15 +30,12 @@ return <g>
 {stage===0?<g><circle cx="960" cy="350" r="110" fill="#ffe2a0"/><path d="M960 420 Q850 335 960 245 Q1070 335 960 420Z" fill="#78bf98"/><circle cx="960" cy="320" r="42" fill="#f4a8c6"/><text x="960" y="510" textAnchor="middle" fontSize="48" fontWeight="900" fill="#29476f">FROM FLOWERS TO ORDERS</text></g>:
 <g>
 <rect x="520" y="220" width="880" height="365" rx="26" fill="#fff" stroke="#dbe7f6" strokeWidth="4"/>
-{#if stage===1 || stage===3}
+{(stage===1 || stage===3) ?
 <g><circle cx="960" cy="340" r="90" fill="#e8f4ff"/><path d="M900 300 H930 L950 390 H1050 L1080 325 H945" fill="none" stroke="#4775a8" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round"/><circle cx="965" cy="425" r="13" fill="#f2a0bf"/><circle cx="1035" cy="425" r="13" fill="#f2a0bf"/><text x="960" y="500" textAnchor="middle" fontSize="30" fontWeight="900" fill="#31517e">{labels[stage][1]}</text></g>
-{:else if stage===2}
+: stage===2 ?
 <g><rect x="610" y="265" width="300" height="230" rx="22" fill="#f9e3ed"/><circle cx="760" cy="355" r="62" fill="#f4b4ce"/><path d="M760 445 Q690 355 760 295 Q830 355 760 445Z" fill="#70bd94"/><text x="1050" y="330" textAnchor="middle" fontSize="30" fontWeight="900" fill="#31517e">{labels[stage][0]}</text><text x="1050" y="380" textAnchor="middle" fontSize="27" fill="#55749a">{labels[stage][1]}</text><rect x="930" y="420" width="240" height="58" rx="26" fill="#ef91b2"/><text x="1050" y="457" textAnchor="middle" fontSize="21" fontWeight="900" fill="#fff">{labels[stage][2]}</text></g>
-{:else}
-<g>{labels[stage].map((v,i)=><g key={v}><rect x="610" y={255+i*90} width="700" height="64" rx="15" fill={i===2?"#dff2e7":"#edf4fc"}/><circle cx="650" cy={287+i*90} r="12" fill={i===2?"#75bd96":"#f2a0bf"}/><text x="690" y={296+i*90} fontSize="25" fontWeight="800" fill="#456489">{v}</text><path d={`M1225 ${287+i*90} l15 15 28 -32`} fill="none" stroke="#75bd96" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/></g>)}</g>
-{/if}
-</g>}
-{stage===11&&<g><circle cx="960" cy="350" r={105*pulse} fill="#ffe1a0"/><path d="M905 350 L945 390 L1025 295" fill="none" stroke="#fff" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round"/><text x="960" y="520" textAnchor="middle" fontSize="40" fontWeight="900" fill="#31517e">YOUR ORDER IS CONFIRMED!</text></g>}
+:
+<g>{labels[stage].map((v,i)=><g key={v}><rect x="610" y={255+i*90} width="700" height="64" rx="15" fill={i===2?"#dff2e7":"#edf4fc"}/><circle cx="650" cy={287+i*90} r="12" fill={i===2?"#75bd96":"#f2a0bf"}/><text x="690" y={296+i*90} fontSize="25" fontWeight="800" fill="#456489">{v}</text><path d={`M1225 ${287+i*90} l15 15 28 -32`} fill="none" stroke="#75bd96" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/></g>)}</g>}
 </g>;
 };
 export const BrushingTeethSample:React.FC=()=>{
