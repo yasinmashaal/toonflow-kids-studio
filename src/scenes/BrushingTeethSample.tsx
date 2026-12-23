@@ -2,7 +2,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Character } from '../components/Character';
 
-const VOICE_URL = staticFile('voiceover.mp3');
+const VOICE_URL = staticFile('final-audio.mp3');
 const clamp = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
 
 export const BrushingTeethSample: React.FC = () => {
