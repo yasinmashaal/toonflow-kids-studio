@@ -4,7 +4,7 @@ import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'r
 const chapters = [
  {title:'یک ایده، یک جهان تازه',sub:'فقط با یک پرامپت، قصه‌ات را زنده کن.',place:'شهر نئونی • نمای هوایی',bg:['#07172d','#173d65','#62e6ff'],kind:0},
  {title:'قهرمان‌های داستانت را بساز',sub:'اول ظاهر، لباس و ویژگی‌های شخصیت را دقیق تعریف کن.',place:'استودیوی طراحی • نمای نزدیک',bg:['#21152f','#593c70','#ffc1e6'],kind:1},
- {title:'الکس و لوسیا وارد ماجرا می‌شوند',sub:'دو شخصیت ثابت؛ یک دنیای مشترک و پیوسته.',place:'کوچه انیمه‌ای • تراکینگ شات',bg:['#10233a','#275b75','#9be9ff'],kind:2},
+ {title:'یاسین، الکس و لوسیا وارد ماجرا می‌شوند',sub:'یاسین راهنمای داستان است؛ الکس و لوسیا همراه او هستند.',place:'کوچه انیمه‌ای • تراکینگ شات',bg:['#10233a','#275b75','#9be9ff'],kind:2},
  {title:'قدم اول: ساخت تصویر مرجع',sub:'یک قاب واضح از شخصیت و محیط بساز.',place:'اتاق خلاقیت • اورشولدر',bg:['#13213c','#315078','#a9c7ff'],kind:3},
  {title:'پرامپت را مثل کارگردان بنویس',sub:'سوژه، محیط، نور، لنز و حرکت دوربین را مشخص کن.',place:'میز کار • نمای ماکرو',bg:['#24182f','#5b365b','#ffca9b'],kind:4},
  {title:'حالا تصویر را متحرک کن',sub:'در Flow تصویر را به نقطه شروع یک شات تبدیل کن.',place:'پرتال دیجیتال • دالی این',bg:['#071e32','#116078','#72f3e5'],kind:5},
@@ -24,7 +24,7 @@ const chapters = [
 const Narration = [
 'تا حالا فکر کردی فقط با یک ایده بتوانی یک دنیای انیمه‌ای بسازی؟ بیا با هم قدم به قدم این کار را انجام بدهیم.',
 'اول باید قهرمان‌هایمان را طراحی کنیم. ظاهر، لباس، رنگ مو و شخصیت آن‌ها باید از ابتدا مشخص باشد.',
-'این الکس و لوسیاست. دو شخصیت ثابت ما که قرار است در یک ماجرای سینمایی وارد دنیای گوگل فلو شوند.',
+'این یاسین است؛ قهرمان ماجرا. الکس و لوسیا هم همراه او هستند تا با هم دنیای گوگل فلو را کشف کنیم.',
 'برای شروع، یک تصویر مرجع واضح می‌سازیم. این تصویر کمک می‌کند ظاهر شخصیت در صحنه‌های بعدی تغییر نکند.',
 'در پرامپت فقط نمی‌گوییم یک جنگل زیبا بساز. زاویه دوربین، نور، عمق میدان، حس صحنه و جزئیات محیط را هم توضیح می‌دهیم.',
 'حالا تصویر را وارد Flow می‌کنیم و از آن یک کلیپ متحرک می‌سازیم. حرکت را کوتاه، دقیق و قابل کنترل تعریف می‌کنیم.',
@@ -44,7 +44,7 @@ const Narration = [
 
 const Hero:React.FC<{f:number;lucia?:boolean;pose?:number}> = ({f,lucia=false,pose=0}) => {
  const sway=Math.sin(f*.055)*5, blink=f%137<5;
- return <g transform={`translate(${lucia?730:350} 1110) scale(${lucia?1.02:1.08})`}>
+ return <g transform={`translate(${lucia?840:240} 1110) scale(${lucia?1.02:1.08})`}>
   <ellipse cx="0" cy="420" rx="150" ry="25" fill="#020914" opacity=".55"/>
   {lucia ? <>
    <path d="M-48 -240 Q-150 -300 -130 -120 Q-120 -30 -80 20 L-55 -95Z" fill="#7b3b35"/><path d="M48 -240 Q150 -300 130 -120 Q120 -30 80 20 L55 -95Z" fill="#7b3b35"/>
@@ -61,6 +61,31 @@ const Hero:React.FC<{f:number;lucia?:boolean;pose?:number}> = ({f,lucia=false,po
   <path d={`M-105 -55 L-155 ${70+sway} L-120 110 M105 -55 L155 ${pose?10:70-sway} L185 ${pose? -15:110}`} stroke={lucia?'#ed8ab8':'#4eaa78'} strokeWidth="34" strokeLinecap="round" fill="none"/>
   <circle cx="185" cy={pose?-15:110} r="22" fill="#f2bd98"/>
   <path d="M-110 390 L-135 430 L-45 430 L-20 390 M20 390 L45 430 L135 430 L110 390" fill={lucia?'#f6e5f1':'#263f58'}/>
+ </g>;
+};
+
+
+const YasinHero:React.FC<{f:number}> = ({f}) => {
+ const sway=Math.sin(f*.045)*2.5, blink=f%151<5;
+ return <g transform={`translate(540 1110) rotate(${sway}) scale(.82)`}>
+  <ellipse cx="0" cy="420" rx="155" ry="25" fill="#020914" opacity=".58"/>
+  <path d="M-78 -248 Q-132 -315 -92 -370 Q-55 -425 0 -392 Q62 -430 105 -365 Q143 -310 82 -238 L68 -190 L-75 -190Z" fill="#171820"/>
+  <g fill="#24232a">
+   {Array.from({length:17},(_,i)=><circle key={i} cx={-86+(i%6)*34} cy={-342+Math.floor(i/6)*29+Math.sin(i*2)*8} r={25+(i%3)*3}/>)}
+  </g>
+  <path d="M-74 -245 Q0 -285 74 -245 L94 -145 Q68 -86 0 -78 Q-68 -86 -94 -145Z" fill="#d99a76"/>
+  <path d="M-87 -226 Q-75 -285 -15 -284 Q53 -294 87 -235 L82 -202 Q45 -224 9 -211 Q-39 -190 -86 -208Z" fill="#211e25"/>
+  <ellipse cx="-34" cy="-165" rx="16" ry={blink?2:22} fill="#fff"/><ellipse cx="34" cy="-165" rx="16" ry={blink?2:22} fill="#fff"/>
+  <ellipse cx="-31" cy="-165" rx="8" ry={blink?1:15} fill="#51443b"/><ellipse cx="37" cy="-165" rx="8" ry={blink?1:15} fill="#51443b"/>
+  <circle cx="-29" cy="-169" r="4" fill="#12151a"/><circle cx="39" cy="-169" r="4" fill="#12151a"/>
+  <path d="M-11 -126 Q0 -116 13 -126" stroke="#7c403c" strokeWidth="5" fill="none" strokeLinecap="round"/>
+  <path d="M-82 -130 Q-65 -74 0 -68 Q65 -74 82 -130 L69 -73 Q48 -27 0 -27 Q-48 -27 -69 -73Z" fill="#29232a"/>
+  <path d="M-115 -90 Q0 -125 115 -90 L132 210 L-132 210Z" fill="#f1eee8"/>
+  <path d="M-115 -58 L-168 72 L-140 120 M115 -58 L168 72 L140 120" stroke="#f1eee8" strokeWidth="38" strokeLinecap="round" fill="none"/>
+  <path d="M-132 205 L-116 390 L-15 390 L0 205 L15 390 L116 390 L132 205Z" fill="#242a36"/>
+  <path d="M-116 390 H-15 M15 390 H116" stroke="#bfc6ce" strokeWidth="12"/>
+  <path d="M-145 390 L-160 435 L-45 435 L-20 390 M20 390 L45 435 L160 435 L145 390" fill="#e7e8eb"/>
+  <path d="M-32 -6 Q0 12 32 -6" stroke="#d7d2ca" strokeWidth="5" fill="none" opacity=".8"/>
  </g>;
 };
 
@@ -99,9 +124,10 @@ export const GoogleFlowAnimeShort:React.FC = () => {
     <SceneArt kind={s.kind} f={f} accent={c}/>
     <Hero f={f} />
     <Hero f={f} lucia />
+    <YasinHero f={f}/>
    </g>
    <path d="M0 0 H1080 V170 Q540 230 0 170Z" fill="#020914" opacity=".55"/>
-   <text x="70" y="88" fill={c} fontSize="25" fontWeight="800" letterSpacing="4">TOONFLOW • ANIME LAB</text>
+   <text x="70" y="88" fill={c} fontSize="25" fontWeight="800" letterSpacing="4">TOONFLOW • YASIN'S ANIME</text>
    <text x="1010" y="88" fill="#d6eafa" fontSize="20" textAnchor="end">GOOGLE FLOW GUIDE</text>
    <rect x="64" y="1420" width="952" height="260" rx="34" fill="#020914" opacity=".78" stroke={c} strokeWidth="2"/>
    <text x="540" y="1500" fill={c} fontSize="22" textAnchor="middle" letterSpacing="3">{s.place.toUpperCase()}</text>
