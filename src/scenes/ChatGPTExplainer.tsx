@@ -124,9 +124,7 @@ export const ChatGPTExplainer:React.FC = () => {
    <rect x="55" y="95" width="970" height="104" rx="24" fill="#06101d" opacity=".7" stroke="#6ed9e8" strokeWidth="2"/>
    <text x="540" y="160" textAnchor="middle" fill="#f3fbff" fontSize="34" fontWeight="700" letterSpacing="3">{scene.title}</text>
    <rect x="55" y="1640" width="970" height="190" rx="25" fill="#020b16" opacity=".88" stroke="#7bddea" strokeWidth="2"/>
-   <text x="540" y="1712" textAnchor="middle" fill="#ffffff" fontSize="27" fontWeight="600">{scene.line.length>76?scene.line.slice(0,76):scene.line}</text>
-   {scene.line.length>76 ? <text x="540" y="1760" textAnchor="middle" fill="#ffffff" fontSize="25">{scene.line.slice(76,152)}</text>:null}
-   {scene.line.length>152 ? <text x="540" y="1808" textAnchor="middle" fill="#ffffff" fontSize="23">{scene.line.slice(152)}</text>:null}
+   <text x="540" y={wrapCaption(scene.line).length>2?1682:1722} textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="600">{wrapCaption(scene.line).map((part,i)=><tspan key={i} x="540" dy={i===0?0:34}>{part}</tspan>)}</text>
    <text x="540" y="1880" textAnchor="middle" fill="#8dbdce" fontSize="17" letterSpacing="3">CHATGPT • A QUICK JOURNEY THROUGH AI</text>
    <rect width="1080" height="1920" fill="#020914" opacity={1-fade} pointerEvents="none"/>
   </svg>
