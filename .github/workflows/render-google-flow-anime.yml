@@ -35,8 +35,8 @@ jobs:
           set -euo pipefail
           cat > /tmp/lines.txt <<'EOF'
           What if one idea could become an entire anime world? Come with us and let's build one, step by step.
-          First, design your heroes. Decide on their appearance, clothes, colors, and personality before the story begins.
-          This is Yasin, our guide and hero. Alex and Lucia are joining him to explore the world of Google Flow.
+          First, design your main character. Define the appearance, outfit, colors, and personality before the story begins.
+          Meet Yasin, the only character in this story. Follow him as he explores the world of Google Flow.
           Start with a clear reference image. It helps keep your character looking consistent from one scene to the next.
           Write prompts like a film director. Describe the subject, setting, camera angle, lighting, depth of field, and mood.
           Now bring your image into Flow and turn it into a moving shot. Keep each motion clear, short, and intentional.
@@ -44,13 +44,13 @@ jobs:
           One camera angle is never enough. Use wide shots to reveal the world and close-ups to capture emotion.
           Golden light, rim lighting, atmospheric fog, and reflections can give your scenes a cinematic feeling.
           To keep a character consistent, reuse the reference image and repeat the same key details about their face and outfit.
-          Create several takes of the same moment. Change the camera or action, but keep the character's identity intact.
+          Create several takes of the same moment. Change the camera or action, but keep Yasin's identity intact.
           Make every shot connect naturally to the next. Check eyelines, body movement, and camera direction when editing.
           Small details bring a scene to life: hair moving in the wind, drifting leaves, glowing particles, and expressive eyes.
           Then add sound. Footsteps, wind, ambience, and music help the audience feel part of the world.
           In the edit, remove unnecessary pauses and build a rhythm that keeps viewers watching until the end.
           For YouTube Shorts, use a vertical nine-by-sixteen frame and keep important text inside the safe area.
-          Before publishing, review image quality, sound, character consistency, transitions, and subtitles.
+          Before publishing, review image quality, sound, Yasin's character consistency, transitions, and subtitles.
           Now it's your turn. Take an idea, bring it to life, and create your own anime world with Flow!
           EOF
           i=0
