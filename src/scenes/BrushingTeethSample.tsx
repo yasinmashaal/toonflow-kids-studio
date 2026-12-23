@@ -18,7 +18,7 @@ const lines=[
 {who:'LUCIA',text:'Look at every page together. Check the headings, photos, spacing, and buttons. Sunny Garden now has a beautiful design ready for its next improvements!',topic:'REVIEW THE COMPLETE DESIGN'},
 ];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
-const titles=['EPISODE 04 • DESIGN BEAUTIFUL PAGES','1. CLEAR VISUAL ORDER','2. DESIGN THE HERO','3. ORGANIZE THE HOME PAGE','4. FLOWER PRODUCT CARDS','5. CONSISTENT COLORS & STYLE','6. READABLE TYPOGRAPHY','7. SPACE & ALIGNMENT','8. THE ABOUT PAGE','9. THE CONTACT PAGE','10. CLEAR CALL TO ACTION','REVIEW THE COMPLETE DESIGN';
+const titles=['EPISODE 04 • DESIGN BEAUTIFUL PAGES','1. CLEAR VISUAL ORDER','2. DESIGN THE HERO','3. ORGANIZE THE HOME PAGE','4. FLOWER PRODUCT CARDS','5. CONSISTENT COLORS & STYLE','6. READABLE TYPOGRAPHY','7. SPACE & ALIGNMENT','8. THE ABOUT PAGE','9. THE CONTACT PAGE','10. CLEAR CALL TO ACTION','REVIEW THE COMPLETE DESIGN'];
 const accents=['#f5a9c5','#f6c76b','#7ac9b1','#8bb7ed'];
 const pulse=1+Math.sin(frame/13)*.025;
 return <g>
