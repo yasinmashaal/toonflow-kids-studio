@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 
-const scenes = [
+const wrapCaption = (value:string, limit=48):string[] => { const words=value.split(' '); const lines:string[]=[]; let line=''; for (const word of words) { const next=line ? line+' '+word : word; if (next.length>limit && line) { lines.push(line); line=word; } else line=next; } if (line) lines.push(line); return lines.slice(0,4); };\n\nconst scenes = [
  {title:'MEET CHATGPT',line:'Hello! I am your AI guide to ChatGPT.',panel:'INTRO'},
  {title:'WHAT IS CHATGPT?',line:'You may have seen my name on a phone, a laptop, or a screen. But what exactly am I?',panel:'CHAT'},
  {title:'MADE BY OPENAI',line:'ChatGPT is an artificial intelligence assistant created by OpenAI.',panel:'OPENAI'},
