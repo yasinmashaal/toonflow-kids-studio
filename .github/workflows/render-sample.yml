@@ -1,5 +1,5 @@
 name: Render ToonFlow Kids Website Design lesson
-# Episode 5: create and manage website content and pictures with Alex and Lucia
+# Episode 6: choose and configure useful WordPress plugins with Alex and Lucia
 on:
   push:
     branches: [main]
@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our pages look beautiful. Today, let’s fill them with helpful words, lovely pictures, and fresh stories for every visitor!" --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "First, plan the message for each page. The Home page welcomes visitors, About tells our story, Flowers introduces the collection, and Contact helps people reach us!" --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "Open the WordPress Media Library. It keeps your uploaded pictures and files together, so you can find and reuse the right image whenever you need it!" --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "Give every image a clear file name before uploading. Names like sunny-yellow-tulips are much easier to recognize than a camera number!" --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "Choose pictures that match your message. A bright flower photo can show the feeling of Sunny Garden, while a team photo helps visitors meet the people behind it!" --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "Use the image settings to choose how a picture fits its space. Keep the important part visible, and make sure the photo looks good without stretching!" --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "Now write short, friendly paragraphs. Start with the main idea, use simple words, and split long text into small sections that are easy to read!" --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "Add useful details to each flower description: its name, color, a little about it, and the occasion it might brighten. Help visitors understand what makes it special!" --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "Use headings to organize longer content. A clear heading tells readers what the next section is about, and short paragraphs make the page feel welcoming!" --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "A photo gallery can tell a story. Group pictures that belong together, choose a tidy layout, and check that every image supports the page topic!" --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "Before saving, read everything aloud. Fix spelling, check names and details, and make sure every picture and paragraph belongs on the page!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "Wonderful work! Sunny Garden now has clear page content, organized pictures, and helpful flower descriptions. Next time, we’ll add more useful website features!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our website is growing. Today, we’ll discover WordPress plugins and learn how they add helpful features to a website!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "A plugin is a small tool that adds a new ability to WordPress. Think of it like adding a useful tool to a backpack, whenever your website needs it!" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "Before choosing a plugin, check its rating, how often it is updated, whether it works with your WordPress version, and what other people say about it!" --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "In the dashboard, open Plugins and choose Add New. Search for the feature you need, read the details, and make sure you have selected the right plugin!" --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "When you are ready, select Install and then Activate. The plugin is now switched on, and its settings may appear in the dashboard menu!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Some plugins need a little setup. Open their settings, follow the instructions, and choose only the options your website really needs. Keep things simple!" --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "A contact form plugin can send a message to the website owner. Check the notification email and send a test message to make sure it arrives!" --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "An SEO plugin can help you write a page title and a short search description. Make each one clear, useful, and related to what the page is about!" --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "A backup plugin can save a copy of your website. Choose a safe schedule, keep backups somewhere separate, and check that a backup was created successfully!" --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "A security plugin may help protect the login page and spot suspicious activity. Use a strong password too, and never install tools from unknown websites!" --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "Some caching plugins help pages load faster. After changing a page, clear the cache and check the website again. Before updates, make a fresh backup!" --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "Great work! Sunny Garden now has carefully chosen tools for its website. Remember: use only what you need, keep plugins updated, and back up first!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
@@ -78,6 +78,6 @@ jobs:
           test -s out/wordpress-lesson-3min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-episode5-content-and-pictures-3min
+          name: toonflow-episode6-wordpress-plugins-3min
           path: out/wordpress-lesson-3min.mp4
           if-no-files-found: error
