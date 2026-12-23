@@ -1,5 +1,5 @@
 name: Render ToonFlow Kids Website Design lesson
-# Episode 9: responsive design, SEO, security, and final testing
+# Episode 10: launch Sunny Garden and celebrate the completed website
 on:
   push:
     branches: [main]
@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our online flower shop is taking shape. Today, we will make sure it works beautifully on phones, tablets, and computers, and check its SEO, speed, and security." --write-media public/line1.mp3
-          edge-tts --voice en-US-AnaNeural --text "A responsive website adjusts to the screen. On a phone, the content fits a narrow space. On a tablet or computer, the layout can use more room." --write-media public/line2.mp3
-          edge-tts --voice en-US-GuyNeural --text "Let's preview the homepage on a phone. The menu should be easy to open, the words should be readable, and visitors should not need to zoom in or scroll sideways." --write-media public/line3.mp3
-          edge-tts --voice en-US-AnaNeural --text "Now check the tablet and desktop views. Images should resize, columns should fit, and the important buttons should stay easy to find on every screen." --write-media public/line4.mp3
-          edge-tts --voice en-US-GuyNeural --text "Tap every menu item and button. Test the links, product pages, contact form, and shopping cart. Fix anything that is broken or confusing." --write-media public/line5.mp3
-          edge-tts --voice en-US-AnaNeural --text "Search engines need clear information. Give every page a helpful title and a short description that explains what visitors will find there." --write-media public/line6.mp3
-          edge-tts --voice en-US-GuyNeural --text "Use clear headings to organize each page. Add useful alternative text to meaningful pictures, so search engines and people using screen readers can understand them." --write-media public/line7.mp3
-          edge-tts --voice en-US-AnaNeural --text "A safe website starts with strong, unique passwords. Keep WordPress, themes, and plugins updated, and only use tools from trusted sources." --write-media public/line8.mp3
-          edge-tts --voice en-US-GuyNeural --text "Make regular backups, and use an SSL certificate so the connection to the website is protected. A backup helps you recover if something goes wrong." --write-media public/line9.mp3
-          edge-tts --voice en-US-AnaNeural --text "Let's check the loading speed. Use images that are not too large, remove tools you do not need, and choose reliable hosting to help pages load faster." --write-media public/line10.mp3
-          edge-tts --voice en-US-GuyNeural --text "Our final checklist: phone, tablet, desktop, navigation, buttons, forms, product pages, SEO details, security, backups, and loading speed. Test each one carefully!" --write-media public/line11.mp3
-          edge-tts --voice en-US-AnaNeural --text "We did it! Sunny Garden is responsive, easier to find, safer, and tested. In our final episode, Alex and I will prepare the website for launch and celebrate our finished project!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome to our final Sunny Garden adventure! We have planned, designed, and built our flower shop. Today, we will prepare it for launch and celebrate!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "Before launch, check the website address. Make sure the domain points to the correct hosting account, and the website opens at its own web address." --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "Look through the hosting settings. Confirm the website files and database are in place, and keep a fresh backup before making the site public." --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "Check the homepage, about page, flower catalog, contact page, and every product. Make sure the words and pictures are ready for visitors." --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "Test the contact form and shopping cart one last time. Check delivery details, order messages, and the payment provider settings before accepting real orders." --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Make sure the SSL certificate is active. Open the secure website address and check that the browser shows a protected connection." --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "Now review the site on a phone, tablet, and computer. Check the menus, pictures, buttons, and text so every visitor can use the website." --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "Tell search engines about the website using your SEO tools. Check page titles, descriptions, headings, and image text one last time." --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "Keep administrator passwords private, use trusted accounts, and make sure updates and backups are part of your website care routine." --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "The final checklist is complete! The pages work, the shop is ready, the secure connection is active, and our website has been checked carefully." --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "It is launch time! Publish the website using your hosting or website settings, then open the public address and make sure visitors can see Sunny Garden." --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "We did it! Our Sunny Garden website is live. We learned planning, WordPress, design, content, plugins, online shopping, checkout, responsive design, SEO, and security. Keep creating!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
@@ -78,6 +78,6 @@ jobs:
           test -s out/wordpress-lesson-3min.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-episode9-responsive-seo-security-3min
+          name: toonflow-episode10-website-launch-finale-3min
           path: out/wordpress-lesson-3min.mp4
           if-no-files-found: error
