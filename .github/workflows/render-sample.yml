@@ -24,18 +24,18 @@ jobs:
       - name: Create consistent Alex and Lucia voices and soundtrack
         run: |
           set -e
-  edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our flower catalog is ready. Today we will learn how customers choose flowers, add them to a shopping cart, and prepare an order!" --write-media public/line1.mp3
-  edge-tts --voice en-US-AnaNeural --text "A shopping cart keeps the products a customer wants to buy in one place. It lets shoppers review their choices before they continue to checkout!" --write-media public/line2.mp3
-  edge-tts --voice en-US-GuyNeural --text "On a product page, the customer can choose a bouquet and select Add to Cart. The shop adds that item to the cart without losing the page!" --write-media public/line3.mp3
-  edge-tts --voice en-US-AnaNeural --text "A small cart icon can show how many items were added. When customers open it, they can see a quick summary of their shopping!" --write-media public/line4.mp3
-  edge-tts --voice en-US-GuyNeural --text "The full cart shows each product, its price, and quantity. Customers can change the number of bouquets or remove an item they no longer want!" --write-media public/line5.mp3
-  edge-tts --voice en-US-AnaNeural --text "Before checkout, the store needs clear delivery information. Customers enter their name, email, phone number, and the address where the flowers should arrive!" --write-media public/line6.mp3
-  edge-tts --voice en-US-GuyNeural --text "The checkout page brings the important order details together. Keep the form simple, label every field clearly, and ask only for information the shop needs!" --write-media public/line7.mp3
-  edge-tts --voice en-US-AnaNeural --text "Now choose a delivery option. The shop might offer standard delivery or faster delivery, and the customer should see the cost before placing the order!" --write-media public/line8.mp3
-  edge-tts --voice en-US-GuyNeural --text "Next comes payment. A store can offer trusted payment methods through a secure payment provider. Never ask customers to send card details in a message!" --write-media public/line9.mp3
-  edge-tts --voice en-US-AnaNeural --text "Let us check the order summary: products, quantities, delivery address, shipping cost, and the final total. Everything should be correct before payment!" --write-media public/line10.mp3
-  edge-tts --voice en-US-GuyNeural --text "When the customer confirms the order and completes payment, the store displays an order confirmation. The customer can receive an email with the order details!" --write-media public/line11.mp3
-  edge-tts --voice en-US-AnaNeural --text "Fantastic! Customers can now add flowers to the cart and complete an order. Next time, we will test our website on every device and improve its SEO and security!" --write-media public/line12.mp3
+          edge-tts --voice en-US-GuyNeural --text "Welcome back to Sunny Garden! Our flower catalog is ready. Today we will learn how customers choose flowers, add them to a shopping cart, and prepare an order!" --write-media public/line1.mp3
+          edge-tts --voice en-US-AnaNeural --text "A shopping cart keeps the products a customer wants to buy in one place. It lets shoppers review their choices before they continue to checkout!" --write-media public/line2.mp3
+          edge-tts --voice en-US-GuyNeural --text "On a product page, the customer can choose a bouquet and select Add to Cart. The shop adds that item to the cart without losing the page!" --write-media public/line3.mp3
+          edge-tts --voice en-US-AnaNeural --text "A small cart icon can show how many items were added. When customers open it, they can see a quick summary of their shopping!" --write-media public/line4.mp3
+          edge-tts --voice en-US-GuyNeural --text "The full cart shows each product, its price, and quantity. Customers can change the number of bouquets or remove an item they no longer want!" --write-media public/line5.mp3
+          edge-tts --voice en-US-AnaNeural --text "Before checkout, the store needs clear delivery information. Customers enter their name, email, phone number, and the address where the flowers should arrive!" --write-media public/line6.mp3
+          edge-tts --voice en-US-GuyNeural --text "The checkout page brings the important order details together. Keep the form simple, label every field clearly, and ask only for information the shop needs!" --write-media public/line7.mp3
+          edge-tts --voice en-US-AnaNeural --text "Now choose a delivery option. The shop might offer standard delivery or faster delivery, and the customer should see the cost before placing the order!" --write-media public/line8.mp3
+          edge-tts --voice en-US-GuyNeural --text "Next comes payment. A store can offer trusted payment methods through a secure payment provider. Never ask customers to send card details in a message!" --write-media public/line9.mp3
+          edge-tts --voice en-US-AnaNeural --text "Let us check the order summary: products, quantities, delivery address, shipping cost, and the final total. Everything should be correct before payment!" --write-media public/line10.mp3
+          edge-tts --voice en-US-GuyNeural --text "When the customer confirms the order and completes payment, the store displays an order confirmation. The customer can receive an email with the order details!" --write-media public/line11.mp3
+          edge-tts --voice en-US-AnaNeural --text "Fantastic! Customers can now add flowers to the cart and complete an order. Next time, we will test our website on every device and improve its SEO and security!" --write-media public/line12.mp3
           for i in $(seq 1 12); do ffmpeg -y -i "public/line$i.mp3" -ar 44100 -ac 2 -c:a pcm_s16le "public/line$i.wav"; done
           python3 - <<'PY'
           import subprocess, os
