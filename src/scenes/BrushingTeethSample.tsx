@@ -18,7 +18,7 @@ const lines=[
 {who:'LUCIA',text:'Sunny Garden is now easier to explore! Remember: plan for people, keep things clear, test your work, and keep it safe. See you in our next lesson!',topic:'OUR WEBSITE IS BETTER!'},
 ];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
-const titles=['WELCOME TO OUR WEB CLASS','WHAT IS A WEBSITE?','A WEBSITE IS A DIGITAL HOME','OUR STORY: SUNNY GARDEN','MEET WORDPRESS','1. CHOOSE A THEME','2. ADD YOUR PAGES','3. BUILD WITH BLOCKS','4. MAKE A MENU','5. ADD HELPFUL PLUGINS','6. TEST ON EVERY SCREEN','OUR WEBSITE IS LIVE!'];
+const titles=['EPISODE 02 • LET’S IMPROVE OUR WEBSITE','1. PLAN FOR YOUR VISITORS','2. DESIGN A HELPFUL HOME PAGE','3. WRITE A CLEAR HEADLINE','4. CHOOSE GREAT PICTURES','5. ADD IMAGE DESCRIPTIONS','6. HELP PEOPLE FIND YOUR SITE','7. MAKE CONTACT EASY','8. TEST EVERY LINK','9. KEEP YOUR WEBSITE SAFE','10. CHECK EVERY SCREEN','OUR WEBSITE IS BETTER!'];
 const accents=['#f5a9c5','#f6c76b','#7ac9b1','#8bb7ed'];
 const pulse=1+Math.sin(frame/13)*.025;
 return <g>
