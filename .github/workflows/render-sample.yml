@@ -11,15 +11,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Restore reference image
+      - name: Restore references and character dialogue
         run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
           mkdir -p public
           base64 -d assets/alex-lucia-reference.jpg.b64 > public/alex-lucia-reference.jpg
-          curl -fL 'https://storage.googleapis.com/adm--audio-playback--7d--public/mcp-preview/80ff1f21-4a22-4746-a056-5265e4902136.mp3' -o public/voiceover.mp3
-          file public/voiceover.mp3
+          curl -fL 'https://www.aidocmaker.com/g0/audio?name=1e52b209d42d4d7f9d17bccbed414730' -o public/alex.mp3
+          curl -fL 'https://www.aidocmaker.com/g0/audio?name=68dcc8ff359b4a37bff04761732e011c' -o public/lucia.mp3
+          ffmpeg -y -i public/alex.mp3 -i public/lucia.mp3 -filter_complex "[0:a]aresample=44100,asetpts=PTS-STARTPTS[a0];[1:a]aresample=44100,asetpts=PTS-STARTPTS[a1]" -map "[a0]" -c:a libmp3lame public/alex-normalized.mp3
+          ffmpeg -y -i public/alex-normalized.mp3 -i public/lucia.mp3 -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1[a]" -map "[a]" -c:a libmp3lame public/dialogue.mp3
+          python3 - <<'PY'
+          import math, wave, struct
+          sr=44100; duration=90
+          notes=[(261.63,0.0),(329.63,.5),(392.00,1.0),(329.63,1.5),(293.66,2.0),(349.23,2.5),(440.00,3.0),(349.23,3.5)]
+          samples=[]
+          for i in range(sr*duration):
+              t=i/sr
+              f,phase=notes[int(t/0.5)%len(notes)]
+              env=min(1,t*3, max(0,(duration-t)*2))
+              tone=(math.sin(2*math.pi*f*t)+0.35*math.sin(2*math.pi*f*2*t))/1.35
+              bass=0.25*math.sin(2*math.pi*(f/2)*t)
+              beat=0.0
+              if int(t*2)%4==0 and (t*2)%1<0.08: beat=0.12*math.sin(2*math.pi*90*t)
+              v=max(-1,min(1,(tone*0.055+bass*0.018+beat*0.012)*env))
+              samples.append(struct.pack('<h',int(v*32767)))
+          with wave.open('public/kids-music.wav','wb') as w:
+              w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(b''.join(samples))
+          PY
+          ffmpeg -y -i public/dialogue.mp3 -i public/kids-music.wav -filter_complex "[0:a]volume=1.0[voice];[1:a]volume=0.18[music];[voice][music]amix=inputs=2:duration=first:dropout_transition=2,afade=t=out:st=48:d=3[out]" -map "[out]" -c:a libmp3lame -b:a 192k public/final-audio.mp3
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/final-audio.mp3
       - run: npm install
       - run: npm run render:sample
       - uses: actions/upload-artifact@v4
         with:
-          name: toonflow-kids-sample
+          name: toonflow-kids-final
           path: out/brushing-teeth-sample.mp4
