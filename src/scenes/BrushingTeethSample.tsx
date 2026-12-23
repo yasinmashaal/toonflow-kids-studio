@@ -109,23 +109,32 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 </defs>
 <g transform={'translate(960 540) scale('+zoom+') translate(-960 -540) translate('+pan+' 0)'}>
 <rect width="1920" height="1080" fill="url(#wall)"/><rect y="760" width="1920" height="320" fill="url(#floor)"/>
-<path d="M0 760 H1920" stroke="#fff" strokeWidth="9" opacity=".8"/>
+<path d="M0 760 H1920" stroke="#fff" strokeWidth="9" opacity=".8"/><g opacity=".98">
+<g transform="translate(330 135)"><path d="M0 0 H250 V360 H0Z" fill="#f7c9dc" stroke="#fff" strokeWidth="12"/><path d="M18 18 H232 V342 H18Z" fill="#fff2f7"/><rect x="34" y="42" width="82" height="90" rx="14" fill="#ffe2a1"/><rect x="134" y="42" width="82" height="90" rx="14" fill="#c9e8ff"/><rect x="34" y="150" width="182" height="15" rx="7" fill="#e9b5ca"/><rect x="34" y="184" width="150" height="12" rx="6" fill="#e9b5ca"/><rect x="34" y="212" width="170" height="12" rx="6" fill="#e9b5ca"/><circle cx="125" cy="285" r="36" fill="#9dd8bb"/><path d="M125 319 Q90 270 125 235 Q160 270 125 319Z" fill="#63b68e"/><text x="125" y="350" textAnchor="middle" fontSize="16" fontWeight="900" fill="#52749a">GROW &amp; LEARN</text></g>
+<g transform="translate(1340 135)"><path d="M0 0 H250 V360 H0Z" fill="#b9d8f6" stroke="#fff" strokeWidth="12"/><path d="M18 18 H232 V342 H18Z" fill="#edf7ff"/><rect x="35" y="40" width="180" height="125" rx="16" fill="#c9e7ff"/><circle cx="180" cy="78" r="28" fill="#ffd47f"/><path d="M35 145 Q85 85 130 145 T215 145" fill="none" stroke="#7fc5a6" strokeWidth="12"/><rect x="35" y="190" width="180" height="18" rx="9" fill="#a9c7e7"/><rect x="35" y="225" width="140" height="14" rx="7" fill="#c3d8ed"/><rect x="35" y="253" width="165" height="14" rx="7" fill="#c3d8ed"/><text x="125" y="320" textAnchor="middle" fontSize="16" fontWeight="900" fill="#52749a">BE CREATIVE</text></g>
+<g transform="translate(75 560)"><rect width="190" height="190" rx="20" fill="#fff" stroke="#f4b7ce" strokeWidth="10"/><rect x="22" y="22" width="146" height="146" rx="12" fill="#e7f6ed"/><path d="M95 140 Q35 80 95 45 Q155 80 95 140Z" fill="#70c397"/><circle cx="95" cy="72" r="24" fill="#ffd078"/></g>
+<g transform="translate(1655 560)"><rect width="190" height="190" rx="20" fill="#fff" stroke="#b8d7f4" strokeWidth="10"/><rect x="22" y="22" width="146" height="146" rx="12" fill="#fff0d9"/><path d="M45 115 L75 75 L100 105 L130 55 L155 115Z" fill="#8bc7ad"/><circle cx="65" cy="55" r="18" fill="#f4b8ce"/></g>
+<path d="M420 40 Q650 190 850 55 T1280 45 T1600 55" fill="none" stroke="#fff" strokeWidth="8" opacity=".85"/>
+<path d="M440 78 l30 0 -15 30Z M522 78 l30 0 -15 30Z M604 78 l30 0 -15 30Z M686 78 l30 0 -15 30Z M768 78 l30 0 -15 30Z M850 78 l30 0 -15 30Z M932 78 l30 0 -15 30Z M1014 78 l30 0 -15 30Z M1096 78 l30 0 -15 30Z M1178 78 l30 0 -15 30Z M1260 78 l30 0 -15 30Z M1342 78 l30 0 -15 30Z M1424 78 l30 0 -15 30Z" fill="#f5a9c5" opacity=".95"/>
+<g transform="translate(30 760)"><path d="M0 90 Q70 10 140 90 Q210 10 280 90" fill="none" stroke="#f5a9c5" strokeWidth="15" strokeLinecap="round"/><rect x="15" y="88" width="250" height="20" rx="10" fill="#f5a9c5"/><path d="M55 108 L35 175 M225 108 L245 175" stroke="#c58aa5" strokeWidth="16" strokeLinecap="round"/></g>
+<g transform="translate(1610 760)"><path d="M0 90 Q70 10 140 90 Q210 10 280 90" fill="none" stroke="#9fc9ed" strokeWidth="15" strokeLinecap="round"/><rect x="15" y="88" width="250" height="20" rx="10" fill="#9fc9ed"/><path d="M55 108 L35 175 M225 108 L245 175" stroke="#7fa7d1" strokeWidth="16" strokeLinecap="round"/></g>
+</g>
 <g opacity=".8"><rect x="70" y="180" width="210" height="310" rx="24" fill="#fff"/><rect x="95" y="205" width="160" height="260" rx="12" fill="#d7efff"/><path d="M175 205 V465 M95 335 H255" stroke="#fff" strokeWidth="10"/><circle cx="175" cy="290" r="50" fill="#ffe4a5"/><path d="M115 435 Q175 350 235 435" fill="none" stroke="#82c7a8" strokeWidth="17"/></g>
 <g opacity=".8"><rect x="1640" y="180" width="210" height="310" rx="24" fill="#fff"/><rect x="1665" y="205" width="160" height="260" rx="12" fill="#e4dcff"/><path d="M1745 205 V465 M1665 335 H1825" stroke="#fff" strokeWidth="10"/><circle cx="1745" cy="290" r="50" fill="#f4bdd4"/><path d="M1685 435 Q1745 350 1805 435" fill="none" stroke="#82c7a8" strokeWidth="17"/></g>
 <ellipse cx="960" cy="870" rx="780" ry="80" fill="#455f88" opacity=".16" filter="url(#shadow)"/>
 <Screen stage={idx} frame={f}/>
 <rect x="875" y="660" width="170" height="80" rx="18" fill="#91acce"/><path d="M850 740 H1070 L1100 775 H820Z" fill="#6e8eb8"/>
 <g><rect x="285" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M325 748 L350 895 M625 748 L600 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/><rect x="1255" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M1295 748 L1320 895 M1595 748 L1570 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/></g>
-<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><Character kind="boy" name="الکس" action={active.who==='ALEX'?'wave':'idle'}/></g>
-<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><Character kind="girl" name="لوسیا" action={active.who==='LUCIA'?'wave':'idle'}/></g>
+<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><Character kind="boy" name="ALEX" action={active.who==='ALEX'?'wave':'idle'}/></g>
+<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><Character kind="girl" name="LUCIA" action={active.who==='LUCIA'?'wave':'idle'}/></g>
 {stars.map((s,i)=><g key={i} opacity={.25+Math.abs(Math.sin(f/18+i))*.55}><circle cx={s.x} cy={s.y} r={2+(i%4)} fill={i%2?'#fff':'#f39fc4'}/><path d={'M'+s.x+' '+(s.y-8)+' l3 6 6 2 -6 3 -3 6 -3 -6 -6 -3 6 -2Z'} fill="#fff"/></g>)}
 <g opacity=".9"><rect x="650" y="800" width="620" height="56" rx="28" fill="#fff"/><text x="960" y="837" textAnchor="middle" fontSize="25" fontWeight="900" fill="#55749a">TOONFLOW KIDS • LEARN BY CREATING</text></g>
 </g>
-<rect x="70" y="48" width="600" height="82" rx="41" fill="#fff" fillOpacity=".92"/><text x="370" y="101" textAnchor="middle" fontSize="27" fontWeight="900" fill="#49688f">آموزش طراحی سایت با الکس و لوسیا</text>
+<rect x="70" y="48" width="600" height="82" rx="41" fill="#fff" fillOpacity=".92"/><text x="370" y="101" textAnchor="middle" fontSize="27" fontWeight="900" fill="#49688f">ALEX & LUCIA’S CREATIVE CLASSROOM</text>
 <rect x="125" y="900" width="1670" height="135" rx="34" fill="#fff" fillOpacity=".96" stroke="#b7cde8" strokeWidth="5"/>
 <rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
 <text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'الکس':'لوسیا'}</text>
 <text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
-<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">LESSON 01 • WORDPRESS</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 01</text>
 </svg></AbsoluteFill>;
 };
