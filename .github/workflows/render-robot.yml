@@ -16,14 +16,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install eSpeak NG
+      - name: Install natural neural voice
         run: |
-          sudo apt-get update
-          sudo apt-get install -y espeak-ng
-      - name: Create English narration
+          python3 -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install piper-tts
+          mkdir -p public out voices
+          curl -L --fail --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx" -o voices/en_US-lessac-medium.onnx
+          curl -L --fail --retry 3 "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json" -o voices/en_US-lessac-medium.onnx.json
+      - name: Create warm, natural English narration
         run: |
-          mkdir -p public out
-          espeak-ng -v en-us -s 132 -p 42 -w public/robot-narration.wav "To us, rain is ordinary. But to a machine that has only ever understood numbers, one tiny drop can become a mystery. It watches the water trace a path across the glass. Its blue lens widens. A hand rises, slowly, carefully. The robot touches the cold window. Outside, the city glows beneath the storm. Beside it, a warm cup sends steam into the air. Perhaps wonder is not something you are born with. Perhaps it begins when you pause, look closer, and discover the world."
+          cat > /tmp/narration.txt <<'EOF'
+          To us, rain is ordinary. But to a machine that has only ever understood numbers, one tiny drop can become a mystery.
+          It watches the water trace a path across the glass. Its blue lens widens. A hand rises, slowly, carefully.
+          The robot touches the cold window. Outside, the city glows beneath the storm. Beside it, a warm cup sends steam into the air.
+          Perhaps wonder is not something you are born with. Perhaps it begins when you pause, look closer, and discover the world.
+          EOF
+          .venv/bin/piper --model voices/en_US-lessac-medium.onnx --config voices/en_US-lessac-medium.onnx.json --output_file public/robot-narration.wav < /tmp/narration.txt
       - run: npm install
       - name: Render MP4
         run: npm run render:robot
