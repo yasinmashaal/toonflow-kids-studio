@@ -4,21 +4,21 @@ import { Character } from '../components/Character';
 
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const lines=[
-{who:'ALEX',text:'Welcome back, website explorers! In our last lesson, we planned and improved Sunny Garden. Today, we will build its pages with WordPress and make the whole site feel connected!',topic:'EPISODE 03 • BUILD WITH WORDPRESS'},
-{who:'LUCIA',text:'First, choose a theme. A theme is a ready-made design that controls the look of your website. Pick one that suits a flower shop and is easy to read!',topic:'1. CHOOSE A THEME'},
-{who:'ALEX',text:'Now let’s customize the theme. We can choose friendly colors, clear fonts, and a layout that helps visitors find flowers, gifts, and store information!',topic:'2. CUSTOMIZE THE DESIGN'},
-{who:'LUCIA',text:'A website needs useful pages. Let’s create Home, About Us, Our Flowers, and Contact. Each page has one job, so visitors can find what they need!',topic:'3. CREATE YOUR PAGES'},
-{who:'ALEX',text:'Next, let’s build the home page with blocks. Add a heading, a flower picture, a short welcome message, and a button that takes visitors to the shop!',topic:'4. BUILD WITH BLOCKS'},
-{who:'LUCIA',text:'Now connect the pages with a menu. Put the most important links at the top, use simple names, and keep the menu short so it is easy to follow!',topic:'5. ADD CONTENT TO HOME'},
-{who:'ALEX',text:'WordPress can do even more with plugins. A plugin adds a feature, like a contact form or a photo gallery. Only install plugins we really need!',topic:'6. CONNECT THE MENU'},
-{who:'LUCIA',text:'Let’s add a contact form. Ask for a name and email, explain what happens next, and test the form so messages can reach the Sunny Garden team!',topic:'7. ADD USEFUL PLUGINS'},
-{who:'ALEX',text:'Before publishing, preview the whole website. Click every menu item and button, check the pictures, and read the words carefully. Fix anything confusing!',topic:'8. CREATE A CONTACT FORM'},
-{who:'LUCIA',text:'Let’s get ready to publish! Choose a clear website address, check the page titles, and make sure visitors know what Sunny Garden sells and where to find it!',topic:'9. PREVIEW AND TEST'},
-{who:'ALEX',text:'One final check: open the site on a phone, tablet, and computer. Make sure the menu works, text is readable, and buttons are easy to tap!',topic:'10. GET READY TO PUBLISH'},
-{who:'LUCIA',text:'Our WordPress website is taking shape! We chose a theme, built pages, connected a menu, and added useful features. Next time, we will take our website even further!',topic:'CHECK EVERY DEVICE'},
+{who:'ALEX',text:'Welcome back! Last time, we built the pages of Sunny Garden. Today, we will make each page look beautiful and easy to explore!',topic:'EPISODE 04 • DESIGN BEAUTIFUL PAGES'},
+{who:'LUCIA',text:'A great page has a clear order. Make the most important message big, keep supporting details smaller, and help visitors know where to look first!',topic:'1. CREATE A CLEAR VISUAL ORDER'},
+{who:'ALEX',text:'Start with a hero section. It is the first big area visitors see, with a welcoming headline, a lovely flower photo, and one helpful button!',topic:'2. DESIGN THE HERO SECTION'},
+{who:'LUCIA',text:'Under the hero, arrange sections in a helpful order. Introduce the shop, show popular flowers, and then share what makes Sunny Garden special!',topic:'3. ORGANIZE THE HOME PAGE'},
+{who:'ALEX',text:'Show flowers in neat cards. Give each card a clear photo, a short name, and a simple detail so visitors can compare choices quickly!',topic:'4. BUILD BEAUTIFUL FLOWER CARDS'},
+{who:'LUCIA',text:'Keep the design consistent. Reuse the same colors, button shapes, and heading styles across the pages so the whole website feels like one place!',topic:'5. KEEP A CONSISTENT STYLE'},
+{who:'ALEX',text:'Choose easy-to-read fonts. Use just a few font sizes, make headings stand out, and leave enough space around every line of text!',topic:'6. MAKE TEXT EASY TO READ'},
+{who:'LUCIA',text:'Give every section room to breathe. Align pictures and text, keep even gaps, and avoid squeezing too many things into one small space!',topic:'7. USE SPACE AND ALIGNMENT'},
+{who:'ALEX',text:'Now improve the About page. Add a friendly story about the flower shop, a real team picture, and a short note about what you care about!',topic:'8. DESIGN THE ABOUT PAGE'},
+{who:'LUCIA',text:'Make the Contact page easy to use. Show the shop address, opening hours, phone number, and contact form in a clear, tidy layout!',topic:'9. IMPROVE THE CONTACT PAGE'},
+{who:'ALEX',text:'Add a clear call to action. Tell visitors exactly what to do next, like explore the flowers or send a message, and make the button easy to spot!',topic:'10. GUIDE VISITORS WITH BUTTONS'},
+{who:'LUCIA',text:'Look at every page together. Check the headings, photos, spacing, and buttons. Sunny Garden now has a beautiful design ready for its next improvements!',topic:'REVIEW THE COMPLETE DESIGN'},
 ];
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
-const titles=['EPISODE 03 • BUILD WITH WORDPRESS','1. CHOOSE A THEME','2. CUSTOMIZE THE DESIGN','3. CREATE YOUR PAGES','4. BUILD WITH BLOCKS','5. ADD CONTENT TO HOME','6. CONNECT THE MENU','7. ADD USEFUL PLUGINS','8. CREATE A CONTACT FORM','9. PREVIEW AND TEST','10. GET READY TO PUBLISH','CHECK EVERY DEVICE'];
+const titles=['EPISODE 04 • DESIGN BEAUTIFUL PAGES','1. CLEAR VISUAL ORDER','2. DESIGN THE HERO','3. ORGANIZE THE HOME PAGE','4. FLOWER PRODUCT CARDS','5. CONSISTENT COLORS & STYLE','6. READABLE TYPOGRAPHY','7. SPACE & ALIGNMENT','8. THE ABOUT PAGE','9. THE CONTACT PAGE','10. CLEAR CALL TO ACTION','REVIEW THE COMPLETE DESIGN';
 const accents=['#f5a9c5','#f6c76b','#7ac9b1','#8bb7ed'];
 const pulse=1+Math.sin(frame/13)*.025;
 return <g>
@@ -135,6 +135,6 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <rect x="165" y="918" width="230" height="46" rx="23" fill={active.who==='ALEX'?'#d7f2e7':'#ffe1eb'}/>
 <text x="280" y="949" textAnchor="middle" fontSize="24" fontWeight="900" fill="#49688f">{active.who==='ALEX'?'Alex':'Lucia'}</text>
 <text x="960" y="1005" textAnchor="middle" fontSize="32" fontWeight="700" fill="#405879">{active.text}</text>
-<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 03</text>
+<text x="1710" y="95" textAnchor="end" fontSize="20" fontWeight="800" fill="#6581a3">CREATIVE WEB CLASS • EPISODE 04</text>
 </svg></AbsoluteFill>;
 };
