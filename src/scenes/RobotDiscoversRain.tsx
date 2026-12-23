@@ -38,6 +38,13 @@ const Robot: React.FC<{ frame:number; x?:number; y?:number; scale?:number; reach
   <path d="M-58 -20 Q0 -58 58 -20" stroke="#fff" strokeWidth="7" fill="none" opacity=".7"/>
   <circle cx="-94" cy="82" r="11" fill="#506779"/><circle cx="94" cy="82" r="11" fill="#506779"/>
   <rect x="-43" y="194" width="86" height="34" rx="15" fill="#526a7c"/>
+  <path d="M-78 220 L-92 360 Q-95 390 -65 400 L-35 405 L-22 285 L22 285 L35 405 L65 400 Q95 390 92 360 L78 220" fill="none" stroke="#71889a" strokeWidth="9" opacity=".8"/>
+  <rect x="-58" y="250" width="116" height="100" rx="25" fill="#263e51" stroke="#b8cbd7" strokeWidth="7"/>
+  <rect x="-38" y="270" width="76" height="58" rx="13" fill="#102536"/>
+  <path d="M-24 298 H24 M0 276 V322" stroke="#43dff5" strokeWidth="5" opacity=".8"/>
+  <circle cx="-153" cy="355" r="26" fill="#31485b" stroke="#d4e0e7" strokeWidth="8"/>
+  <circle cx="153" cy="355" r="26" fill="#31485b" stroke="#d4e0e7" strokeWidth="8"/>
+  <path d="M-110 470 L-80 485 M110 470 L80 485" stroke="#f4fbff" strokeWidth="8" opacity=".8"/>
  </g>;
 };
 
@@ -50,7 +57,17 @@ const Human:React.FC<{x:number;y:number;scale?:number;coat?:string;skin?:string;
   <path d="M-48 -48 Q0 -72 48 -48 L58 90 L-58 90Z" fill={coat} stroke="#b5c3cb" strokeWidth="4"/>
   <path d={"M-38 85 L-42 "+(170+step)+" L-20 "+(218+step)+" M38 85 L42 "+(170-step)+" L20 "+(218-step)} fill="none" stroke="#263746" strokeWidth="23" strokeLinecap="round"/>
   <path d="M-43 -35 L-82 45 M43 -35 L82 45" stroke={coat} strokeWidth="19" strokeLinecap="round"/>
+  <path d="M-43 -44 Q0 -10 43 -44 L30 5 Q0 27 -30 5Z" fill="#d2dce2" opacity=".9"/>
+  <path d="M-12 -36 L0 14 L12 -36" fill="#e2ebef" opacity=".65"/>
+  <circle cx="-13" cy="-98" r="4.5" fill="#282625"/><circle cx="13" cy="-98" r="4.5" fill="#282625"/>
+  <path d="M0 -91 L-5 -80 L3 -78" stroke="#9c6e5a" strokeWidth="3" fill="none"/>
+  <path d="M-12 -68 Q0 -61 12 -68" stroke="#89574a" strokeWidth="3" fill="none"/>
+  <path d="M-37 -115 Q-15 -137 12 -127" stroke="#4a3730" strokeWidth="8" fill="none"/>
   <path d="M-12 -35 L0 65 L12 -35" stroke="#d7e0e5" strokeWidth="4" opacity=".45"/>
+  <path d="M-48 -42 L-25 -22 L0 -38 L25 -22 L48 -42" fill="none" stroke="#dbe5ea" strokeWidth="5"/>
+  <path d="M-47 8 L-58 68 M47 8 L58 68" stroke="#e8f0f4" strokeWidth="4" opacity=".55"/>
+  <path d="M-58 180 Q0 205 58 180" stroke="#8195a5" strokeWidth="6" fill="none"/>
+  <circle cx="-158" cy="350" r="9" fill="#43def3"/><circle cx="158" cy="350" r="9" fill="#43def3"/>
  </g>;
 };
 
@@ -64,6 +81,12 @@ const City:React.FC<{f:number}> = ({f}) => <g>
   {Array.from({length:7},(_,j)=><rect key={j} x={i*48+3} y={560+(i%6)*75+j*53} width="12" height="23" rx="2" fill={['#ffd18a','#7ad9ef','#ffb46e'][(i+j)%3]} opacity={.35+((i+j)%4)*.12}/>)}
  </g>)}
  <path d="M0 1080 Q250 1000 500 1090 T1080 1040 V1920 H0Z" fill="#101d2e"/>
+ <g opacity=".8">
+  <path d="M85 1090 V810 M75 815 L85 770 L95 815" stroke="#344b5c" strokeWidth="13" fill="none"/>
+  <path d="M85 770 Q45 745 35 785 Q80 800 85 770 Q95 735 135 750 Q120 795 85 770" fill="#d5b17a" opacity=".7" filter="url(#glow)"/>
+  <path d="M980 1100 V850 M970 855 L980 810 L990 855" stroke="#344b5c" strokeWidth="13" fill="none"/>
+  <path d="M980 810 Q940 785 930 825 Q975 840 980 810 Q990 775 1030 790 Q1015 835 980 810" fill="#d5b17a" opacity=".65" filter="url(#glow)"/>
+ </g>
  {Array.from({length:10},(_,i)=><g key={i} transform={"translate("+(i*122-20)+" 1040)"} opacity=".8"><path d="M0 0 V250" stroke="#172a2c" strokeWidth="18"/><circle cx="-24" cy="-25" r="62" fill="#193c3b"/><circle cx="28" cy="-55" r="76" fill="#214b43"/><circle cx="5" cy="-100" r="48" fill="#2a5948"/></g>)}
  {Array.from({length:24},(_,i)=><g key={i} opacity=".7"><path d={`M${(i*97+f*2)%1200-60} 1250 l-10 48`} stroke="#bfe7ff" strokeWidth="3"/><path d={`M${(i*131+f*1.3)%1200-60} 1400 l-7 32`} stroke="#f4fbff" strokeWidth="2"/></g>)}
  <Car x={140+((f*1.5)%820)} y={1510} scale={.85} color="#b8d5e8" light/>
@@ -152,6 +175,8 @@ export const RobotDiscoversRain:React.FC = () => {
     <clipPath id="windowView"><rect x="125" y="205" width="830" height="970"/></clipPath>
     <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
     <filter id="glow"><feGaussianBlur stdDeviation="13"/></filter>
+    <radialGradient id="vignette"><stop offset=".48" stopColor="#06101b" stopOpacity="0"/><stop offset="1" stopColor="#020711" stopOpacity=".56"/></radialGradient>
+    <linearGradient id="grade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f6c98a" stopOpacity=".055"/><stop offset=".5" stopColor="#ffffff" stopOpacity="0"/><stop offset="1" stopColor="#72bde8" stopOpacity=".08"/></linearGradient>
    </defs>
    {shot.scene==='room' && <LivingRoom f={f}/>}
    {shot.scene==='outside' && <g>
@@ -196,7 +221,10 @@ export const RobotDiscoversRain:React.FC = () => {
    <text x="540" y="1700" textAnchor="middle" fill="#ffffff" fontSize="32" fontWeight="600" opacity={fade}>{subtitles[index]}</text>
    <text x="540" y="1750" textAnchor="middle" fill="#b8d7e8" fontSize="17" letterSpacing="2">THE ROBOT WHO DISCOVERED RAIN</text>
    <rect width="1080" height="1920" fill="#020914" opacity={1-fade} pointerEvents="none"/>
-   <rect width="1080" height="1920" fill="#c9d8e5" opacity=".035" pointerEvents="none"/>
+   <rect width="1080" height="1920" fill="url(#grade)" pointerEvents="none"/>
+   <rect width="1080" height="1920" fill="url(#vignette)" pointerEvents="none"/>
+   <path d="M0 260 Q540 180 1080 260" stroke="#e4f2ff" strokeWidth="3" opacity=".045" fill="none"/>
+   <rect width="1080" height="1920" fill="#c9d8e5" opacity=".025" pointerEvents="none"/>
   </svg>
  </AbsoluteFill>;
 };
