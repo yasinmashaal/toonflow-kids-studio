@@ -25,24 +25,24 @@ jobs:
           python3 -m pip install --user --break-system-packages edge-tts
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           mkdir -p public out
-      - name: Create Persian narration and music
+      - name: Create English narration and music
         shell: bash
         run: |
           set -euo pipefail
           cat > /tmp/lines.txt <<'EOF'
-          تا حالا خواستی فقط با گفتن یک ایده، ویدئوی انیمیشنی خودت رو بسازی؟ این ToonFlow هست.
-          موضوعت رو وارد می‌کنی و ToonFlow سناریو و صحنه‌های ویدئو رو برات طراحی می‌کنه.
-          شخصیت‌ها، حرکت‌ها، دیالوگ، صدا، موسیقی و زیرنویس؛ همه در یک روند هماهنگ کنار هم قرار می‌گیرن.
-          بعد صحنه‌ها رندر می‌شن و ویدئوی نهایی با فرمت MP4 آماده می‌شه.
-          برای شروع لازم نیست تدوین‌گر حرفه‌ای باشی؛ ایده‌ات رو به یک ویدئوی جذاب تبدیل کن.
-          با ساخت و انتشار شورت‌های جذاب، می‌تونی کانالت رو رشد بدی و برای درآمد دلاری یوتیوب تلاش کنی؛ البته درآمد تضمینی نیست و شرایط مانیتایز لازمه.
-          می‌خوای ToonFlow رو دریافت کنی؟ ایمیلت رو همین پایین در کامنت بنویس تا راهنمای دریافت رو برات بفرستیم.
+          Have you ever wanted to turn one simple idea into your own animated video? Meet ToonFlow.
+          Enter your topic, and ToonFlow helps create the script and plan every scene.
+          Characters, motion, dialogue, voice, music, and captions come together in one coordinated workflow.
+          Render your scenes and get a finished video, ready to export as an MP4.
+          You don't need to be a professional editor. Just bring your idea and start creating.
+          Create and publish engaging Shorts to grow your channel and work toward earning money on YouTube. Earnings are not guaranteed, and YouTube monetization requirements apply.
+          Want to get ToonFlow? Comment your email below and we'll send you the details.
           EOF
           i=0
           : > public/toonflow-voice-list.txt
           while IFS= read -r line; do
             i=$((i+1))
-            edge-tts --voice "fa-IR-DilaraNeural" --rate="+3%" --text "$line" --write-media "public/toonflow-voice-$i.mp3"
+            edge-tts --voice "en-US-GuyNeural" --rate="+3%" --text "$line" --write-media "public/toonflow-voice-$i.mp3"
             ffmpeg -y -i "public/toonflow-voice-$i.mp3" -af "apad,atrim=duration=8" -ar 44100 -ac 2 "public/toonflow-voice-$i.wav" -loglevel error
             printf "file '%s'\\n" "$PWD/public/toonflow-voice-$i.wav" >> public/toonflow-voice-list.txt
           done < /tmp/lines.txt
