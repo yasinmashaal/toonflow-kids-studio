@@ -21,7 +21,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="YouTubeIncomeFilm" component={YouTubeIncomeFilm} durationInFrames={7200} fps={30} width={1920} height={1080} />
     <Composition id="AIWebsiteIncomeShort" component={AIWebsiteIncomeShort} durationInFrames={5400} fps={30} width={1080} height={1920} />
     <Composition id="AIInIPhoneShort" component={AIInIPhoneShort} durationInFrames={3600} fps={30} width={1080} height={1920} />
-    <Composition id="ToonFlowPromoShort" component={ToonFlowPromoShort} durationInFrames={1620} fps={30} width={1080} height={1920} />
+    <Composition id="ToonFlowPromoShort" component={ToonFlowPromoShort} durationInFrames={1680} fps={30} width={1080} height={1920} />
     <Composition id="AIInBigCompanies" component={AIInBigCompanies} durationInFrames={15180} fps={30} width={1920} height={1080} />
     <Composition id="MedicalAIExplainer" component={MedicalAIExplainer} durationInFrames={15180} fps={30} width={1920} height={1080} />
     <Composition id="AIFutureJobsShort" component={AIFutureJobsShort} durationInFrames={5400} fps={30} width={1080} height={1920} />
