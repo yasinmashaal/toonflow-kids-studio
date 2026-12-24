@@ -20,12 +20,13 @@ def main() -> None:
     parser.add_argument("transcript", help="Exact words spoken in this audio clip")
     parser.add_argument("--language", default="en-us", help="BFA preset, e.g. en-us or fa")
     parser.add_argument("--output", type=Path, default=None, help="Output JSON path")
+    parser.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"], help="Inference device (default: cpu)")
     args = parser.parse_args()
 
     if not args.audio.is_file():
         parser.error(f"Audio file not found: {args.audio}")
 
-    aligner = BFA(preset=args.language)
+    aligner = BFA(preset=args.language, device=args.device)
     audio = aligner.load_audio(str(args.audio))
     result: dict[str, Any] = aligner.process_sentence(args.transcript, audio)
 
@@ -37,7 +38,7 @@ def main() -> None:
             label = str(item.get("ipa_label", "")).strip()
             start = float(item.get("start_ms", 0))
             end = float(item.get("end_ms", 0))
-            if not label or end <= start or label.lower() in {"sil", "noise", "breath", "vad_noise"}:
+            if item.get("inserted") or not label or end <= start or label.lower() in {"sil", "noise", "breath", "vad_noise"}:
                 continue
             phonemes.append({
                 "phoneme": label,
@@ -45,7 +46,7 @@ def main() -> None:
                 "endMs": round(end, 2),
                 "confidence": round(float(item.get("confidence", 0)), 4),
             })
-        for item in segment.get("word_ts", []):
+        for item in segment.get("words_ts", []):
             words.append({
                 "word": str(item.get("word", "")),
                 "startMs": round(float(item.get("start_ms", 0)), 2),
@@ -59,7 +60,8 @@ def main() -> None:
         "audioFile": args.audio.name,
         "phonemes": sorted(phonemes, key=lambda x: x["startMs"]),
         "words": sorted(words, key=lambda x: x["startMs"]),
-        "warning": "Review low-confidence or bad-alignment segments before production use.",
+        "coverage": [segment.get("coverage_analysis", {}) for segment in segments],
+        "warning": "Review low-confidence phonemes and coverage.bad_alignment before production use.",
     }
     output = args.output or args.audio.with_suffix(".toonflow-alignment.json")
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
