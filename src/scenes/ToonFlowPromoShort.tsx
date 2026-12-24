@@ -2,13 +2,13 @@ import React from 'react';
 import {AbsoluteFill,Audio,staticFile,useCurrentFrame,interpolate} from 'remotion';
 
 const scenes = [
-  {title:'TOONFLOW چیه؟',line:'یه استودیوی هوشمند برای ساخت ویدئو با کمک هوش مصنوعی.',tag:'از ایده تا ویدئوی نهایی',color:'#67e8f9',kind:0},
-  {title:'فقط موضوع رو بگو',line:'موضوعت رو وارد کن؛ ToonFlow سناریو و صحنه‌های ویدئو رو طراحی می‌کنه.',tag:'IDEA → SCRIPT',color:'#a78bfa',kind:1},
-  {title:'شخصیت ثابت، داستان جذاب',line:'شخصیت‌ها، حرکت‌ها، دیالوگ، موسیقی و زیرنویس کنار هم ساخته می‌شن.',tag:'CHARACTERS • MOTION • VOICE',color:'#fbbf24',kind:2},
-  {title:'همه‌چیز هماهنگ',line:'با ابزارهای پروژه، صحنه‌ها رندر می‌شن و خروجی MP4 آماده می‌شه.',tag:'AUTOMATED VIDEO WORKFLOW',color:'#6ee7b7',kind:3},
-  {title:'بدون پیچیدگی اضافه',line:'برای ساخت ویدئو لازم نیست تدوین‌گر حرفه‌ای باشی؛ از ایده‌ات شروع کن.',tag:'CREATE WITH YOUR IDEAS',color:'#fb7185',kind:4},
-  {title:'فرصت درآمد دلاری از یوتیوب',line:'با ساخت و انتشار شورت‌های جذاب، می‌تونی کانالت رو رشد بدی و برای درآمد دلاری یوتیوب تلاش کنی؛ البته درآمد تضمینی نیست و شرایط مانیتایز لازمه.',tag:'YOUTUBE SHORTS • CREATOR ECONOMY',color:'#fbbf24',kind:6},
-  {title:'می‌خوای ToonFlow رو بگیری؟',line:'ایمیلت رو در کامنت بنویس تا راهنمای دریافت ToonFlow رو برات بفرستیم.',tag:'COMMENT YOUR EMAIL',color:'#67e8f9',kind:5}
+  {title:'WHAT IS TOONFLOW?',line:'An AI-powered studio that turns ideas into videos.',tag:'FROM IDEA TO FINAL VIDEO',color:'#67e8f9',kind:0},
+  {title:'JUST SHARE YOUR IDEA',line:'Enter a topic. ToonFlow helps plan your script and scenes.',tag:'IDEA → SCRIPT',color:'#a78bfa',kind:1},
+  {title:'CONSISTENT CHARACTERS. GREAT STORIES.',line:'Characters, motion, dialogue, music, and captions work together.',tag:'CHARACTERS • MOTION • VOICE',color:'#fbbf24',kind:2},
+  {title:'EVERYTHING IN SYNC',line:'Render your scenes and export a finished MP4 video.',tag:'AUTOMATED VIDEO WORKFLOW',color:'#6ee7b7',kind:3},
+  {title:'NO COMPLEX EDITING',line:'You don't need to be a pro editor. Start with your idea.',tag:'CREATE WITH YOUR IDEAS',color:'#fb7185',kind:4},
+  {title:'GROW ON YOUTUBE',line:'Create engaging Shorts, grow your channel, and work toward YouTube earnings. Earnings aren't guaranteed; monetization requirements apply.',tag:'YOUTUBE SHORTS • CREATOR ECONOMY',color:'#fbbf24',kind:6},
+  {title:'WANT TO TRY TOONFLOW?',line:'Comment your email below and we'll send you the details.',tag:'COMMENT YOUR EMAIL',color:'#67e8f9',kind:5}
 ] as const;
 
 const Visual:React.FC<{kind:number;color:string;f:number}> = ({kind,color,f}) => {
@@ -38,7 +38,7 @@ export const ToonFlowPromoShort:React.FC=()=>{
    <rect x="55" y="1370" width="970" height="365" rx="34" fill="#020914" opacity=".92" stroke={s.color} strokeWidth="3"/>
    <text x="540" y="1445" fill={s.color} fontSize="25" fontWeight="800" textAnchor="middle">{s.tag}</text>
    <text x="540" y="1535" fill="#fff" fontSize="48" fontWeight="900" textAnchor="middle">{s.title}</text>
-   <foreignObject x="100" y="1580" width="880" height="125"><div style={{color:'#dbeafe',fontSize:29,lineHeight:1.55,textAlign:'center',direction:'rtl',fontWeight:600}}>{s.line}</div></foreignObject>
+   <foreignObject x="100" y="1580" width="880" height="125"><div style={{color:'#dbeafe',fontSize:29,lineHeight:1.55,textAlign:'center',direction:'ltr',fontWeight:600}}>{s.line}</div></foreignObject>
    <rect x="55" y="1790" width="970" height="7" rx="4" fill="#fff" opacity=".2"/><rect x="55" y="1790" width={970*(i+local/240)/7} height="7" rx="4" fill={s.color}/>
    <text x="540" y="1850" fill="#cbd5e1" fontSize="22" textAnchor="middle">TOONFLOW • TURN IDEAS INTO VIDEOS</text>
    <rect width="1080" height="1920" fill="#020914" opacity={1-fade}/>
@@ -46,4 +46,4 @@ export const ToonFlowPromoShort:React.FC=()=>{
  </AbsoluteFill>;
 };
 
-// Promo update: includes a realistic YouTube monetization opportunity segment.
+// Promo update: English-language version with a realistic YouTube monetization opportunity segment.
