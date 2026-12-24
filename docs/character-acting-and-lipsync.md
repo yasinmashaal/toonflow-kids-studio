@@ -62,6 +62,9 @@ python tools/align_dialogue.py dialogue.wav "The exact words spoken here" --lang
 python tools/align_dialogue.py dialogue-fa.wav "متن دقیق گفتار در این فایل" --language fa
 ```
 
-The first run downloads approximately 1.3 GB of model weights; after that, alignment can run offline. The project does not download model weights in GitHub CI, does not upload audio, and does not add a paid API. Keep dialogue clips short and ensure the transcript matches the spoken audio. Review low-confidence or flagged alignment spans before final rendering.
+The first run downloads the acoustic model (about 55 MB) and the multilingual G2P model (about 1.2 GB); after the required files are cached, alignment can run offline. Persian (`fa`) is listed in BFA's supported abjad languages. English can use `en-us`. The project does not download model weights in GitHub CI, does not upload audio, and does not add a paid API. Keep dialogue clips short and ensure the transcript matches the spoken audio. Review low-confidence phonemes and each segment's `coverage_analysis.bad_alignment` flag before final rendering. The adapter excludes inserted silence/noise labels from mouth cues and exports word boundaries from BFA v2's `words_ts` field.
 
 In TypeScript, load the generated JSON and call `alignmentToMouthCues(alignment, fps, offsetFrames)`. The viseme mapper accepts IPA symbols emitted by BFA and reduces them to the five current stylized mouth shapes. This is a practical 2D approximation, not phoneme-specific facial animation or a guarantee of perfect lip-sync. The local adapter has been added, but no real project dialogue has yet been aligned or visually approved.
+
+
+**Licensing note:** BFA is GPL-3.0. Before bundling or distributing it with a commercial ToonFlow installer, review GPL obligations with qualified counsel. The current integration is an optional external local tool and does not vendor BFA code or model weights into this repository.
