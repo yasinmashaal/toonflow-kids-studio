@@ -1,0 +1,67 @@
+import React from 'react';
+import { useCurrentFrame } from 'remotion';
+import {
+  Character,
+  CharacterAction,
+  CharacterExpression,
+  MouthCue,
+} from './Character';
+
+export type PerformanceKeyframe = {
+  frame: number;
+  action?: CharacterAction;
+  expression?: CharacterExpression;
+  speaking?: boolean;
+  gazeX?: number;
+  gazeY?: number;
+  facing?: 1 | -1;
+  mouthCues?: MouthCue[];
+};
+
+type CharacterPerformanceProps = {
+  kind: 'boy' | 'girl';
+  name: string;
+  x: number;
+  y?: number;
+  scale?: number;
+  keyframes: PerformanceKeyframe[];
+};
+
+/**
+ * Frame-addressed performance track. The most recent keyframe at or before
+ * the current frame controls the actor until the next keyframe.
+ * Mouth cues use composition-absolute frame numbers.
+ */
+export const CharacterPerformance: React.FC<CharacterPerformanceProps> = ({
+  kind,
+  name,
+  x,
+  y = 0,
+  scale = 1,
+  keyframes,
+}) => {
+  const frame = useCurrentFrame();
+  const ordered = [...keyframes].sort((a, b) => a.frame - b.frame);
+  let current: PerformanceKeyframe = ordered[0] ?? { frame: 0 };
+  for (const keyframe of ordered) {
+    if (keyframe.frame > frame) break;
+    current = keyframe;
+  }
+
+  return (
+    <Character
+      kind={kind}
+      name={name}
+      x={x}
+      y={y}
+      scale={scale}
+      action={current.action ?? 'idle'}
+      expression={current.expression ?? 'neutral'}
+      speaking={current.speaking ?? false}
+      gazeX={current.gazeX ?? 0}
+      gazeY={current.gazeY ?? 0}
+      facing={current.facing ?? 1}
+      mouthCues={current.mouthCues}
+    />
+  );
+};
