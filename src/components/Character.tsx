@@ -63,7 +63,6 @@ export const Character: React.FC<CharacterProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const isGirl = kind === 'girl';
-  const t = frame / 30;
   const bob = action === 'run' ? Math.abs(Math.sin(frame / 3.2)) * 17 : action === 'walk' ? Math.sin(frame / 4) * 8 : Math.sin(frame / 8) * (action === 'brush' ? 5 : 3);
   const sway = Math.sin(frame / 19) * (action === 'idle' ? 1.8 : 3.2);
   const stride = action === 'walk' ? Math.sin(frame / 4) * 22 : action === 'run' ? Math.sin(frame / 3.2) * 38 : 0;
