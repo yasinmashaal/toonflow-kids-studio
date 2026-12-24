@@ -42,7 +42,7 @@ const Kid:React.FC<{x:number;y:number;s:number;girl?:boolean;wave:number}> = ({x
   <path d="M-17 42 L-29 46 M21 42 L35 46" stroke="#f4f1e7" strokeWidth="12" strokeLinecap="round"/>
   <circle cx="0" cy="-108" r="22" fill="#e9a36e"/>
   <path d={`M-22 -112 Q-25 -145 5 -139 Q25 -136 23 -113 Q8 -128 -5 -119 Q-13 -110 -22 -112Z`} fill={hair}/>
-  <g transform={`scale(1 ${blink?.08:1})`}><circle cx="-8" cy="-109" r="3.5" fill="#1d2525"/><circle cx="8" cy="-109" r="3.5" fill="#1d2525"/></g>
+  <g transform={`scale(1 ${blink ? 0.08 : 1})`}><circle cx="-8" cy="-109" r="3.5" fill="#1d2525"/><circle cx="8" cy="-109" r="3.5" fill="#1d2525"/></g>
   <path d={`M-6 -98 Q0 ${-92+mouth} 7 -98`} stroke="#864f3c" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
   {girl?<g fill={hair}><circle cx="-24" cy="-132" r="8"/><circle cx="24" cy="-132" r="8"/></g>:null}
  </g>;
