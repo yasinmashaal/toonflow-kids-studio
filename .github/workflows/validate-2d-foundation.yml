@@ -14,7 +14,7 @@ permissions:
 jobs:
   typecheck-and-render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,12 +28,22 @@ jobs:
         run: npm run typecheck
       - name: Install Remotion browser
         run: npx remotion browser ensure
-      - name: Render full character acting and dialogue preview
+      - name: Render character acting and dialogue preview
         run: npx remotion render src/index.ts CharacterActingDemo /tmp/toonflow-character-acting.mp4 --codec=h264
-      - name: Upload rendered MP4 artifact
+      - name: Render Alex and Lucia lesson preview
+        run: npx remotion render src/index.ts WordPressLesson /tmp/toonflow-lesson-characters.mp4 --frames=0-59 --codec=h264
+      - name: Render robot character preview
+        run: npx remotion render src/index.ts RobotDiscoversRain /tmp/toonflow-robot-characters.mp4 --frames=0-59 --codec=h264
+      - name: Render dinosaur cast preview
+        run: npx remotion render src/index.ts DinosaurAdventureFilm /tmp/toonflow-dinosaur-cast.mp4 --frames=0-59 --codec=h264
+      - name: Upload rendered MP4 previews
         uses: actions/upload-artifact@v4
         with:
-          name: toonflow-character-acting-demo
-          path: /tmp/toonflow-character-acting.mp4
+          name: toonflow-character-animation-previews
+          path: |
+            /tmp/toonflow-character-acting.mp4
+            /tmp/toonflow-lesson-characters.mp4
+            /tmp/toonflow-robot-characters.mp4
+            /tmp/toonflow-dinosaur-cast.mp4
           if-no-files-found: error
           retention-days: 7
