@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "render:ai-future-jobs": "remotion render src/index.ts AIFutureJobsShort out/ai-future-jobs-short.mp4 --codec h264 --crf 18",
     "render:medical-ai": "remotion render src/index.ts MedicalAIExplainer out/medical-ai-explainer.mp4 --codec h264 --crf 18",
-    "render:big-companies-ai": "remotion render src/index.ts AIInBigCompanies out/ai-in-big-companies.mp4 --codec h264 --crf 18"
+    "render:big-companies-ai": "remotion render src/index.ts AIInBigCompanies out/ai-in-big-companies.mp4 --codec h264 --crf 18",
+    "render:iphone-ai-short": "remotion render src/index.ts AIInIPhoneShort out/ai-in-iphone-short.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
