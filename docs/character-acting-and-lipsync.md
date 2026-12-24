@@ -48,3 +48,20 @@ The CI workflow runs TypeScript validation and renders short previews of:
 ## Current quality boundary
 
 This is a reusable acting foundation, not a finished production animation system. Exact visual matching still requires approved character-sheet source assets and a review pass. Phoneme-accurate lip-sync still requires real audio-to-phoneme alignment data. More complex hand poses, prop interaction, contact-aware locomotion, and species-specific dinosaur rigs remain future production work.
+
+## Local phoneme alignment (free-first)
+
+The repository includes `tools/align_dialogue.py`, an optional local adapter for [Bournemouth Forced Aligner](https://github.com/speech-industry/bournemouth-forced-aligner). It accepts a dialogue clip plus its exact transcript and exports a ToonFlow JSON timeline with IPA phoneme labels, millisecond boundaries, confidence values, and word spans.
+
+Install and run on the production workstation:
+
+```bash
+python -m pip install bournemouth-forced-aligner
+python tools/align_dialogue.py dialogue.wav "The exact words spoken here" --language en-us
+# Persian:
+python tools/align_dialogue.py dialogue-fa.wav "متن دقیق گفتار در این فایل" --language fa
+```
+
+The first run downloads approximately 1.3 GB of model weights; after that, alignment can run offline. The project does not download model weights in GitHub CI, does not upload audio, and does not add a paid API. Keep dialogue clips short and ensure the transcript matches the spoken audio. Review low-confidence or flagged alignment spans before final rendering.
+
+In TypeScript, load the generated JSON and call `alignmentToMouthCues(alignment, fps, offsetFrames)`. The viseme mapper accepts IPA symbols emitted by BFA and reduces them to the five current stylized mouth shapes. This is a practical 2D approximation, not phoneme-specific facial animation or a guarantee of perfect lip-sync. The local adapter has been added, but no real project dialogue has yet been aligned or visually approved.
