@@ -4,11 +4,12 @@ export type TimedPhoneme = {
   phoneme: string;
   startMs: number;
   endMs: number;
+  confidence?: number;
 };
 
 const phonemeShapes: Record<string, MouthShape> = {
   // Open/front vowels (including common IPA symbols returned by forced aligners)
-  a: 'wide', aa: 'wide', æ: 'wide', ɑ: 'wide', ɐ: 'wide', ɒ: 'wide', ɛ: 'wide', e: 'wide', ɜ: 'wide', ʌ: 'wide',
+  a: 'wide', aa: 'wide', æ: 'wide', ɑ: 'wide', ɐ: 'wide', ɛ: 'wide', e: 'wide', ɜ: 'wide', ʌ: 'wide',
   // Central vowels are kept small to avoid exaggerated jaw movement
   ə: 'small', ɘ: 'small', ɵ: 'round',
   // Narrow vowels and glides
@@ -72,3 +73,11 @@ export const phonemesToMouthCues = (
   });
   return cues;
 };
+
+
+/** Accepts the JSON payload emitted by tools/align_dialogue.py. */
+export const alignmentToMouthCues = (
+  alignment: { phonemes: TimedPhoneme[] },
+  fps = 30,
+  offsetFrames = 0,
+): MouthCue[] => phonemesToMouthCues(alignment.phonemes, fps, offsetFrames);
