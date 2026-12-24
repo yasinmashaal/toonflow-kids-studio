@@ -178,7 +178,7 @@ export const MedicalAIExplainer:React.FC = () => {
  const slide=Math.sin(local/660*Math.PI*2)*9;
  return <AbsoluteFill style={{backgroundColor:'#071625',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('medical-ai-narration.mp3')} volume={1}/>
-  <Audio src={staticFile('medical-ai-score.mp3')} volume={.24}/>
+  <Audio src={staticFile('medical-ai-score.wav')} volume={.24}/>
   <svg width="100%" height="100%" viewBox="0 0 1920 1080">
    <defs>
     <linearGradient id="med-vignette" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#061321" stopOpacity=".1"/><stop offset="1" stopColor="#020912" stopOpacity=".75"/></linearGradient>
