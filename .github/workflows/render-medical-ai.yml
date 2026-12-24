@@ -41,7 +41,7 @@ jobs:
           Path("public/medical-ai-full-script.txt").write_text(text)
           print("Narration characters:",len(text))
           PY
-          edge-tts --voice "en-US-GuyNeural" --rate="-8%" --text-file public/medical-ai-full-script.txt --write-media public/medical-ai-raw.mp3
+          edge-tts --voice "en-US-GuyNeural" --rate="-8%" -f public/medical-ai-full-script.txt --write-media public/medical-ai-raw.mp3
           ffmpeg -y -i public/medical-ai-raw.mp3 -af "apad,atrim=duration=506,afade=t=out:st=500:d=6" -ar 48000 -ac 2 -c:a libmp3lame -b:a 192k public/medical-ai-narration.mp3 -loglevel error
           python3 - <<'PY'
           import math, wave, struct
