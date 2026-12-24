@@ -23,7 +23,30 @@ const Dino:React.FC<{type:string;x:number;y:number;s:number;phase:number}> = ({t
  return <g transform={'translate('+x+' '+(y+bob)+') scale('+s+')'}><path d="M-170 10 Q-110 -85 -15 -70 Q75 -60 110 0 L155 22 L180 4 L155 48 L90 50 L45 35 L-75 45Z" fill="#687f68" stroke="#283e37" strokeWidth="7"/><path d="M55 -30 Q90 -120 145 -130 Q190 -125 190 -88 L155 -65 L110 -42" fill="#718d71" stroke="#283e37" strokeWidth="7"/><path d="M-105 15 L-120 112 L-85 112 L-58 35 M35 30 L45 115 L80 115 L75 24" fill="none" stroke="#4e6858" strokeWidth="22" strokeLinecap="round"/><circle cx="164" cy="-110" r="7" fill="#fff4b0"/><circle cx="166" cy="-110" r="3" fill="#111"/></g>;
 };
 
-const Kid:React.FC<{x:number;y:number;s:number;girl?:boolean;wave:number}> = ({x,y,s,girl,wave}) => <g transform={'translate('+x+' '+y+') scale('+s+')'}><ellipse cx="0" cy="5" rx="29" ry="12" fill="#182d30" opacity=".22"/><path d="M-17 -88 L18 -88 L25 -43 L-25 -43Z" fill={girl?'#f08ca4':'#087b78'}/><path d="M-22 -45 L-30 3 L-12 5 L-5 -32 L8 5 L28 3 L20 -45Z" fill={girl?'#f08ca4':'#087b78'}/><path d="M-20 -84 L-37 -45 M19 -83 L35 -48" stroke="#c98256" strokeWidth="10" strokeLinecap="round"/><path d={'M35 -48 L'+(38+Math.sin(wave*.08)*10)+' -65'} stroke="#c98256" strokeWidth="10" strokeLinecap="round"/><path d="M-13 0 L-17 42 M14 0 L21 42" stroke="#d99a57" strokeWidth="13" strokeLinecap="round"/><path d="M-17 42 L-29 46 M21 42 L35 46" stroke="#f4f1e7" strokeWidth="12" strokeLinecap="round"/><circle cx="0" cy="-108" r="22" fill="#e9a36e"/><path d="M-22 -112 Q-25 -145 5 -139 Q25 -136 23 -113 Q8 -128 -5 -119 Q-13 -110 -22 -112Z" fill="#53382e"/><circle cx="8" cy="-109" r="2.5" fill="#1d2525"/><path d="M5 -98 Q13 -92 20 -99" stroke="#864f3c" strokeWidth="2" fill="none"/>{girl?<g fill="#52392f"><circle cx="-24" cy="-132" r="8"/><circle cx="24" cy="-132" r="8"/></g>:null}</g>;
+const Kid:React.FC<{x:number;y:number;s:number;girl?:boolean;wave:number}> = ({x,y,s,girl,wave}) => {
+ const bob=Math.sin(wave*.09)*3.5;
+ const arm=Math.sin(wave*.08)*8;
+ const raised= Math.sin(wave*.08)*9-24;
+ const blink=wave%163<5;
+ const mouth=Math.abs(Math.sin(wave*.12))*3.5;
+ const shirt=girl?'#f08ca4':'#087b78';
+ const hair=girl?'#52392f':'#53382e';
+ return <g transform={`translate(${x} ${y+bob}) scale(${s})`}>
+  <ellipse cx="0" cy="5" rx="31" ry="12" fill="#182d30" opacity=".22"/>
+  <path d="M-17 -88 L18 -88 L25 -43 L-25 -43Z" fill={shirt}/>
+  <path d={`M-22 -45 L-30 ${3+arm} L-12 ${5+arm} L-5 -32 L8 ${5-arm} L28 ${3-arm} L20 -45Z`} fill={shirt}/>
+  <path d={`M-20 -84 L${-37+arm} -45 M19 -83 L35 -48`} stroke="#c98256" strokeWidth="10" strokeLinecap="round"/>
+  <path d={`M35 -48 L${38+Math.sin(wave*.08)*10} ${-65+raised}`} stroke="#c98256" strokeWidth="10" strokeLinecap="round"/>
+  <circle cx={38+Math.sin(wave*.08)*10} cy={-65+raised} r="6" fill="#e9a36e"/>
+  <path d={`M-13 0 L${-17+Math.sin(wave*.08)*8} 42 M14 0 L${21-Math.sin(wave*.08)*8} 42`} stroke="#d99a57" strokeWidth="13" strokeLinecap="round"/>
+  <path d="M-17 42 L-29 46 M21 42 L35 46" stroke="#f4f1e7" strokeWidth="12" strokeLinecap="round"/>
+  <circle cx="0" cy="-108" r="22" fill="#e9a36e"/>
+  <path d={`M-22 -112 Q-25 -145 5 -139 Q25 -136 23 -113 Q8 -128 -5 -119 Q-13 -110 -22 -112Z`} fill={hair}/>
+  <g transform={`scale(1 ${blink?.08:1})`}><circle cx="-8" cy="-109" r="3.5" fill="#1d2525"/><circle cx="8" cy="-109" r="3.5" fill="#1d2525"/></g>
+  <path d={`M-6 -98 Q0 ${-92+mouth} 7 -98`} stroke="#864f3c" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
+  {girl?<g fill={hair}><circle cx="-24" cy="-132" r="8"/><circle cx="24" cy="-132" r="8"/></g>:null}
+ </g>;
+};
 
 const Caption:React.FC<{text:string;f:number}> = ({text,f}) => <g opacity={interpolate(f,[0,18,205,225],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}><rect x="260" y="900" width="1400" height="90" rx="22" fill="#071b20" opacity=".78"/><text x="960" y="957" textAnchor="middle" fill="#fffdf4" fontSize="30" fontWeight="600">{text}</text></g>;
 
