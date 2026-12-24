@@ -7,28 +7,27 @@ type Scene = { kind:SetKind; tag:string; title:string; subtitle:string; accent:s
 const scenes:Scene[] = [
  {kind:'OR',tag:'01 / THE OPERATING ROOM',title:'A SECOND SET OF EYES IN SURGERY',subtitle:'AI can help a surgical team interpret a complex stream of information.',accent:'#54d7e8',detail:'REAL-TIME SURGICAL GUIDANCE'},
  {kind:'OR',tag:'02 / SURGICAL NAVIGATION',title:'SEEING ANATOMY IN THREE DIMENSIONS',subtitle:'Patient-specific scans can become maps that support surgical planning.',accent:'#74c9ff',detail:'3D ANATOMICAL MAPPING'},
- {kind:'IMAGING',tag:'03 / RADIOLOGY',title:'FINDING SUBTLE PATTERNS IN SCANS',subtitle:'AI can flag areas that deserve a closer look from a radiologist.',accent:'#9caeff',detail:'IMAGE ANALYSIS'},
- {kind:'IMAGING',tag:'04 / EARLY DETECTION',title:'A SIGNAL IS NOT A DIAGNOSIS',subtitle:'A highlighted image is a prompt for expert review, not a final answer.',accent:'#9caeff',detail:'CLINICIAN REVIEW'},
- {kind:'LAB',tag:'05 / PATHOLOGY LAB',title:'ZOOMING INTO THE MICROSCOPIC WORLD',subtitle:'Algorithms can help quantify patterns across large numbers of cells.',accent:'#73e3c2',detail:'DIGITAL PATHOLOGY'},
- {kind:'LAB',tag:'06 / LAB AUTOMATION',title:'LESS REPETITIVE WORK, MORE FOCUS',subtitle:'Image sorting and routine measurements can be assisted by software.',accent:'#73e3c2',detail:'LAB WORKFLOW'},
- {kind:'ER',tag:'07 / EMERGENCY DEPARTMENT',title:'HELPING TEAMS PRIORITIZE URGENT CASES',subtitle:'Decision-support tools can surface warning signs in busy departments.',accent:'#ffb56d',detail:'CLINICAL TRIAGE'},
- {kind:'ICU',tag:'08 / INTENSIVE CARE',title:'WATCHING FOR CHANGES OVER TIME',subtitle:'AI can combine trends in vital signs to alert staff to possible deterioration.',accent:'#ff8f9b',detail:'CONTINUOUS MONITORING'},
- {kind:'IMAGING',tag:'09 / CARDIOLOGY',title:'A CLOSER LOOK AT THE HEART',subtitle:'AI can support measurements in cardiac imaging and rhythm analysis.',accent:'#ff8b9b',detail:'CARDIAC SIGNALS'},
- {kind:'PHARMACY',tag:'10 / MEDICATION SAFETY',title:'CHECKING THE DETAILS THAT MATTER',subtitle:'Software can help flag interactions, unusual doses, and medication risks.',accent:'#d5b5ff',detail:'MEDICATION REVIEW'},
- {kind:'GENOMICS',tag:'11 / PRECISION MEDICINE',title:'TREATMENT THAT FITS THE PATIENT',subtitle:'Genomic and clinical data may help clinicians compare treatment options.',accent:'#85e2d5',detail:'PERSONALIZED CARE'},
- {kind:'RESEARCH',tag:'12 / DRUG DISCOVERY',title:'SEARCHING MILLIONS OF POSSIBILITIES',subtitle:'AI can help researchers screen molecules and prioritize experiments.',accent:'#d6c1ff',detail:'MOLECULE SCREENING'},
- {kind:'RESEARCH',tag:'13 / CLINICAL TRIALS',title:'MATCHING THE RIGHT STUDY',subtitle:'Data tools can help identify eligible participants and monitor trial data.',accent:'#d6c1ff',detail:'RESEARCH OPERATIONS'},
- {kind:'TELEMED',tag:'14 / REMOTE CARE',title:'CARE THAT REACHES BEYOND THE HOSPITAL',subtitle:'AI-assisted tools can support follow-up, documentation, and remote monitoring.',accent:'#7dd7ef',detail:'CONNECTED HEALTH'},
- {kind:'DATA',tag:'15 / MEDICAL RECORDS',title:'TURNING NOTES INTO USEFUL SUMMARIES',subtitle:'Language tools can reduce clerical work when people verify the result.',accent:'#9ed8ff',detail:'CLINICAL DOCUMENTATION'},
- {kind:'ER',tag:'16 / PUBLIC HEALTH',title:'SPOTTING PATTERNS ACROSS POPULATIONS',subtitle:'Aggregated data can help teams study trends and plan resources.',accent:'#ffb56d',detail:'POPULATION INSIGHTS'},
- {kind:'OR',tag:'17 / SURGICAL TRAINING',title:'PRACTICE BEFORE THE REAL PROCEDURE',subtitle:'Simulation can help trainees rehearse steps and review performance.',accent:'#54d7e8',detail:'SURGICAL SIMULATION'},
- {kind:'ICU',tag:'18 / PATIENT SAFETY',title:'ALERTS MUST BE USEFUL, NOT NOISY',subtitle:'Poorly tuned alerts can overwhelm the very teams they are meant to help.',accent:'#ff8f9b',detail:'SAFETY ENGINEERING'},
- {kind:'DATA',tag:'19 / PRIVACY & SECURITY',title:'HEALTH DATA NEEDS STRONG PROTECTION',subtitle:'Access controls, cybersecurity, and consent are part of safe AI.',accent:'#9ed8ff',detail:'PRIVACY BY DESIGN'},
- {kind:'ETHICS',tag:'20 / BIAS & FAIRNESS',title:'A MODEL CAN MISS WHAT IT NEVER LEARNED',subtitle:'Systems must be tested across different patients and real clinical settings.',accent:'#f2c27e',detail:'BIAS & VALIDATION'},
+ {kind:'OR',tag:'03 / INSIDE THE PROCEDURE',title:'A LIVE VIEW, WITH MORE CONTEXT',subtitle:'Research tools are exploring real-time anatomical recognition.',accent:'#54d7e8',detail:'INTRAOPERATIVE AWARENESS'},
+ {kind:'OR',tag:'04 / SURGICAL DECISION SUPPORT',title:'A SIGNAL IS NOT A SURGICAL DECISION',subtitle:'AI can highlight a region, but the surgeon interprets the full situation.',accent:'#74c9ff',detail:'CLINICIAN REVIEW'},
+ {kind:'IMAGING',tag:'05 / RADIOLOGY',title:'FINDING SUBTLE PATTERNS IN SCANS',subtitle:'AI can flag areas that deserve a closer look from a radiologist.',accent:'#9caeff',detail:'IMAGE ANALYSIS'},
+ {kind:'IMAGING',tag:'06 / DIAGNOSTIC REVIEW',title:'A HIGHLIGHT IS NOT A DIAGNOSIS',subtitle:'The radiologist checks the image against symptoms and patient history.',accent:'#9caeff',detail:'EXPERT INTERPRETATION'},
+ {kind:'LAB',tag:'07 / DIGITAL PATHOLOGY',title:'ZOOMING INTO THE MICROSCOPIC WORLD',subtitle:'Algorithms can help quantify patterns across large numbers of cells.',accent:'#73e3c2',detail:'CELLULAR IMAGE ANALYSIS'},
+ {kind:'LAB',tag:'08 / LAB AUTOMATION',title:'LESS REPETITIVE WORK, MORE FOCUS',subtitle:'Software can assist with sorting, routine measurements, and quality checks.',accent:'#73e3c2',detail:'LAB WORKFLOW'},
+ {kind:'ER',tag:'09 / EMERGENCY DEPARTMENT',title:'HELPING TEAMS PRIORITIZE URGENT CASES',subtitle:'Decision-support tools can surface warning signs in busy departments.',accent:'#ffb56d',detail:'CLINICAL TRIAGE'},
+ {kind:'ICU',tag:'10 / INTENSIVE CARE',title:'WATCHING FOR CHANGES OVER TIME',subtitle:'AI can combine trends in vital signs to alert staff to possible deterioration.',accent:'#ff8f9b',detail:'CONTINUOUS MONITORING'},
+ {kind:'IMAGING',tag:'11 / CARDIOLOGY',title:'A CLOSER LOOK AT THE HEART',subtitle:'AI can support measurements in cardiac imaging and rhythm analysis.',accent:'#ff8b9b',detail:'CARDIAC SIGNALS'},
+ {kind:'PHARMACY',tag:'12 / MEDICATION SAFETY',title:'CHECKING THE DETAILS THAT MATTER',subtitle:'Software can help flag interactions, unusual doses, and medication risks.',accent:'#d5b5ff',detail:'MEDICATION REVIEW'},
+ {kind:'GENOMICS',tag:'13 / PRECISION MEDICINE',title:'TREATMENT THAT FITS THE PATIENT',subtitle:'Genomic and clinical data may help clinicians compare treatment options.',accent:'#85e2d5',detail:'PERSONALIZED CARE'},
+ {kind:'RESEARCH',tag:'14 / DRUG DISCOVERY',title:'SEARCHING MILLIONS OF POSSIBILITIES',subtitle:'AI can help researchers screen molecules and prioritize experiments.',accent:'#d6c1ff',detail:'MOLECULE SCREENING'},
+ {kind:'RESEARCH',tag:'15 / CLINICAL TRIALS',title:'MATCHING THE RIGHT STUDY',subtitle:'Data tools can help identify eligible participants and monitor trial data.',accent:'#d6c1ff',detail:'RESEARCH OPERATIONS'},
+ {kind:'TELEMED',tag:'16 / REMOTE CARE',title:'CARE THAT REACHES BEYOND THE HOSPITAL',subtitle:'AI-assisted tools can support follow-up, documentation, and remote monitoring.',accent:'#7dd7ef',detail:'CONNECTED HEALTH'},
+ {kind:'DATA',tag:'17 / MEDICAL RECORDS',title:'TURNING NOTES INTO USEFUL SUMMARIES',subtitle:'Language tools can reduce clerical work when people verify the result.',accent:'#9ed8ff',detail:'CLINICAL DOCUMENTATION'},
+ {kind:'DATA',tag:'18 / PUBLIC HEALTH',title:'SPOTTING PATTERNS ACROSS POPULATIONS',subtitle:'Aggregated data can help teams study trends and plan resources.',accent:'#9ed8ff',detail:'POPULATION INSIGHTS'},
+ {kind:'ETHICS',tag:'19 / BIAS & FAIRNESS',title:'A MODEL CAN MISS WHAT IT NEVER LEARNED',subtitle:'Systems must be tested across different patients and real clinical settings.',accent:'#f2c27e',detail:'BIAS & VALIDATION'},
+ {kind:'DATA',tag:'20 / PRIVACY & SECURITY',title:'HEALTH DATA NEEDS STRONG PROTECTION',subtitle:'Access controls, cybersecurity, and consent are part of safe AI.',accent:'#9ed8ff',detail:'PRIVACY BY DESIGN'},
  {kind:'ETHICS',tag:'21 / HUMAN OVERSIGHT',title:'THE CLINICIAN REMAINS ACCOUNTABLE',subtitle:'AI can inform a decision, but it cannot replace clinical responsibility.',accent:'#f2c27e',detail:'HUMAN IN THE LOOP'},
  {kind:'FUTURE',tag:'22 / WHAT COMES NEXT',title:'HOSPITALS BECOME MORE CONNECTED',subtitle:'Imaging, records, devices, and teams may work together more intelligently.',accent:'#80e4db',detail:'CONNECTED CLINICAL SYSTEMS'},
- {kind:'FUTURE',tag:'23 / THE NEW MEDICAL TEAM',title:'DOCTORS WITH BETTER TOOLS',subtitle:'The goal is not less humanity. It is more time for patients.',accent:'#80e4db',detail:'HUMAN-CENTRED MEDICINE'},
- {kind:'FUTURE',tag:'24 / THE BIG PICTURE',title:'AI MAY CHANGE MEDICINE. TRUST STILL MATTERS.',subtitle:'Better care depends on evidence, safety, and people working together.',accent:'#80e4db',detail:'THE FUTURE OF HEALTHCARE'}
+ {kind:'FUTURE',tag:'23 / THE BIG PICTURE',title:'AI MAY CHANGE MEDICINE. TRUST STILL MATTERS.',subtitle:'Better care depends on evidence, safety, and people working together.',accent:'#80e4db',detail:'THE FUTURE OF HEALTHCARE'}
 ];
 
 const Presenter:React.FC<{f:number}> = ({f}) => {
@@ -171,12 +170,12 @@ const SetArtwork:React.FC<{kind:SetKind;f:number;accent:string}> = ({kind,f,acce
 
 export const MedicalAIExplainer:React.FC = () => {
  const frame=useCurrentFrame();
- const index=Math.min(scenes.length-1,Math.floor(frame/750));
- const local=frame%750;
+ const index=Math.min(scenes.length-1,Math.floor(frame/705));
+ const local=frame%705;
  const scene=scenes[index];
- const fade=interpolate(local,[0,30,710,750],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const fade=interpolate(local,[0,28,675,705],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const camera=1.015+.012*Math.sin(local*.012);
- const slide=Math.sin(local/750*Math.PI*2)*9;
+ const slide=Math.sin(local/705*Math.PI*2)*9;
  return <AbsoluteFill style={{backgroundColor:'#071625',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('medical-ai-narration.mp3')} volume={1}/>
   <Audio src={staticFile('medical-ai-score.mp3')} volume={.24}/>
