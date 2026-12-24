@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ToonFlow Episode Shot",
+  "type": "object",
+  "required": ["id", "durationInFrames", "location", "camera", "action"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "durationInFrames": { "type": "integer", "minimum": 1 },
+    "location": { "type": "string", "minLength": 1 },
+    "characters": { "type": "array", "items": { "type": "string" } },
+    "camera": {
+      "type": "object",
+      "required": ["shot"],
+      "properties": {
+        "shot": { "enum": ["wide", "medium", "close-up", "over-shoulder", "insert"] },
+        "movement": { "enum": ["static", "push-in", "pull-out", "pan-left", "pan-right", "tilt-up", "tilt-down"] },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "action": { "type": "string", "minLength": 1 },
+    "dialogue": { "type": "array", "items": { "type": "object", "required": ["speaker", "text"], "properties": { "speaker": { "type": "string" }, "text": { "type": "string" }, "startFrame": { "type": "integer", "minimum": 0 }, "endFrame": { "type": "integer", "minimum": 1 } }, "additionalProperties": false } },
+    "audioCues": { "type": "array", "items": { "type": "object", "required": ["kind", "asset"], "properties": { "kind": { "enum": ["narration", "dialogue", "sfx", "music", "ambience"] }, "asset": { "type": "string" }, "startFrame": { "type": "integer", "minimum": 0 }, "volume": { "type": "number", "minimum": 0, "maximum": 1 } }, "additionalProperties": false } },
+    "onScreenText": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}
