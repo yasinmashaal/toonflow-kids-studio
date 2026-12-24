@@ -7,26 +7,30 @@ export type TimedPhoneme = {
 };
 
 const phonemeShapes: Record<string, MouthShape> = {
-  // Open/front vowels
-  a: 'wide', aa: 'wide', æ: 'wide', ɑ: 'wide', ɛ: 'wide', e: 'wide',
+  // Open/front vowels (including common IPA symbols returned by forced aligners)
+  a: 'wide', aa: 'wide', æ: 'wide', ɑ: 'wide', ɐ: 'wide', ɒ: 'wide', ɛ: 'wide', e: 'wide', ɜ: 'wide', ʌ: 'wide',
+  // Central vowels are kept small to avoid exaggerated jaw movement
+  ə: 'small', ɘ: 'small', ɵ: 'round',
   // Narrow vowels and glides
-  i: 'small', ee: 'small', ɪ: 'small', y: 'small',
+  i: 'small', ee: 'small', ɪ: 'small', ɨ: 'small', ɯ: 'small', y: 'small', ɤ: 'small',
   // Rounded vowels
-  o: 'round', oo: 'round', ɔ: 'round', u: 'round', ʊ: 'round', w: 'round',
+  o: 'round', oo: 'round', ɔ: 'round', ɒ: 'round', u: 'round', ʊ: 'round', ʉ: 'round', ø: 'round', œ: 'round', w: 'round',
   // Bilabial closures
-  m: 'closed', b: 'closed', p: 'closed',
+  m: 'closed', b: 'closed', p: 'closed', ɱ: 'closed',
   // Teeth-to-lip consonants
   f: 'teeth', v: 'teeth', θ: 'teeth', ð: 'teeth',
   // Sibilants and Persian/English digraphs
   s: 'small', z: 'small', ʃ: 'small', ʒ: 'small',
   sh: 'small', zh: 'small', ch: 'small', j: 'small',
   // Other consonants use a light, neutral opening
-  r: 'small', l: 'small', n: 'small', t: 'small', d: 'small',
-  k: 'small', g: 'small', h: 'small', kh: 'small', gh: 'small',
+  r: 'small', ɾ: 'small', ɹ: 'small', ʁ: 'small', ʀ: 'small', l: 'small', ɫ: 'small', n: 'small', ŋ: 'small', t: 'small', d: 'small',
+  k: 'small', g: 'small', ɡ: 'small', q: 'small', ʔ: 'small', h: 'small', ɦ: 'small', x: 'small', χ: 'small', ç: 'small',
+  ʃ: 'small', ʒ: 'small', ʂ: 'small', ʐ: 'small', tʃ: 'small', dʒ: 'small', j: 'small',
 };
 
 export const phonemeToMouthShape = (phoneme: string): MouthShape => {
-  const key = phoneme.trim().toLowerCase();
+  // BFA emits IPA labels; remove stress, length and tie-bar modifiers before lookup.
+  const key = phoneme.trim().toLowerCase().replace(/[ˈˌːˑ]/g, '').replace(/[͜͡]/g, '');
   return phonemeShapes[key] ?? 'small';
 };
 
