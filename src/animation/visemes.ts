@@ -26,7 +26,7 @@ const phonemeShapes: Record<string, MouthShape> = {
   // Other consonants use a light, neutral opening
   r: 'small', ɾ: 'small', ɹ: 'small', ʁ: 'small', ʀ: 'small', l: 'small', ɫ: 'small', n: 'small', ŋ: 'small', t: 'small', d: 'small',
   k: 'small', g: 'small', ɡ: 'small', q: 'small', ʔ: 'small', h: 'small', ɦ: 'small', x: 'small', χ: 'small', ç: 'small',
-  ʃ: 'small', ʒ: 'small', ʂ: 'small', ʐ: 'small', tʃ: 'small', dʒ: 'small', j: 'small',
+  ʂ: 'small', ʐ: 'small', tʃ: 'small', dʒ: 'small',
 };
 
 export const phonemeToMouthShape = (phoneme: string): MouthShape => {
