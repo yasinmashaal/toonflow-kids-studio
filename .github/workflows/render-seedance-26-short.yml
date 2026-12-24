@@ -5,6 +5,8 @@ on:
     paths:
       - "src/scenes/Seedance26Short.tsx"
       - "src/seedance-index.tsx"
+      - "src/Root.tsx"
+      - "src/index.ts"
       - ".github/workflows/render-seedance-26-short.yml"
   workflow_dispatch:
 permissions:
@@ -67,7 +69,7 @@ jobs:
           npm run typecheck
       - name: Render vertical Short
         run: |
-          npx remotion render src/seedance-index.tsx Seedance26Short out/seedance-26-explainer-short.mp4 --codec h264 --crf 18 --concurrency=2
+          npx remotion render src/index.ts Seedance26Short out/seedance-26-explainer-short.mp4 --codec h264 --crf 18 --concurrency=2
           test -s out/seedance-26-explainer-short.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/seedance-26-explainer-short.mp4
       - uses: actions/upload-artifact@v4
