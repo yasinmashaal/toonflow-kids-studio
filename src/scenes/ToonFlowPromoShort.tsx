@@ -6,9 +6,9 @@ const scenes = [
   {title:'JUST SHARE YOUR IDEA',line:'Enter a topic. ToonFlow helps plan your script and scenes.',tag:'IDEA → SCRIPT',color:'#a78bfa',kind:1},
   {title:'CONSISTENT CHARACTERS. GREAT STORIES.',line:'Characters, motion, dialogue, music, and captions work together.',tag:'CHARACTERS • MOTION • VOICE',color:'#fbbf24',kind:2},
   {title:'EVERYTHING IN SYNC',line:'Render your scenes and export a finished MP4 video.',tag:'AUTOMATED VIDEO WORKFLOW',color:'#6ee7b7',kind:3},
-  {title:'NO COMPLEX EDITING',line:'You don't need to be a pro editor. Start with your idea.',tag:'CREATE WITH YOUR IDEAS',color:'#fb7185',kind:4},
-  {title:'GROW ON YOUTUBE',line:'Create engaging Shorts, grow your channel, and work toward YouTube earnings. Earnings aren't guaranteed; monetization requirements apply.',tag:'YOUTUBE SHORTS • CREATOR ECONOMY',color:'#fbbf24',kind:6},
-  {title:'WANT TO TRY TOONFLOW?',line:'Comment your email below and we'll send you the details.',tag:'COMMENT YOUR EMAIL',color:'#67e8f9',kind:5}
+  {title:'NO COMPLEX EDITING',line:"You don't need to be a pro editor. Start with your idea.",tag:'CREATE WITH YOUR IDEAS',color:'#fb7185',kind:4},
+  {title:'GROW ON YOUTUBE',line:"Create engaging Shorts, grow your channel, and work toward YouTube earnings. Earnings aren't guaranteed; monetization requirements apply.",tag:'YOUTUBE SHORTS • CREATOR ECONOMY',color:'#fbbf24',kind:6},
+  {title:'WANT TO TRY TOONFLOW?',line:"Comment your email below and we'll send you the details.",tag:'COMMENT YOUR EMAIL',color:'#67e8f9',kind:5}
 ] as const;
 
 const Visual:React.FC<{kind:number;color:string;f:number}> = ({kind,color,f}) => {
