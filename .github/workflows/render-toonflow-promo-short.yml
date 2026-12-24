@@ -75,3 +75,5 @@ jobs:
           path: out/toonflow-promo-short.mp4
           if-no-files-found: error
           retention-days: 7
+
+# Re-render after adding the YouTube monetization opportunity scene.
