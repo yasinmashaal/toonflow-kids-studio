@@ -73,7 +73,8 @@ export const Character: React.FC<CharacterProps> = ({
   const mouth = resolveMouth(frame, mouthCues, speaking);
   const skin = '#f4c5a5';
   const hair = '#8b4d2d';
-  const shirt = isGirl ? '#f5d875' : '#f5c83f';
+  const shirt = isGirl ? '#f5d875' : '#319b70';
+  const shoe = isGirl ? '#efb4c9' : '#3e9a70';
   const accent = isGirl ? '#e98c9a' : '#319b70';
   const brow = expression === 'sad' ? 12 : expression === 'surprised' ? -10 : expression === 'focused' ? 7 : 0;
   const smile = expression === 'sad' ? 'M-25 12 Q0 -5 25 12' : expression === 'surprised' ? 'M-12 0 C-14 20 14 20 12 0' : mouthPath[mouth];
@@ -82,9 +83,10 @@ export const Character: React.FC<CharacterProps> = ({
     <g transform={`translate(${x + sway} ${y + bob}) scale(${scale * facing} ${scale})`}>
       <ellipse cx="0" cy="820" rx="125" ry="20" fill="#6d8290" opacity=".18" />
       <g transform={`translate(0 0) rotate(${stride * 0.18} 0 580)`}>
-        <g transform={`rotate(${stride} -35 610)`}><path d="M-55 610 L-48 755 Q-48 780 -66 790 L-10 790 Q8 778 -2 755 L8 620Z" fill={skin} /><path d="M-78 780 Q-25 760 3 790 L-3 817 L-92 817 Q-105 802 -78 780Z" fill="#3e9a70" /></g>
-        <g transform={`rotate(${-stride} 35 610)`}><path d="M25 615 L35 755 Q38 777 20 790 L78 790 Q92 775 72 752 L85 615Z" fill={skin} /><path d="M25 786 Q70 765 100 794 L95 817 L18 817 Q6 802 25 786Z" fill="#3e9a70" /></g>
-        <path d="M-120 250 Q0 210 120 250 L105 480 Q0 515 -105 480Z" fill={shirt} stroke="#d3a849" strokeWidth="7" />
+        <g transform={`rotate(${stride} -35 610)`}><path d="M-55 610 L-48 755 Q-48 780 -66 790 L-10 790 Q8 778 -2 755 L8 620Z" fill={skin} /><path d="M-78 780 Q-25 760 3 790 L-3 817 L-92 817 Q-105 802 -78 780Z" fill={shoe} /><path d="M-88 807 L-8 807" stroke={isGirl ? "#fff0f5" : "#f4a45e"} strokeWidth="7" strokeLinecap="round" /></g>
+        <g transform={`rotate(${-stride} 35 610)`}><path d="M25 615 L35 755 Q38 777 20 790 L78 790 Q92 775 72 752 L85 615Z" fill={skin} /><path d="M25 786 Q70 765 100 794 L95 817 L18 817 Q6 802 25 786Z" fill={shoe} /><path d="M22 807 L92 807" stroke={isGirl ? "#fff0f5" : "#f4a45e"} strokeWidth="7" strokeLinecap="round" /></g>
+        <path d="M-120 250 Q0 210 120 250 L105 480 Q0 515 -105 480Z" fill={shirt} stroke={isGirl ? "#d3a849" : "#247b5c"} strokeWidth="7" />
+        {isGirl ? <g stroke="#fff9ee" strokeWidth="13" opacity=".95"><path d="M-104 300 Q0 275 104 300"/><path d="M-108 350 Q0 325 108 350"/><path d="M-108 400 Q0 375 108 400"/></g> : <g><path d="M-52 285 Q0 267 52 285 L46 420 Q0 438 -46 420Z" fill="#f5d45d" stroke="#d3a849" strokeWidth="5"/><path d="M0 278 L0 445" stroke="#f8e49b" strokeWidth="5"/><path d="M-30 325 Q-14 295 0 322 Q14 295 30 325 Q15 355 0 342 Q-15 355 -30 325Z" fill="#319b70" stroke="#247b5c" strokeWidth="4"/><circle cx="-13" cy="320" r="4" fill="#fff"/><circle cx="13" cy="320" r="4" fill="#fff"/><path d="M-42 370 L-30 382 M42 370 L30 382" stroke="#319b70" strokeWidth="6" strokeLinecap="round"/></g>}
         {isGirl ? <g fill="#e98c9a"><circle cx="-55" cy="265" r="13"/><circle cx="55" cy="265" r="13"/></g> : <g><path d="M-75 250 L-35 295 L0 250 L35 295 L75 250" fill="none" stroke="#27865f" strokeWidth="13"/><path d="M-45 315 Q0 350 45 315" fill="none" stroke="#d69c31" strokeWidth="7"/></g>}
         <path d="M-165 425 L-145 470 M165 425 L145 470" stroke={skin} strokeWidth="28" strokeLinecap="round" />
         <g transform={`rotate(${-armSwing} -112 280)`}>
@@ -112,7 +114,7 @@ export const Character: React.FC<CharacterProps> = ({
         {isGirl ? <g>
           <path d="M-128 100 Q-155 -55 -45 -65 Q0 -120 70 -65 Q155 -30 128 105 Q90 25 50 22 Q0 55 -55 20 Q-95 35 -128 100Z" fill={hair}/>
           <path d="M-100 -15 Q-170 -95 -145 -135 Q-85 -175 -70 -100 M100 -15 Q170 -95 145 -135 Q85 -175 70 -100" fill="none" stroke={hair} strokeWidth="36" strokeLinecap="round"/>
-          <circle cx="-145" cy="-135" r="18" fill="#e98c9a"/><circle cx="145" cy="-135" r="18" fill="#e98c9a"/>
+          <g><circle cx="-145" cy="-135" r="20" fill="#e98c9a"/><circle cx="-145" cy="-135" r="8" fill="#f7d58b"/><circle cx="145" cy="-135" r="20" fill="#e98c9a"/><circle cx="145" cy="-135" r="8" fill="#f7d58b"/></g>
         </g> : <path d="M-130 95 Q-170 -55 -70 -105 Q-45 -165 5 -125 Q55 -165 80 -105 Q165 -65 128 95 Q95 40 65 30 Q25 65 -5 25 Q-50 70 -75 28 Q-110 55 -130 95Z" fill={hair}/>}
         <g transform={`scale(1 ${blink})`}>
           <path d={`M-70 78 Q-48 ${58 + brow} -26 78`} fill="none" stroke="#6b4436" strokeWidth="8" strokeLinecap="round"/>
