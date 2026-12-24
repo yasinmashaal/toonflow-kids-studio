@@ -78,8 +78,8 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <Screen stage={idx} frame={f}/>
 <rect x="875" y="660" width="170" height="80" rx="18" fill="#91acce"/><path d="M850 740 H1070 L1100 775 H820Z" fill="#6e8eb8"/>
 <g><rect x="285" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M325 748 L350 895 M625 748 L600 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/><rect x="1255" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M1295 748 L1320 895 M1595 748 L1570 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/></g>
-<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><CharacterPerformance kind="boy" name="ALEX" x={0} y={0} scale={1} keyframes={alexPerformance}/></g>
-<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><CharacterPerformance kind="girl" name="LUCIA" x={0} y={0} scale={1} keyframes={luciaPerformance}/></g>
+<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><CharacterPerformance kind="boy" name="ALEX" x={960} y={0} scale={1} keyframes={alexPerformance}/></g>
+<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><CharacterPerformance kind="girl" name="LUCIA" x={960} y={0} scale={1} keyframes={luciaPerformance}/></g>
 {stars.map((s,i)=><g key={i} opacity={.25+Math.abs(Math.sin(f/18+i))*.55}><circle cx={s.x} cy={s.y} r={2+(i%4)} fill={i%2?'#fff':'#f39fc4'}/><path d={'M'+s.x+' '+(s.y-8)+' l3 6 6 2 -6 3 -3 6 -3 -6 -6 -3 6 -2Z'} fill="#fff"/></g>)}
 <g opacity=".9"><rect x="650" y="800" width="620" height="56" rx="28" fill="#fff"/><text x="960" y="837" textAnchor="middle" fontSize="25" fontWeight="900" fill="#55749a">TOONFLOW KIDS • LEARN BY CREATING</text></g>
 </g>
