@@ -1,0 +1,79 @@
+name: Render AI in Big Companies Documentary
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/scenes/AIInBigCompanies.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - "public/big-companies-ai-script.txt"
+      - ".github/workflows/render-big-companies-ai.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: big-companies-ai-documentary
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install FFmpeg and Edge TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p public out
+      - name: Create English narration and cinematic score
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("public/big-companies-ai-script.txt")
+          text=" ".join(x.strip() for x in p.read_text().splitlines() if x.strip())
+          Path("public/big-companies-ai-full-script.txt").write_text(text)
+          print("Narration characters:",len(text))
+          PY
+          edge-tts --voice "en-US-GuyNeural" --rate="-8%" -f public/big-companies-ai-full-script.txt --write-media public/big-companies-ai-raw.mp3
+          ffmpeg -y -i public/big-companies-ai-raw.mp3 -af "apad,atrim=duration=506,afade=t=out:st=500:d=6" -ar 48000 -ac 2 -c:a libmp3lame -b:a 192k public/big-companies-ai-narration.mp3 -loglevel error
+          python3 - <<'PY'
+          import math, wave, struct
+          sr=48000; duration=506
+          progression=[98.0,130.81,146.83,110.0,123.47,164.81,146.83,110.0]
+          with wave.open("public/big-companies-ai-score.wav","wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+            buf=bytearray()
+            for i in range(sr*duration):
+              t=i/sr; root=progression[int(t/8)%len(progression)]
+              fade=max(0,min(1.0,t/5.0,(duration-t)/8.0))
+              pulse=0.5+0.5*math.sin(2*math.pi*0.1*t)
+              v=(math.sin(2*math.pi*root*t)*0.018+math.sin(2*math.pi*root*1.5*t)*0.009+math.sin(2*math.pi*root*2*t)*0.004)*fade*(0.8+0.2*pulse)
+              sample=max(-32767,min(32767,int(v*32767)))
+              buf.extend(struct.pack("<hh",sample,sample))
+            w.writeframes(buf)
+          PY
+          ffmpeg -y -i public/big-companies-ai-narration.mp3 -i public/big-companies-ai-score.wav -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.24[m];[v][m]amix=inputs=2:duration=first:dropout_transition=3,alimiter=limit=0.95[out]" -map "[out]" -ar 48000 -c:a libmp3lame -b:a 192k public/big-companies-ai-mix.mp3 -loglevel error
+          mv public/big-companies-ai-mix.mp3 public/big-companies-ai-narration.mp3
+          test -s public/big-companies-ai-narration.mp3
+      - name: Install project and run static checks
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Render 16 by 9 business documentary
+        run: |
+          npx remotion render src/index.ts AIInBigCompanies out/ai-in-big-companies.mp4 --codec h264 --crf 18 --concurrency=2
+          test -s out/ai-in-big-companies.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/ai-in-big-companies.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-in-big-companies-documentary
+          path: out/ai-in-big-companies.mp4
+          if-no-files-found: error
+          retention-days: 7
