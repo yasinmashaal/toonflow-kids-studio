@@ -10,7 +10,8 @@
     "render:ai-website-income": "remotion render src/index.ts AIWebsiteIncomeShort out/ai-website-income-short.mp4 --codec h264 --crf 18",
     "render:google-flow-anime": "remotion render src/index.ts GoogleFlowAnimeShort out/google-flow-anime-short.mp4 --codec h264 --crf 18",
     "render:youtube-income": "remotion render src/index.ts YouTubeIncomeFilm out/youtube-income-with-chatgpt.mp4 --codec h264 --crf 18",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:ai-future-jobs": "remotion render src/index.ts AIFutureJobsShort out/ai-future-jobs-short.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
