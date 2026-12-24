@@ -56,7 +56,7 @@ The repository includes `tools/align_dialogue.py`, an optional local adapter for
 Install and run on the production workstation:
 
 ```bash
-python -m pip install bournemouth-forced-aligner
+python -m pip install -r tools/requirements-aligner.txt
 python tools/align_dialogue.py dialogue.wav "The exact words spoken here" --language en-us
 # Persian:
 python tools/align_dialogue.py dialogue-fa.wav "متن دقیق گفتار در این فایل" --language fa
