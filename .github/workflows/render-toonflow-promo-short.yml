@@ -79,3 +79,5 @@ jobs:
 # Re-render after adding the YouTube monetization opportunity scene.
 
 # Re-run after fixing the promo composition typecheck issue.
+
+# Trigger fresh render after fixing TypeScript string literals.
