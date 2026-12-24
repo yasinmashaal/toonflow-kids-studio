@@ -1,0 +1,33 @@
+name: ToonFlow 2D validation
+
+on:
+  push:
+    branches:
+      - "upgrade/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Install Remotion browser
+        run: npx remotion browser ensure
+      - name: Render short visual smoke test
+        run: npx remotion render src/index.ts StudioFoundationDemo /tmp/toonflow-smoke.mp4 --frames=0-29 --codec=h264
