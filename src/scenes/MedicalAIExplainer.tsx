@@ -170,12 +170,12 @@ const SetArtwork:React.FC<{kind:SetKind;f:number;accent:string}> = ({kind,f,acce
 
 export const MedicalAIExplainer:React.FC = () => {
  const frame=useCurrentFrame();
- const index=Math.min(scenes.length-1,Math.floor(frame/705));
- const local=frame%705;
+ const index=Math.min(scenes.length-1,Math.floor(frame/660));
+ const local=frame%660;
  const scene=scenes[index];
- const fade=interpolate(local,[0,28,675,705],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const fade=interpolate(local,[0,26,634,660],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const camera=1.015+.012*Math.sin(local*.012);
- const slide=Math.sin(local/705*Math.PI*2)*9;
+ const slide=Math.sin(local/660*Math.PI*2)*9;
  return <AbsoluteFill style={{backgroundColor:'#071625',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('medical-ai-narration.mp3')} volume={1}/>
   <Audio src={staticFile('medical-ai-score.mp3')} volume={.24}/>
