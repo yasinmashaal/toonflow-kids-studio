@@ -28,6 +28,19 @@ jobs:
         run: npm run typecheck
       - name: Install Remotion browser
         run: npx remotion browser ensure
+      - name: Prepare temporary silent audio for visual-only CI previews
+        shell: bash
+        run: |
+          mkdir -p public
+          for file in final-audio.mp3 robot-narration.wav dinosaur-narration.wav dinosaur-score.wav; do
+            if [ ! -f "public/$file" ]; then
+              if [[ "$file" == *.mp3 ]]; then
+                ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -t 3 -c:a libmp3lame -b:a 64k "public/$file"
+              else
+                ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -t 3 -c:a pcm_s16le "public/$file"
+              fi
+            fi
+          done
       - name: Render character acting and dialogue preview
         run: npx remotion render src/index.ts CharacterActingDemo /tmp/toonflow-character-acting.mp4 --codec=h264
       - name: Render Alex and Lucia lesson preview
