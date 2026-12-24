@@ -1,0 +1,76 @@
+name: Render ToonFlow Promo YouTube Short
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/scenes/ToonFlowPromoShort.tsx"
+      - "src/Root.tsx"
+      - ".github/workflows/render-toonflow-promo-short.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install FFmpeg and Edge TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p public out
+      - name: Create Persian narration and music
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/lines.txt <<'EOF'
+          تا حالا خواستی فقط با گفتن یک ایده، ویدئوی انیمیشنی خودت رو بسازی؟ این ToonFlow هست.
+          موضوعت رو وارد می‌کنی و ToonFlow سناریو و صحنه‌های ویدئو رو برات طراحی می‌کنه.
+          شخصیت‌ها، حرکت‌ها، دیالوگ، صدا، موسیقی و زیرنویس؛ همه در یک روند هماهنگ کنار هم قرار می‌گیرن.
+          بعد صحنه‌ها رندر می‌شن و ویدئوی نهایی با فرمت MP4 آماده می‌شه.
+          برای شروع لازم نیست تدوین‌گر حرفه‌ای باشی؛ ایده‌ات رو به یک ویدئوی جذاب تبدیل کن.
+          می‌خوای ToonFlow رو دریافت کنی؟ ایمیلت رو همین پایین در کامنت بنویس تا راهنمای دریافت رو برات بفرستیم.
+          EOF
+          i=0
+          : > public/toonflow-voice-list.txt
+          while IFS= read -r line; do
+            i=$((i+1))
+            edge-tts --voice "fa-IR-DilaraNeural" --rate="+3%" --text "$line" --write-media "public/toonflow-voice-$i.mp3"
+            ffmpeg -y -i "public/toonflow-voice-$i.mp3" -af "apad,atrim=duration=9" -ar 44100 -ac 2 "public/toonflow-voice-$i.wav" -loglevel error
+            printf "file '%s'\\n" "$PWD/public/toonflow-voice-$i.wav" >> public/toonflow-voice-list.txt
+          done < /tmp/lines.txt
+          ffmpeg -y -f concat -safe 0 -i public/toonflow-voice-list.txt -c:a pcm_s16le public/toonflow-promo-dialogue.wav -loglevel error
+          python3 - <<'PY'
+          import math,wave,struct
+          sr=48000;dur=54;notes=[196,246.94,293.66,349.23,293.66,246.94]
+          with wave.open("public/toonflow-promo-score.wav","wb") as w:
+            w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);buf=bytearray()
+            for i in range(sr*dur):
+              t=i/sr;root=notes[int(t/1.5)%len(notes)];fade=max(0,min(1,t/2,(dur-t)/3))
+              v=(math.sin(2*math.pi*root*t)*.018+math.sin(2*math.pi*root*1.5*t)*.008)*fade
+              q=int(v*32767);buf.extend(struct.pack("<hh",q,q))
+            w.writeframes(buf)
+          PY
+          ffmpeg -y -i public/toonflow-promo-dialogue.wav -i public/toonflow-promo-score.wav -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.22[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95,afade=t=out:st=51:d=3[out]" -map "[out]" -ar 48000 -c:a libmp3lame -b:a 192k public/toonflow-promo-audio.mp3 -loglevel error
+          test -s public/toonflow-promo-audio.mp3
+      - name: Install project and typecheck
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Render vertical Short
+        run: |
+          npx remotion render src/index.ts ToonFlowPromoShort out/toonflow-promo-short.mp4 --codec h264 --crf 18 --concurrency=2
+          test -s out/toonflow-promo-short.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/toonflow-promo-short.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toonflow-promo-youtube-short
+          path: out/toonflow-promo-short.mp4
+          if-no-files-found: error
+          retention-days: 7
