@@ -38,7 +38,7 @@ export const ToonFlowPromoShort:React.FC=()=>{
    <rect x="55" y="1370" width="970" height="365" rx="34" fill="#020914" opacity=".92" stroke={s.color} strokeWidth="3"/>
    <text x="540" y="1445" fill={s.color} fontSize="25" fontWeight="800" textAnchor="middle">{s.tag}</text>
    <text x="540" y="1535" fill="#fff" fontSize="48" fontWeight="900" textAnchor="middle">{s.title}</text>
-   <foreignObject x="100" y="1580" width="880" height="125"><div xmlns="http://www.w3.org/1999/xhtml" style={{color:'#dbeafe',fontSize:29,lineHeight:1.55,textAlign:'center',direction:'rtl',fontWeight:600}}>{s.line}</div></foreignObject>
+   <foreignObject x="100" y="1580" width="880" height="125"><div style={{color:'#dbeafe',fontSize:29,lineHeight:1.55,textAlign:'center',direction:'rtl',fontWeight:600}}>{s.line}</div></foreignObject>
    <rect x="55" y="1790" width="970" height="7" rx="4" fill="#fff" opacity=".2"/><rect x="55" y="1790" width={970*(i+local/240)/7} height="7" rx="4" fill={s.color}/>
    <text x="540" y="1850" fill="#cbd5e1" fontSize="22" textAnchor="middle">TOONFLOW • TURN IDEAS INTO VIDEOS</text>
    <rect width="1080" height="1920" fill="#020914" opacity={1-fade}/>
