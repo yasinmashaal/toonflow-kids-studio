@@ -82,10 +82,8 @@ export const Character: React.FC<CharacterProps> = ({
     <g transform={`translate(${x + sway} ${y + bob}) scale(${scale * facing} ${scale})`}>
       <ellipse cx="0" cy="820" rx="125" ry="20" fill="#6d8290" opacity=".18" />
       <g transform={`translate(0 0) rotate(${stride * 0.18} 0 580)`}>
-        <path d="M-55 610 L-48 755 Q-48 780 -66 790 L-10 790 Q8 778 -2 755 L8 620Z" fill={skin} />
-        <path d="M25 615 L35 755 Q38 777 20 790 L78 790 Q92 775 72 752 L85 615Z" fill={skin} />
-        <path d="M-78 780 Q-25 760 3 790 L-3 817 L-92 817 Q-105 802 -78 780Z" fill="#3e9a70" />
-        <path d="M25 786 Q70 765 100 794 L95 817 L18 817 Q6 802 25 786Z" fill="#3e9a70" />
+        <g transform={`rotate(${stride} -35 610)`}><path d="M-55 610 L-48 755 Q-48 780 -66 790 L-10 790 Q8 778 -2 755 L8 620Z" fill={skin} /><path d="M-78 780 Q-25 760 3 790 L-3 817 L-92 817 Q-105 802 -78 780Z" fill="#3e9a70" /></g>
+        <g transform={`rotate(${-stride} 35 610)`}><path d="M25 615 L35 755 Q38 777 20 790 L78 790 Q92 775 72 752 L85 615Z" fill={skin} /><path d="M25 786 Q70 765 100 794 L95 817 L18 817 Q6 802 25 786Z" fill="#3e9a70" /></g>
         <path d="M-120 250 Q0 210 120 250 L105 480 Q0 515 -105 480Z" fill={shirt} stroke="#d3a849" strokeWidth="7" />
         {isGirl ? <g fill="#e98c9a"><circle cx="-55" cy="265" r="13"/><circle cx="55" cy="265" r="13"/></g> : <g><path d="M-75 250 L-35 295 L0 250 L35 295 L75 250" fill="none" stroke="#27865f" strokeWidth="13"/><path d="M-45 315 Q0 350 45 315" fill="none" stroke="#d69c31" strokeWidth="7"/></g>}
         <path d="M-165 425 L-145 470 M165 425 L145 470" stroke={skin} strokeWidth="28" strokeLinecap="round" />
