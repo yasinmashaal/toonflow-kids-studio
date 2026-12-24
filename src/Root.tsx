@@ -12,6 +12,7 @@ import { MedicalAIExplainer } from './scenes/MedicalAIExplainer';
 import { AIInBigCompanies } from './scenes/AIInBigCompanies';
 import { AIInIPhoneShort } from './scenes/AIInIPhoneShort';
 import { ToonFlowPromoShort } from './scenes/ToonFlowPromoShort';
+import { Seedance26Short } from './scenes/Seedance26Short';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -27,5 +28,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AIFutureJobsShort" component={AIFutureJobsShort} durationInFrames={5400} fps={30} width={1080} height={1920} />
     <Composition id="GoogleFlowAnimeShort" component={GoogleFlowAnimeShort} durationInFrames={5400} fps={30} width={1080} height={1920} />
     <Composition id="DinosaurAdventureFilm" component={DinosaurAdventureFilm} durationInFrames={18000} fps={30} width={1920} height={1080} />
+    <Composition id="Seedance26Short" component={Seedance26Short} durationInFrames={3600} fps={30} width={1080} height={1920} />
   </>
 );
