@@ -14,6 +14,7 @@ import { AIInIPhoneShort } from './scenes/AIInIPhoneShort';
 import { ToonFlowPromoShort } from './scenes/ToonFlowPromoShort';
 import { Seedance26Short } from './scenes/Seedance26Short';
 import { StudioFoundationDemo } from './scenes/StudioFoundationDemo';
+import { CharacterActingDemo } from './scenes/CharacterActingDemo';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -31,5 +32,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DinosaurAdventureFilm" component={DinosaurAdventureFilm} durationInFrames={18000} fps={30} width={1920} height={1080} />
     <Composition id="Seedance26Short" component={Seedance26Short} durationInFrames={3600} fps={30} width={1080} height={1920} />
     <Composition id="StudioFoundationDemo" component={StudioFoundationDemo} durationInFrames={150} fps={30} width={1920} height={1080} />
+    <Composition id="CharacterActingDemo" component={CharacterActingDemo} durationInFrames={360} fps={30} width={1920} height={1080} />
   </>
 );
