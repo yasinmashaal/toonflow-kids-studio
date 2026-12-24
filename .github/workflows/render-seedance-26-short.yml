@@ -1,0 +1,78 @@
+name: Render Seedance 2.6 Explainer Short
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/scenes/Seedance26Short.tsx"
+      - "src/seedance-index.tsx"
+      - ".github/workflows/render-seedance-26-short.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install FFmpeg and Edge TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p public out
+      - name: Create English narration and background score
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/lines.txt <<'EOF'
+          What if you could turn a simple idea into a cinematic video? Meet Seedance 2.6, an AI video model designed to help creators bring visual stories to life.
+          Seedance 2.6 is an AI video generation model from ByteDance. It can work with text prompts and visual references, including images, video, and audio, depending on the workflow and platform.
+          Start with a written description. Imagine a futuristic city at night, flying vehicles, glowing skyscrapers, and dramatic camera movement. The model can turn a prompt like that into a moving visual scene.
+          You can also begin with an image. Instead of leaving a picture still, image-to-video workflows can add motion, atmosphere, and camera movement while using the reference to guide the look of the shot.
+          Seedance 2.6 also puts a focus on audio. Depending on the interface and settings, creators can work with dialogue, voice references, sound effects, and music as part of an audiovisual workflow.
+          The model supports short-form clips, reference-led creation, and high-resolution output options. Actual duration, resolution, and reference limits can vary by platform, plan, and generation settings.
+          Who might use it? Filmmakers can prototype shots. Advertisers can explore concepts. Educators can create visual explanations. And social creators can experiment with new storytelling formats.
+          AI video generation is moving fast. Seedance 2.6 is another step in that evolution. What would you create with it? Follow for more practical AI explainers.
+          EOF
+          i=0
+          : > public/seedance-voice-list.txt
+          while IFS= read -r line; do
+            i=$((i+1))
+            edge-tts --voice "en-US-GuyNeural" --rate="+2%" --text "$line" --write-media "public/seedance-voice-$i.mp3"
+            ffmpeg -y -i "public/seedance-voice-$i.mp3" -af "apad,atrim=duration=15" -ar 44100 -ac 2 "public/seedance-voice-$i.wav" -loglevel error
+            printf "file '%s'\n" "$PWD/public/seedance-voice-$i.wav" >> public/seedance-voice-list.txt
+          done < /tmp/lines.txt
+          ffmpeg -y -f concat -safe 0 -i public/seedance-voice-list.txt -c:a pcm_s16le public/seedance-dialogue.wav -loglevel error
+          python3 - <<'PY'
+          import math,wave,struct
+          sr=48000; dur=120; notes=[130.81,164.81,196,220,196,174.61]
+          with wave.open("public/seedance-score.wav","wb") as w:
+            w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);buf=bytearray()
+            for i in range(sr*dur):
+              t=i/sr; root=notes[int(t/2.5)%len(notes)]; fade=max(0,min(1,t/2,(dur-t)/4))
+              v=(math.sin(2*math.pi*root*t)*.014+math.sin(2*math.pi*root*1.5*t)*.005)*fade
+              q=int(v*32767);buf.extend(struct.pack("<hh",q,q))
+            w.writeframes(buf)
+          PY
+          ffmpeg -y -i public/seedance-dialogue.wav -i public/seedance-score.wav -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.25[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95,afade=t=out:st=116:d=4[out]" -map "[out]" -ar 48000 -c:a libmp3lame -b:a 192k public/seedance26-audio.mp3 -loglevel error
+          test -s public/seedance26-audio.mp3
+      - name: Install project and typecheck
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Render vertical Short
+        run: |
+          npx remotion render src/seedance-index.tsx Seedance26Short out/seedance-26-explainer-short.mp4 --codec h264 --crf 18 --concurrency=2
+          test -s out/seedance-26-explainer-short.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/seedance-26-explainer-short.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seedance-26-youtube-short
+          path: out/seedance-26-explainer-short.mp4
+          if-no-files-found: error
+          retention-days: 7
