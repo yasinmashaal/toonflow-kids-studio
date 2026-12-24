@@ -45,3 +45,5 @@ export const ToonFlowPromoShort:React.FC=()=>{
   </svg>
  </AbsoluteFill>;
 };
+
+// Promo update: includes a realistic YouTube monetization opportunity segment.
