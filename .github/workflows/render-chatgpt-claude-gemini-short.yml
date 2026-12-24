@@ -1,0 +1,77 @@
+name: Render ChatGPT vs Claude vs Gemini YouTube Short
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/scenes/ChatGPTClaudeGeminiShort.tsx"
+      - "src/compare-index.tsx"
+      - ".github/workflows/render-chatgpt-claude-gemini-short.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install FFmpeg and Edge TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p public out
+      - name: Create English narration and background score
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > /tmp/lines.txt <<'EOF'
+          Three of the biggest AI assistants are ChatGPT, Claude, and Gemini. They can all help you think, create, and solve problems, but they have different strengths. So which one should you choose?
+          ChatGPT is the versatile all-rounder. It brings together brainstorming, writing, research, data analysis, image tools, voice, and a growing set of connected capabilities. It is a strong starting point when you want many kinds of help in one place.
+          Claude is especially worth testing for thoughtful writing, long documents, and coding-focused workflows. Claude Code is designed to help developers work with codebases and complete multi-step software tasks. It can be a great fit when the work is code or document heavy.
+          Gemini stands out when your work connects with Google's ecosystem. Depending on the version and plan, it can work across text, images, audio, and video, and it fits naturally alongside Google services like Gmail and Drive.
+          Here is the smartest way to compare them: give all three the exact same task. Ask each to plan a website, review a document, or explain a difficult idea. Then compare accuracy, clarity, usefulness, and how much editing you need.
+          So which one wins? Choose ChatGPT when you want a broad toolkit. Try Claude for writing and coding-heavy work. Choose Gemini when Google integration or multimodal tasks are important. Your plan and available features can change the result.
+          The honest answer is that there is no universal winner. Test the same prompt in all three and choose the one that works best for you. Follow for more practical AI comparisons, and tell us which one you use most.
+          EOF
+          i=0
+          : > public/ai-compare-voice-list.txt
+          while IFS= read -r line; do
+            i=$((i+1))
+            edge-tts --voice "en-US-GuyNeural" --rate="+2%" --text "$line" --write-media "public/ai-compare-voice-$i.mp3"
+            ffmpeg -y -i "public/ai-compare-voice-$i.mp3" -af "apad,atrim=duration=16" -ar 44100 -ac 2 "public/ai-compare-voice-$i.wav" -loglevel error
+            printf "file '%s'\\n" "$PWD/public/ai-compare-voice-$i.wav" >> public/ai-compare-voice-list.txt
+          done < /tmp/lines.txt
+          ffmpeg -y -f concat -safe 0 -i public/ai-compare-voice-list.txt -c:a pcm_s16le public/ai-compare-dialogue.wav -loglevel error
+          python3 - <<'PY'
+          import math,wave,struct
+          sr=48000; dur=112; notes=[146.83,174.61,220,261.63,220,196]
+          with wave.open("public/ai-compare-score.wav","wb") as w:
+            w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);buf=bytearray()
+            for i in range(sr*dur):
+              t=i/sr; root=notes[int(t/2.5)%len(notes)]; fade=max(0,min(1,t/2,(dur-t)/4))
+              v=(math.sin(2*math.pi*root*t)*.015+math.sin(2*math.pi*root*1.5*t)*.006)*fade
+              q=int(v*32767);buf.extend(struct.pack("<hh",q,q))
+            w.writeframes(buf)
+          PY
+          ffmpeg -y -i public/ai-compare-dialogue.wav -i public/ai-compare-score.wav -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.25[m];[v][m]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95,afade=t=out:st=108:d=4[out]" -map "[out]" -ar 48000 -c:a libmp3lame -b:a 192k public/ai-compare-audio.mp3 -loglevel error
+          test -s public/ai-compare-audio.mp3
+      - name: Install project and typecheck
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Render vertical Short
+        run: |
+          npx remotion render src/compare-index.tsx ChatGPTClaudeGeminiShort out/chatgpt-vs-claude-vs-gemini-short.mp4 --codec h264 --crf 18 --concurrency=2
+          test -s out/chatgpt-vs-claude-vs-gemini-short.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/chatgpt-vs-claude-vs-gemini-short.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-claude-gemini-youtube-short
+          path: out/chatgpt-vs-claude-vs-gemini-short.mp4
+          if-no-files-found: error
+          retention-days: 7
