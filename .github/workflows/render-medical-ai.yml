@@ -1,0 +1,81 @@
+name: Render Medical AI Cinematic Documentary
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/scenes/MedicalAIExplainer.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - "public/medical-ai-script.txt"
+      - ".github/workflows/render-medical-ai.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: medical-ai-documentary
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install FFmpeg and Edge TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m pip install --user --break-system-packages edge-tts
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          mkdir -p public out
+      - name: Create English narration and cinematic score
+        shell: bash
+        run: |
+          set -euo pipefail
+          : > public/voice-list.txt
+          i=0
+          while IFS= read -r line; do
+            i=$((i+1))
+            edge-tts --voice "en-US-GuyNeural" --rate="+0%" --text "$line" --write-media "public/medical-voice-$i.mp3"
+            ffmpeg -y -i "public/medical-voice-$i.mp3" -af "apad,atrim=duration=22" -ar 48000 -ac 2 "public/medical-voice-$i.wav" -loglevel error
+            printf "file '%s'\n" "$PWD/public/medical-voice-$i.wav" >> public/voice-list.txt
+          done < public/medical-ai-script.txt
+          test "$i" -eq 23
+          ffmpeg -y -f concat -safe 0 -i public/voice-list.txt -c:a pcm_s16le public/medical-ai-dialogue.wav -loglevel error
+          python3 - <<'PY'
+          import math, wave, struct
+          sr=48000
+          duration=506
+          progression=[110.0,146.83,164.81,130.81,98.0,130.81,146.83,123.47]
+          with wave.open("public/medical-ai-score.wav","wb") as w:
+            w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
+            buf=bytearray()
+            for i in range(sr*duration):
+              t=i/sr
+              root=progression[int(t/8)%len(progression)]
+              fade=min(1.0,t/5.0,(duration-t)/8.0)
+              pulse=0.5+0.5*math.sin(2*math.pi*0.12*t)
+              v=(math.sin(2*math.pi*root*t)*0.018 + math.sin(2*math.pi*root*1.5*t)*0.009 + math.sin(2*math.pi*root*2*t)*0.004)*max(0,fade)*(0.8+0.2*pulse)
+              sample=max(-32767,min(32767,int(v*32767)))
+              buf.extend(struct.pack("<hh",sample,sample))
+            w.writeframes(buf)
+          PY
+          ffmpeg -y -i public/medical-ai-dialogue.wav -i public/medical-ai-score.wav -filter_complex "[0:a]volume=1.0[v];[1:a]volume=0.30[m];[v][m]amix=inputs=2:duration=first:dropout_transition=3,alimiter=limit=0.95,afade=t=out:st=500:d=6[out]" -map "[out]" -ar 48000 -c:a libmp3lame -b:a 192k public/medical-ai-narration.mp3 -loglevel error
+          test -s public/medical-ai-narration.mp3
+      - name: Install project and run static checks
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run typecheck
+      - name: Render 16 by 9 medical documentary
+        run: |
+          npm run render:medical-ai -- --concurrency=2
+          test -s out/medical-ai-explainer.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/medical-ai-explainer.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: medical-ai-documentary-9min
+          path: out/medical-ai-explainer.mp4
+          if-no-files-found: error
+          retention-days: 7
