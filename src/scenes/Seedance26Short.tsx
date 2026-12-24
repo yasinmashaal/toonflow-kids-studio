@@ -1,3 +1,4 @@
+// Seedance 2.6 explainer composition — rendered through the shared Remotion root.
 import React from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, interpolate } from 'remotion';
 
