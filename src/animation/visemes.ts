@@ -1,5 +1,16 @@
 import type { MouthCue, MouthShape } from '../components/Character';
 
+export type DialogueAlignment = {
+  schemaVersion: number;
+  language: string;
+  transcript: string;
+  audioFile: string;
+  phonemes: TimedPhoneme[];
+  words?: Array<{ word: string; startMs: number; endMs: number }>;
+  coverage?: Array<Record<string, unknown>>;
+  warning?: string;
+};
+
 export type TimedPhoneme = {
   phoneme: string;
   startMs: number;
@@ -77,7 +88,7 @@ export const phonemesToMouthCues = (
 
 /** Accepts the JSON payload emitted by tools/align_dialogue.py. */
 export const alignmentToMouthCues = (
-  alignment: { phonemes: TimedPhoneme[] },
+  alignment: Pick<DialogueAlignment, 'phonemes'>,
   fps = 30,
   offsetFrames = 0,
 ): MouthCue[] => phonemesToMouthCues(alignment.phonemes, fps, offsetFrames);
