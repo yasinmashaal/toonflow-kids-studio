@@ -3,14 +3,14 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { Character } from '../components/Character';
 
 const shots = [
-  { start: 0, end: 360, title: 'ورود به آزمایشگاه آینده', line: 'نیکا: آراد! آماده‌ای ببینیم هوش مصنوعی چطور یاد می‌گیره؟', speaker: 'nika', place: 'lab' },
-  { start: 360, end: 780, title: 'یک سؤال سخت', line: 'آراد: از کجا می‌فهمه این تصویر گربه است، نه یک عروسک پشمالو؟', speaker: 'arad', place: 'lab' },
-  { start: 780, end: 1200, title: 'رها آزمایش را شروع می‌کند', line: 'رها: اول بهش نمونه‌های زیادی نشون می‌دیم؛ بعد بررسی می‌کنیم چه الگوهایی پیدا می‌کنه.', speaker: 'raha', place: 'holo' },
-  { start: 1200, end: 1650, title: 'زیرو وارد بازی می‌شود', line: 'زیرو: من در تصویر، گوش‌ها، چشم‌ها و شکل بدن را بررسی می‌کنم؛ اما ممکن است اشتباه کنم!', speaker: 'zero', place: 'holo' },
-  { start: 1650, end: 2100, title: 'آزمایش در شهر هوشمند', line: 'پروفسور وگا: هوش مصنوعی می‌تواند به انسان‌ها کمک کند؛ مثلاً در پیدا کردن مسیر یا بررسی داده‌ها.', speaker: 'vega', place: 'city' },
-  { start: 2100, end: 2580, title: 'یک اشتباه غیرمنتظره', line: 'آراد: صبر کن! زیرو یک گربه را با یک کلاه‌پشمی اشتباه گرفت! نیکا: پس باید نتیجه را آزمایش کنیم.', speaker: 'arad', place: 'sim' },
-  { start: 2580, end: 3150, title: 'کار گروهی', line: 'رها: دادهٔ بهتر، پرسش دقیق‌تر و بررسی انسانی کمک می‌کند نتیجه قابل‌اعتمادتر شود.', speaker: 'raha', place: 'lab' },
-  { start: 3150, end: 3600, title: 'پایان مأموریت', line: 'همه: هوش مصنوعی یک ابزار قدرتمند است؛ اما فکر کردن و بررسی کردن هنوز کار ماست!', speaker: 'all', place: 'lab' },
+  { start: 0, end: 360, title: 'Entering the Future Lab', line: 'Nika: Arad! Ready to discover how artificial intelligence learns?', speaker: 'nika', place: 'lab' },
+  { start: 360, end: 780, title: 'A Big Question', line: 'Arad: How can it tell this is a real cat and not a fluffy toy?', speaker: 'arad', place: 'lab' },
+  { start: 780, end: 1200, title: 'Raha Starts the Experiment', line: 'Raha: First, we show it lots of examples. Then we check which patterns it discovers.', speaker: 'raha', place: 'holo' },
+  { start: 1200, end: 1650, title: 'Meet Zero the Robot', line: 'Zero: I look for ears, eyes, and body shapes. But I can still make mistakes!', speaker: 'zero', place: 'holo' },
+  { start: 1650, end: 2100, title: 'The Smart City Challenge', line: 'Professor Vega: AI can help people find their way and make sense of information.', speaker: 'vega', place: 'city' },
+  { start: 2100, end: 2580, title: 'An Unexpected Mistake', line: 'Arad: Wait! Zero mistook a cat for a fluffy hat! Nika: Then we need to test the result.', speaker: 'arad', place: 'sim' },
+  { start: 2580, end: 3150, title: 'Teamwork', line: 'Raha: Better examples, clearer questions, and human checks make results more reliable.', speaker: 'raha', place: 'lab' },
+  { start: 3150, end: 3600, title: 'Mission Complete', line: 'Everyone: AI is a powerful tool, but thinking carefully and checking the results are still our job!', speaker: 'all', place: 'lab' },
 ];
 
 const actor = (speaker: string, id: string) => speaker === id || (speaker === 'all' && id !== 'zero');
@@ -102,27 +102,27 @@ export const AIExpeditionFilm: React.FC = () => {
   const pan=current.place==='city'?interpolate(local,[0,450],[0,-55],{extrapolateRight:'clamp'}):0;
   const speaking=current.speaker;
   const bg=current.place;
-  return <AbsoluteFill style={{backgroundColor:'#0b2037',fontFamily:'Vazirmatn, Tahoma, Arial, sans-serif',overflow:'hidden'}}>
+  return <AbsoluteFill style={{backgroundColor:'#0b2037',fontFamily:'Arial, Helvetica, sans-serif',overflow:'hidden'}}>
     <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
       <g transform={`translate(${pan} 0) translate(960 540) scale(${zoom}) translate(-960 -540)`}>
         {bg==='city'?<City f={f}/>:bg==='sim'?<Simulation f={f}/>:<Lab f={f} holo={bg==='holo'}/>}
         {bg==='lab' || bg==='holo' ? <>
-          <Character kind="girl" variant="nika" name="نیکا" x={360} y={240} scale={0.57} action={actor(speaking,'nika')?'talk':f>3150?'celebrate':'point'} expression={actor(speaking,'nika')?'excited':'curious'} speaking={actor(speaking,'nika')}/>
-          <Character kind="boy" variant="arad" name="آراد" x={720} y={250} scale={0.57} action={actor(speaking,'arad')?'talk':f>2100&&f<2580?'think':'idle'} expression={f>2100&&f<2580?'surprised':actor(speaking,'arad')?'curious':'happy'} speaking={actor(speaking,'arad')}/>
-          <Character kind="girl" variant="raha" name="رها" x={1190} y={250} scale={0.57} action={actor(speaking,'raha')?'talk':'present'} expression={actor(speaking,'raha')?'focused':'happy'} speaking={actor(speaking,'raha')}/>
-          <Character kind="boy" variant="vega" name="پروفسور وگا" x={1580} y={260} scale={0.52} action={actor(speaking,'vega')?'talk':'think'} expression={actor(speaking,'vega')?'focused':'happy'} speaking={actor(speaking,'vega')}/>
+          <Character kind="girl" variant="nika" name="Nika" x={360} y={240} scale={0.57} action={actor(speaking,'nika')?'talk':f>3150?'celebrate':'point'} expression={actor(speaking,'nika')?'excited':'curious'} speaking={actor(speaking,'nika')}/>
+          <Character kind="boy" variant="arad" name="Arad" x={720} y={250} scale={0.57} action={actor(speaking,'arad')?'talk':f>2100&&f<2580?'think':'idle'} expression={f>2100&&f<2580?'surprised':actor(speaking,'arad')?'curious':'happy'} speaking={actor(speaking,'arad')}/>
+          <Character kind="girl" variant="raha" name="Raha" x={1190} y={250} scale={0.57} action={actor(speaking,'raha')?'talk':'present'} expression={actor(speaking,'raha')?'focused':'happy'} speaking={actor(speaking,'raha')}/>
+          <Character kind="boy" variant="vega" name="Professor Vega" x={1580} y={260} scale={0.52} action={actor(speaking,'vega')?'talk':'think'} expression={actor(speaking,'vega')?'focused':'happy'} speaking={actor(speaking,'vega')}/>
         </>:<>
-          <Character kind="girl" variant="nika" name="نیکا" x={390} y={280} scale={0.57} action="point" expression="curious"/>
-          <Character kind="boy" variant="arad" name="آراد" x={740} y={280} scale={0.57} action={actor(speaking,'arad')?'talk':'think'} expression="surprised" speaking={actor(speaking,'arad')}/>
-          <Character kind="girl" variant="raha" name="رها" x={1200} y={280} scale={0.57} action="think" expression="focused"/>
+          <Character kind="girl" variant="nika" name="Nika" x={390} y={280} scale={0.57} action="point" expression="curious"/>
+          <Character kind="boy" variant="arad" name="Arad" x={740} y={280} scale={0.57} action={actor(speaking,'arad')?'talk':'think'} expression="surprised" speaking={actor(speaking,'arad')}/>
+          <Character kind="girl" variant="raha" name="Raha" x={1200} y={280} scale={0.57} action="think" expression="focused"/>
         </>}
-        {bg==='city' && <Character kind="boy" variant="vega" name="پروفسور وگا" x={1540} y={300} scale={0.66} action="present" expression="happy"/>}
+        {bg==='city' && <Character kind="boy" variant="vega" name="Professor Vega" x={1540} y={300} scale={0.66} action="present" expression="happy"/>}
         <Robot x={960} y={390} active={speaking==='zero'}/>
       </g>
     </svg>
     <div style={{position:'absolute',top:34,left:50,right:50,display:'flex',justifyContent:'space-between',alignItems:'center',color:'#e9fbff',fontWeight:900,fontSize:23}}>
       <span style={{padding:'12px 22px',borderRadius:18,background:'rgba(5,22,40,.72)',border:'1px solid rgba(115,220,236,.35)'}}>TOONFLOW • AI EXPEDITION</span>
-      <span style={{padding:'12px 22px',borderRadius:18,background:'rgba(5,22,40,.72)',border:'1px solid rgba(115,220,236,.35)'}}>مأموریت شمارهٔ ۰۱</span>
+      <span style={{padding:'12px 22px',borderRadius:18,background:'rgba(5,22,40,.72)',border:'1px solid rgba(115,220,236,.35)'}}>MISSION 01</span>
     </div>
     <div style={{position:'absolute',top:130,left:0,right:0,textAlign:'center',color:'#fff',fontSize:42,fontWeight:900,textShadow:'0 4px 20px #061426'}}>{current.title}</div>
     <div style={{position:'absolute',bottom:54,left:105,right:105,padding:'22px 34px',borderRadius:28,background:'rgba(7,25,44,.91)',border:'2px solid rgba(110,220,235,.48)',boxShadow:'0 18px 50px rgba(0,0,0,.24)',textAlign:'center',color:'#f5fcff',fontSize:31,fontWeight:800,lineHeight:1.6,minHeight:116,display:'flex',alignItems:'center',justifyContent:'center'}}>{current.line}</div>
