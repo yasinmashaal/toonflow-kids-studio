@@ -107,10 +107,10 @@ export const AIExpeditionFilm: React.FC = () => {
       <g transform={`translate(${pan} 0) translate(960 540) scale(${zoom}) translate(-960 -540)`}>
         {bg==='city'?<City f={f}/>:bg==='sim'?<Simulation f={f}/>:<Lab f={f} holo={bg==='holo'}/>}
         {bg==='lab' || bg==='holo' ? <>
-          <Character kind="girl" name="نیکا" x={360} y={240} scale={0.57} action={actor(speaking,'nika')?'talk':f>3150?'celebrate':'point'} expression={actor(speaking,'nika')?'excited':'curious'} speaking={actor(speaking,'nika')}/>
-          <Character kind="boy" name="آراد" x={720} y={250} scale={0.57} action={actor(speaking,'arad')?'talk':f>2100&&f<2580?'think':'idle'} expression={f>2100&&f<2580?'surprised':actor(speaking,'arad')?'curious':'happy'} speaking={actor(speaking,'arad')}/>
-          <Character kind="girl" name="رها" x={1190} y={250} scale={0.57} action={actor(speaking,'raha')?'talk':'present'} expression={actor(speaking,'raha')?'focused':'happy'} speaking={actor(speaking,'raha')}/>
-          <Character kind="boy" name="پروفسور وگا" x={1580} y={260} scale={0.52} action={actor(speaking,'vega')?'talk':'think'} expression={actor(speaking,'vega')?'focused':'happy'} speaking={actor(speaking,'vega')}/>
+          <Character kind="girl" variant="nika" name="نیکا" x={360} y={240} scale={0.57} action={actor(speaking,'nika')?'talk':f>3150?'celebrate':'point'} expression={actor(speaking,'nika')?'excited':'curious'} speaking={actor(speaking,'nika')}/>
+          <Character kind="boy" variant="arad" name="آراد" x={720} y={250} scale={0.57} action={actor(speaking,'arad')?'talk':f>2100&&f<2580?'think':'idle'} expression={f>2100&&f<2580?'surprised':actor(speaking,'arad')?'curious':'happy'} speaking={actor(speaking,'arad')}/>
+          <Character kind="girl" variant="raha" name="رها" x={1190} y={250} scale={0.57} action={actor(speaking,'raha')?'talk':'present'} expression={actor(speaking,'raha')?'focused':'happy'} speaking={actor(speaking,'raha')}/>
+          <Character kind="boy" variant="vega" name="پروفسور وگا" x={1580} y={260} scale={0.52} action={actor(speaking,'vega')?'talk':'think'} expression={actor(speaking,'vega')?'focused':'happy'} speaking={actor(speaking,'vega')}/>
         </>:<>
           <Character kind="girl" name="نیکا" x={390} y={280} scale={0.57} action="point" expression="curious"/>
           <Character kind="boy" name="آراد" x={740} y={280} scale={0.57} action={actor(speaking,'arad')?'talk':'surprised'} expression="surprised" speaking={actor(speaking,'arad')}/>
