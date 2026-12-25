@@ -16,7 +16,8 @@
     "render:big-companies-ai": "remotion render src/index.ts AIInBigCompanies out/ai-in-big-companies.mp4 --codec h264 --crf 18",
     "render:iphone-ai-short": "remotion render src/index.ts AIInIPhoneShort out/ai-in-iphone-short.mp4 --codec h264 --crf 18",
     "test:visemes": "node tools/test_visemes.mjs",
-    "test:prop-handoff": "node tools/test_prop_handoff.mjs"
+    "test:prop-handoff": "node tools/test_prop_handoff.mjs",
+    "test:episode-schema": "node tools/test_episode_schema.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
