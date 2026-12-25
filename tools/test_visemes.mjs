@@ -31,7 +31,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(cues)), [
   { frame: 20, shape: 'closed' },
 ]);
 
-assert.deepEqual(phonemesToMouthCues([], 30, 0), []);
+assert.deepEqual(JSON.parse(JSON.stringify(phonemesToMouthCues([], 30, 0))), []);
 assert.throws(() => phonemesToMouthCues([], 0), /fps/);
 assert.throws(() => phonemesToMouthCues([], 30, -1), /offsetFrames/);
 assert.deepEqual(
