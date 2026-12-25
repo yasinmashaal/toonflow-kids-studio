@@ -112,11 +112,11 @@ export const AIExpeditionFilm: React.FC = () => {
           <Character kind="girl" variant="raha" name="رها" x={1190} y={250} scale={0.57} action={actor(speaking,'raha')?'talk':'present'} expression={actor(speaking,'raha')?'focused':'happy'} speaking={actor(speaking,'raha')}/>
           <Character kind="boy" variant="vega" name="پروفسور وگا" x={1580} y={260} scale={0.52} action={actor(speaking,'vega')?'talk':'think'} expression={actor(speaking,'vega')?'focused':'happy'} speaking={actor(speaking,'vega')}/>
         </>:<>
-          <Character kind="girl" name="نیکا" x={390} y={280} scale={0.57} action="point" expression="curious"/>
-          <Character kind="boy" name="آراد" x={740} y={280} scale={0.57} action={actor(speaking,'arad')?'talk':'surprised'} expression="surprised" speaking={actor(speaking,'arad')}/>
-          <Character kind="girl" name="رها" x={1200} y={280} scale={0.57} action="think" expression="focused"/>
+          <Character kind="girl" variant="nika" name="نیکا" x={390} y={280} scale={0.57} action="point" expression="curious"/>
+          <Character kind="boy" variant="arad" name="آراد" x={740} y={280} scale={0.57} action={actor(speaking,'arad')?'talk':'surprised'} expression="surprised" speaking={actor(speaking,'arad')}/>
+          <Character kind="girl" variant="raha" name="رها" x={1200} y={280} scale={0.57} action="think" expression="focused"/>
         </>}
-        {bg==='city' && <Character kind="boy" name="پروفسور وگا" x={1540} y={300} scale={0.66} action="present" expression="happy"/>}
+        {bg==='city' && <Character kind="boy" variant="vega" name="پروفسور وگا" x={1540} y={300} scale={0.66} action="present" expression="happy"/>}
         <Robot x={960} y={390} active={speaking==='zero'}/>
       </g>
     </svg>
