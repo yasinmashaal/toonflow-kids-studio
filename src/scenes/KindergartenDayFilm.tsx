@@ -18,7 +18,7 @@ const palette = {
   emma: { skin:'#e8b18f', hair:'#6a4538', shirt:'#8a78c9', shorts:'#e5e1f4', bow:'#8a78c9' },
 };
 
-const Child: React.FC<{id:keyof typeof palette;x:number;y:number;s?:number;frame:number;pose?:'wave'|'build'|'paint'|'read'|'clap'|'sit'|'cheer'|'offer';look?:number}> = ({id,x,y,s=1,frame,pose='wave',look=0}) => {
+const Child: React.FC<{id:keyof typeof palette;x:number;y:number;s?:number;frame:number;pose?:'wave'|'build'|'paint'|'read'|'clap'|'sit'|'cheer'|'offer'|'walk';look?:number}> = ({id,x,y,s=1,frame,pose='wave',look=0}) => {
   const p=palette[id];
   const phase=frame/7+x/83;
   const bob=Math.sin(phase)*(pose==='sit'?1.5:3.2);
