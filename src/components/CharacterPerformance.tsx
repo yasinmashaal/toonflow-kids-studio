@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useCurrentFrame } from 'remotion';
 import { alignmentToMouthCues } from '../animation/visemes';
 import type { DialogueAlignment } from '../animation/visemes';
@@ -50,10 +50,18 @@ export const CharacterPerformance: React.FC<CharacterPerformanceProps> = ({
   alignmentOffsetFrames = 0,
 }) => {
   const frame = useCurrentFrame();
-  const ordered = [...keyframes].sort((a, b) => a.frame - b.frame);
-  const alignedMouthCues = alignment
-    ? alignmentToMouthCues(alignment, alignmentFps, alignmentOffsetFrames)
-    : undefined;
+  // These tracks are static for a rendered scene; do not sort/convert them on every frame.
+  const ordered = useMemo(
+    () => [...keyframes].sort((a, b) => a.frame - b.frame),
+    [keyframes],
+  );
+  const alignedMouthCues = useMemo(
+    () => alignment
+      ? alignmentToMouthCues(alignment, alignmentFps, alignmentOffsetFrames)
+      : undefined,
+    [alignment, alignmentFps, alignmentOffsetFrames],
+  );
+
   let current: PerformanceKeyframe = ordered[0] ?? { frame: 0 };
   for (const keyframe of ordered) {
     if (keyframe.frame > frame) break;
