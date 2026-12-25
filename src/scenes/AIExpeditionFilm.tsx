@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Character } from '../components/Character';
 
 const shots = [
@@ -102,7 +102,7 @@ export const AIExpeditionFilm: React.FC = () => {
   const pan=current.place==='city'?interpolate(local,[0,450],[0,-55],{extrapolateRight:'clamp'}):0;
   const speaking=current.speaker;
   const bg=current.place;
-  return <AbsoluteFill style={{backgroundColor:'#0b2037',fontFamily:'Arial, Helvetica, sans-serif',overflow:'hidden'}}>
+  return <AbsoluteFill style={{backgroundColor:'#0b2037',fontFamily:'Arial, Helvetica, sans-serif',overflow:'hidden'}}>\n    <Audio src={staticFile('ai-expedition-narration.mp3')} volume={1} />
     <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
       <g transform={`translate(${pan} 0) translate(960 540) scale(${zoom}) translate(-960 -540)`}>
         {bg==='city'?<City f={f}/>:bg==='sim'?<Simulation f={f}/>:<Lab f={f} holo={bg==='holo'}/>}
