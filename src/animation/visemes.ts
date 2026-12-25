@@ -25,8 +25,11 @@ const phonemeShapes: Record<string, MouthShape> = {
   ə: 'small', ɘ: 'small', ɵ: 'round',
   // Narrow vowels and glides
   i: 'small', ee: 'small', ɪ: 'small', ɨ: 'small', ɯ: 'small', y: 'small', ɤ: 'small',
-  // Rounded vowels
+  // Rounded vowels and common English diphthongs
   o: 'round', oo: 'round', ɔ: 'round', ɒ: 'round', u: 'round', ʊ: 'round', ʉ: 'round', ø: 'round', œ: 'round', w: 'round',
+  oʊ: 'round', əʊ: 'round', ɔɪ: 'round', aʊ: 'wide', aɪ: 'wide', eɪ: 'wide', ɑɪ: 'wide',
+  // Common centering diphthongs
+  ɪə: 'small', ʊə: 'round', ɛə: 'wide',
   // Bilabial closures
   m: 'closed', b: 'closed', p: 'closed', ɱ: 'closed',
   // Teeth-to-lip consonants
