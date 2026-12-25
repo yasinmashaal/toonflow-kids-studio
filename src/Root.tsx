@@ -18,6 +18,7 @@ import { CharacterActingDemo } from './scenes/CharacterActingDemo';
 import { AlignmentDrivenLipSyncDemo } from './scenes/AlignmentDrivenLipSyncDemo';
 import { AIForKidsPilot } from './scenes/AIForKidsPilot';
 import { AIExpeditionFilm } from './scenes/AIExpeditionFilm';
+import { KindergartenDayFilm } from './scenes/KindergartenDayFilm';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -39,5 +40,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AlignmentDrivenLipSyncDemo" component={AlignmentDrivenLipSyncDemo} durationInFrames={180} fps={30} width={1920} height={1080} />
     <Composition id="AIForKidsPilot" component={AIForKidsPilot} durationInFrames={2250} fps={30} width={1920} height={1080} />
     <Composition id="AIExpeditionFilm" component={AIExpeditionFilm} durationInFrames={3600} fps={30} width={1920} height={1080} />
+    <Composition id="KindergartenDayFilm" component={KindergartenDayFilm} durationInFrames={2700} fps={30} width={1920} height={1080} />
   </>
 );
