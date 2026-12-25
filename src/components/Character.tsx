@@ -66,6 +66,17 @@ export const Character: React.FC<CharacterProps> = ({
   const bob = action === 'run' ? Math.abs(Math.sin(frame / 3.2)) * 17 : action === 'walk' ? Math.sin(frame / 4) * 8 : Math.sin(frame / 8) * (action === 'brush' ? 5 : 3);
   const sway = Math.sin(frame / 19) * (action === 'idle' ? 1.8 : 3.2);
   const stride = action === 'walk' ? Math.sin(frame / 4) * 22 : action === 'run' ? Math.sin(frame / 3.2) * 38 : 0;
+  const gaitPhase = frame / (action === 'run' ? 3.2 : 4);
+  const leftLegAngle = stride;
+  const rightLegAngle = -stride;
+  const leftFootLift = action === 'walk' ? Math.max(0, Math.cos(gaitPhase)) * 20 : action === 'run' ? Math.max(0, Math.cos(gaitPhase)) * 38 : 0;
+  const rightFootLift = action === 'walk' ? Math.max(0, -Math.cos(gaitPhase)) * 20 : action === 'run' ? Math.max(0, -Math.cos(gaitPhase)) * 38 : 0;
+  const groundCompensation = (angle: number, pivotX: number, footX: number) => {
+    const radians = (angle * Math.PI) / 180;
+    const relativeX = footX - pivotX;
+    const relativeY = 197;
+    return relativeY - (relativeX * Math.sin(radians) + relativeY * Math.cos(radians));
+  };
   const armSwing = action === 'brush' ? Math.sin(frame / 2.4) * 27 : action === 'wave' ? Math.sin(frame / 4.5) * 36 : action === 'celebrate' ? -42 + Math.sin(frame / 5) * 9 : action === 'think' ? -35 : action === 'point' ? -58 : action === 'present' ? 28 + Math.sin(frame / 12) * 5 : action === 'clap' ? -18 + Math.sin(frame / 3) * 7 : action === 'reach' ? 48 + Math.sin(frame / 9) * 4 : stride * 0.65 + Math.sin(frame / 16) * 4;
   const blinkCycle = frame % 151;
   const blink = blinkCycle > 140 ? interpolate(blinkCycle, [140, 144, 148, 151], [1, 0.08, 0.08, 1]) : 1;
@@ -83,8 +94,8 @@ export const Character: React.FC<CharacterProps> = ({
     <g transform={`translate(${x + sway} ${y + bob}) scale(${scale * facing} ${scale})`}>
       <ellipse cx="0" cy="820" rx="125" ry="20" fill="#6d8290" opacity=".18" />
       <g transform={`translate(0 0) rotate(${stride * 0.18} 0 580)`}>
-        <g transform={`rotate(${stride} -35 610)`}><path d="M-55 610 L-48 755 Q-48 780 -66 790 L-10 790 Q8 778 -2 755 L8 620Z" fill={skin} /><path d="M-78 780 Q-25 760 3 790 L-3 817 L-92 817 Q-105 802 -78 780Z" fill={shoe} /><path d="M-88 807 L-8 807" stroke={isGirl ? "#fff0f5" : "#f4a45e"} strokeWidth="7" strokeLinecap="round" /></g>
-        <g transform={`rotate(${-stride} 35 610)`}><path d="M25 615 L35 755 Q38 777 20 790 L78 790 Q92 775 72 752 L85 615Z" fill={skin} /><path d="M25 786 Q70 765 100 794 L95 817 L18 817 Q6 802 25 786Z" fill={shoe} /><path d="M22 807 L92 807" stroke={isGirl ? "#fff0f5" : "#f4a45e"} strokeWidth="7" strokeLinecap="round" /></g>
+        <g transform={`translate(0 ${groundCompensation(leftLegAngle, -35, -50) - leftFootLift}) rotate(${leftLegAngle} -35 610)`}><path d="M-55 610 L-48 755 Q-48 780 -66 790 L-10 790 Q8 778 -2 755 L8 620Z" fill={skin} /><path d="M-78 780 Q-25 760 3 790 L-3 817 L-92 817 Q-105 802 -78 780Z" fill={shoe} /><path d="M-88 807 L-8 807" stroke={isGirl ? "#fff0f5" : "#f4a45e"} strokeWidth="7" strokeLinecap="round" /></g>
+        <g transform={`translate(0 ${groundCompensation(rightLegAngle, 35, 60) - rightFootLift}) rotate(${rightLegAngle} 35 610)`}><path d="M25 615 L35 755 Q38 777 20 790 L78 790 Q92 775 72 752 L85 615Z" fill={skin} /><path d="M25 786 Q70 765 100 794 L95 817 L18 817 Q6 802 25 786Z" fill={shoe} /><path d="M22 807 L92 807" stroke={isGirl ? "#fff0f5" : "#f4a45e"} strokeWidth="7" strokeLinecap="round" /></g>
         <path d="M-120 250 Q0 210 120 250 L105 480 Q0 515 -105 480Z" fill={shirt} stroke={isGirl ? "#d3a849" : "#247b5c"} strokeWidth="7" />
         {isGirl ? <g stroke="#fff9ee" strokeWidth="13" opacity=".95"><path d="M-104 300 Q0 275 104 300"/><path d="M-108 350 Q0 325 108 350"/><path d="M-108 400 Q0 375 108 400"/></g> : <g><path d="M-52 285 Q0 267 52 285 L46 420 Q0 438 -46 420Z" fill="#f5d45d" stroke="#d3a849" strokeWidth="5"/><path d="M0 278 L0 445" stroke="#f8e49b" strokeWidth="5"/><path d="M-30 325 Q-14 295 0 322 Q14 295 30 325 Q15 355 0 342 Q-15 355 -30 325Z" fill="#319b70" stroke="#247b5c" strokeWidth="4"/><circle cx="-13" cy="320" r="4" fill="#fff"/><circle cx="13" cy="320" r="4" fill="#fff"/><path d="M-42 370 L-30 382 M42 370 L30 382" stroke="#319b70" strokeWidth="6" strokeLinecap="round"/></g>}
         {isGirl ? <g fill="#e98c9a"><circle cx="-55" cy="265" r="13"/><circle cx="55" cy="265" r="13"/></g> : <g><path d="M-75 250 L-35 295 L0 250 L35 295 L75 250" fill="none" stroke="#27865f" strokeWidth="13"/><path d="M-45 315 Q0 350 45 315" fill="none" stroke="#d69c31" strokeWidth="7"/></g>}
