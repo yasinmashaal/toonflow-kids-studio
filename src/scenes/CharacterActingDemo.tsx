@@ -19,12 +19,13 @@ const luciaCues: MouthCue[] = [
 const alexPerformance: PerformanceKeyframe[] = [
   { frame: 0, action: 'talk', expression: 'excited', speaking: true, gazeX: 0, mouthCues: alexCues },
   { frame: 90, action: 'idle', expression: 'curious', speaking: false, gazeX: 12 },
-  { frame: 180, action: 'celebrate', expression: 'happy', speaking: false, gazeX: 0 },
+  { frame: 180, action: 'present', expression: 'happy', speaking: false, gazeX: 0 },
   { frame: 270, action: 'walk', expression: 'focused', speaking: false, gazeX: 0 },
 ];
 const luciaPerformance: PerformanceKeyframe[] = [
   { frame: 0, action: 'idle', expression: 'curious', speaking: false, gazeX: -12 },
   { frame: 90, action: 'talk', expression: 'happy', speaking: true, gazeX: 0, mouthCues: luciaCues },
+  { frame: 180, action: 'clap', expression: 'excited', speaking: false, gazeX: 0 },
   { frame: 180, action: 'wave', expression: 'excited', speaking: false, gazeX: 0 },
   { frame: 270, action: 'walk', expression: 'focused', speaking: false, gazeX: 0 },
 ];
