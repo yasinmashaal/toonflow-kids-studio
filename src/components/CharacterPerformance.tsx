@@ -25,6 +25,10 @@ type CharacterPerformanceProps = {
   y?: number;
   scale?: number;
   keyframes: PerformanceKeyframe[];
+  /** Optional BFA JSON payload. Its clip-relative timestamps are converted to composition frames. */
+  alignment?: DialogueAlignment;
+  alignmentFps?: number;
+  alignmentOffsetFrames?: number;
 };
 
 /**
@@ -39,9 +43,15 @@ export const CharacterPerformance: React.FC<CharacterPerformanceProps> = ({
   y = 0,
   scale = 1,
   keyframes,
+  alignment,
+  alignmentFps = 30,
+  alignmentOffsetFrames = 0,
 }) => {
   const frame = useCurrentFrame();
   const ordered = [...keyframes].sort((a, b) => a.frame - b.frame);
+  const alignedMouthCues = alignment
+    ? alignmentToMouthCues(alignment, alignmentFps, alignmentOffsetFrames)
+    : undefined;
   let current: PerformanceKeyframe = ordered[0] ?? { frame: 0 };
   for (const keyframe of ordered) {
     if (keyframe.frame > frame) break;
@@ -61,7 +71,7 @@ export const CharacterPerformance: React.FC<CharacterPerformanceProps> = ({
       gazeX={current.gazeX ?? 0}
       gazeY={current.gazeY ?? 0}
       facing={current.facing ?? 1}
-      mouthCues={current.mouthCues}
+      mouthCues={alignedMouthCues ?? current.mouthCues}
     />
   );
 };
