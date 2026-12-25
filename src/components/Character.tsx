@@ -5,6 +5,7 @@ export type MouthShape = 'closed' | 'small' | 'wide' | 'round' | 'teeth';
 export type CharacterExpression = 'neutral' | 'happy' | 'excited' | 'curious' | 'sad' | 'surprised' | 'focused';
 export type CharacterAction = 'idle' | 'brush' | 'wave' | 'talk' | 'walk' | 'run' | 'think' | 'celebrate' | 'point' | 'present' | 'clap' | 'reach';
 export type MouthCue = { frame: number; shape: MouthShape };
+export type HeldProp = 'toothbrush' | 'book' | 'tablet' | 'flower';
 
 type CharacterProps = {
   kind?: 'boy' | 'girl';
@@ -19,6 +20,7 @@ type CharacterProps = {
   gazeX?: number;
   gazeY?: number;
   facing?: 1 | -1;
+  heldProp?: HeldProp;
 };
 
 const mouthPath: Record<MouthShape, string> = {
@@ -60,6 +62,7 @@ export const Character: React.FC<CharacterProps> = ({
   gazeX = 0,
   gazeY = 0,
   facing = 1,
+  heldProp,
 }) => {
   const frame = useCurrentFrame();
   const isGirl = kind === 'girl';
@@ -118,6 +121,10 @@ export const Character: React.FC<CharacterProps> = ({
             <path d="M-12 -7 L-24 -22 M-4 -14 L-9 -34 M5 -15 L7 -36 M13 -9 L22 -27" fill="none" stroke={skin} strokeWidth="8" strokeLinecap="round" />
             {action === 'point' && <path d="M-8 -10 L-36 -44" stroke={skin} strokeWidth="10" strokeLinecap="round" />}
             {action === 'clap' && <path d="M-10 10 Q0 18 12 10" stroke="#d99d7e" strokeWidth="3" fill="none" />}
+            {heldProp === 'toothbrush' && <g transform="translate(2 -18) rotate(-38)"><path d="M0 0 L-2 -112" stroke="#4f9fc7" strokeWidth="13" strokeLinecap="round"/><path d="M-2 -112 L-2 -140" stroke="#f08eaa" strokeWidth="22" strokeLinecap="round"/><path d="M-12 -143 L-12 -155 M-2 -144 L-2 -158 M8 -143 L8 -155" stroke="#fff" strokeWidth="4" strokeLinecap="round"/></g>}
+            {heldProp === 'book' && <g transform="translate(2 -8) rotate(-12)"><path d="M-42 -8 Q-20 -20 0 -8 V-82 Q-22 -94 -42 -82Z M0 -8 Q22 -20 42 -8 V-82 Q22 -94 0 -82Z" fill="#f3cf72" stroke="#a77c43" strokeWidth="4"/><path d="M0 -8 V-82" stroke="#fff4d5" strokeWidth="4"/></g>}
+            {heldProp === 'tablet' && <g transform="translate(0 -20) rotate(-8)"><rect x="-42" y="-92" width="84" height="66" rx="8" fill="#344b68" stroke="#d7e6f4" strokeWidth="4"/><rect x="-34" y="-84" width="68" height="48" rx="3" fill="#9ed7ed"/><circle cx="0" cy="-30" r="3" fill="#fff"/></g>}
+            {heldProp === 'flower' && <g transform="translate(0 -18)"><path d="M0 -4 L0 -104" stroke="#579b69" strokeWidth="7" strokeLinecap="round"/><circle cx="0" cy="-116" r="12" fill="#f2c65e"/><g fill="#ee91b2"><ellipse cy="-136" rx="10" ry="17"/><ellipse cy="-96" rx="10" ry="17"/><ellipse cx="-20" cy="-116" rx="17" ry="10"/><ellipse cx="20" cy="-116" rx="17" ry="10"/></g><circle cy="-116" r="8" fill="#f2c65e"/></g>}
           </g>
         </g>
         {isGirl ? <g>
