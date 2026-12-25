@@ -1,0 +1,2 @@
+# Optional local phoneme alignment dependency (GPL-3.0; review before redistribution)
+bournemouth-forced-aligner>=2.2,<3
