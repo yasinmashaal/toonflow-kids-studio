@@ -31,6 +31,8 @@ def main() -> None:
     result: dict[str, Any] = aligner.process_sentence(args.transcript, audio)
 
     segments = result.get("segments", [])
+    if not segments:
+        raise RuntimeError("BFA returned no aligned segments; check the audio and exact transcript.")
     phonemes: list[dict[str, Any]] = []
     words: list[dict[str, Any]] = []
     for segment in segments:
@@ -53,6 +55,17 @@ def main() -> None:
                 "endMs": round(float(item.get("end_ms", 0)), 2),
             })
 
+    if not phonemes:
+        raise RuntimeError("BFA returned no usable phoneme timestamps; inspect its alignment output.")
+
+    bad_segments = [
+        index for index, segment in enumerate(segments)
+        if segment.get("coverage_analysis", {}).get("bad_alignment", False)
+    ]
+    warning = "Review low-confidence phonemes and coverage.bad_alignment before production use."
+    if bad_segments:
+        warning += f" BFA flagged segment indexes: {bad_segments}."
+
     payload = {
         "schemaVersion": 1,
         "language": args.language,
@@ -61,10 +74,10 @@ def main() -> None:
         "phonemes": sorted(phonemes, key=lambda x: x["startMs"]),
         "words": sorted(words, key=lambda x: x["startMs"]),
         "coverage": [segment.get("coverage_analysis", {}) for segment in segments],
-        "warning": "Review low-confidence phonemes and coverage.bad_alignment before production use.",
+        "warning": warning,
     }
     output = args.output or args.audio.with_suffix(".toonflow-alignment.json")
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(phonemes)} phoneme cues and {len(words)} word spans to {output}")
 
 
