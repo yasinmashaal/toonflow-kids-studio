@@ -47,6 +47,8 @@ jobs:
               fi
             fi
           done
+      - name: Render BFA alignment-to-character integration preview
+        run: npx remotion render src/index.ts AlignmentDrivenLipSyncDemo /tmp/toonflow-alignment-integration.mp4 --frames=0-59 --codec=h264
       - name: Render character acting and dialogue preview
         run: npx remotion render src/index.ts CharacterActingDemo /tmp/toonflow-character-acting.mp4 --codec=h264
       - name: Render Alex and Lucia lesson preview
@@ -60,6 +62,7 @@ jobs:
         with:
           name: toonflow-character-animation-previews
           path: |
+            /tmp/toonflow-alignment-integration.mp4
             /tmp/toonflow-character-acting.mp4
             /tmp/toonflow-lesson-characters.mp4
             /tmp/toonflow-robot-characters.mp4
