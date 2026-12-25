@@ -72,7 +72,7 @@ jobs:
       - name: Upload rendered MP4 previews
         uses: actions/upload-artifact@v4
         with:
-          name: toonflow-character-animation-previews
+          name: toonflow-character-animation-previews-and-ai-expedition
           path: |
             /tmp/toonflow-alignment-integration.mp4
             /tmp/toonflow-character-acting.mp4
