@@ -32,6 +32,8 @@ jobs:
         run: npm run typecheck
       - name: Run viseme timing unit tests
         run: npm run test:visemes
+      - name: Run prop handoff motion unit tests
+        run: npm run test:prop-handoff
       - name: Validate local alignment tool syntax
         run: python -m py_compile tools/align_dialogue.py
       - name: Install Remotion browser
