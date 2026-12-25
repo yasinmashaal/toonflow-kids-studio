@@ -8,6 +8,7 @@ import {
   CharacterExpression,
   MouthCue,
   HeldProp,
+  PropMotion,
 } from './Character';
 
 export type PerformanceKeyframe = {
@@ -20,6 +21,7 @@ export type PerformanceKeyframe = {
   facing?: 1 | -1;
   mouthCues?: MouthCue[];
   heldProp?: HeldProp;
+  propMotion?: PropMotion;
 };
 
 type CharacterPerformanceProps = {
@@ -85,6 +87,8 @@ export const CharacterPerformance: React.FC<CharacterPerformanceProps> = ({
       facing={current.facing ?? 1}
       mouthCues={alignedMouthCues ?? current.mouthCues}
       heldProp={current.heldProp}
+      propMotion={current.propMotion}
+      propMotionStartFrame={current.frame}
     />
   );
 };
