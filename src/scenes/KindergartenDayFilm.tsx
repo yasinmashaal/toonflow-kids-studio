@@ -23,29 +23,28 @@ const Child: React.FC<{id:keyof typeof palette;x:number;y:number;s?:number;frame
   const phase=frame/7+x/83;
   const bob=Math.sin(phase)*(pose==='sit'?1.5:3.2);
   const step=Math.sin(frame/5+x/47);
-  const waving=pose==='wave'||pose==='cheer';
   const working=pose==='build'||pose==='paint'||pose==='offer';
   const armA=pose==='cheer'?-58+Math.sin(frame/6)*5:pose==='wave'?-42+Math.sin(frame/5)*17:pose==='clap'?-26+Math.sin(frame/3.2)*13:pose==='read'?-18:pose==='paint'?-8+Math.sin(frame/4)*9:pose==='build'?12+Math.sin(frame/6)*8:pose==='offer'?-20+Math.sin(frame/8)*4:pose==='sit'?8:0;
   const armB=pose==='cheer'?-50+Math.sin(frame/6+1)*5:pose==='wave'?8:pose==='clap'?-26-Math.sin(frame/3.2)*13:pose==='read'?-18:pose==='paint'?-14+Math.sin(frame/4+1)*8:pose==='build'?8-Math.sin(frame/6)*8:pose==='offer'?30:pose==='sit'?8:0;
   const blink=(frame+Math.round(x))%181>175?0.12:1;
   const mouth=pose==='cheer'||pose==='wave'?'M-14 3 Q0 22 14 3':pose==='read'?'M-8 4 Q0 10 8 4':pose==='offer'?'M-12 3 Q0 17 12 3':'M-12 4 Q0 14 12 4';
   const legSwing=pose==='walk'?step*17:pose==='cheer'?Math.sin(frame/8)*3:0;
-  return <g transform={\`translate(\${x} \${y+bob}) scale(\${s})\`}>
+  return <g transform={`translate(${x} ${y+bob}) scale(${s})`}>
     <ellipse cx="0" cy="410" rx="66" ry="12" fill="#43536b" opacity=".16"/>
-    <g transform={\`rotate(\${-legSwing} -24 300)\`}><path d="M-25 292 L-31 365 L-50 390 L-5 390 L-1 315" fill={p.skin} stroke="#8d6657" strokeWidth="2"/><path d="M-55 380 Q-25 367 -4 386 L-7 402 L-65 402 Q-72 390 -55 380Z" fill="#fff" stroke="#71839a" strokeWidth="3"/></g>
-    <g transform={\`rotate(\${legSwing} 24 300)\`}><path d="M25 292 L31 365 L50 390 L5 390 L1 315" fill={p.skin} stroke="#8d6657" strokeWidth="2"/><path d="M10 386 Q35 367 57 380 Q72 390 64 402 L7 402Z" fill="#fff" stroke="#71839a" strokeWidth="3"/></g>
+    <g transform={`rotate(${-legSwing} -24 300)`}><path d="M-25 292 L-31 365 L-50 390 L-5 390 L-1 315" fill={p.skin} stroke="#8d6657" strokeWidth="2"/><path d="M-55 380 Q-25 367 -4 386 L-7 402 L-65 402 Q-72 390 -55 380Z" fill="#fff" stroke="#71839a" strokeWidth="3"/></g>
+    <g transform={`rotate(${legSwing} 24 300)`}><path d="M25 292 L31 365 L50 390 L5 390 L1 315" fill={p.skin} stroke="#8d6657" strokeWidth="2"/><path d="M10 386 Q35 367 57 380 Q72 390 64 402 L7 402Z" fill="#fff" stroke="#71839a" strokeWidth="3"/></g>
     <path d="M-67 160 Q0 140 67 160 L59 300 Q0 322 -59 300Z" fill={p.shirt} stroke="#754f50" strokeWidth="4"/>
     <path d="M-59 290 Q0 306 59 290 L55 340 Q0 355 -55 340Z" fill={p.shorts} stroke="#754f50" strokeWidth="4"/>
     <path d="M-58 175 Q-96 205 -75 260 L-56 254 L-35 206 M58 175 Q96 205 75 260 L56 254 L35 206" fill="none" stroke={p.skin} strokeWidth="22" strokeLinecap="round"/>
-    <g transform={\`rotate(\${armA} -55 180)\`}><path d="M-58 170 Q-88 190 -77 248" fill="none" stroke={p.shirt} strokeWidth="24" strokeLinecap="round"/><path d="M-77 242 L-82 260" stroke={p.skin} strokeWidth="20" strokeLinecap="round"/><path d="M-91 252 l-8 -12 m8 12 l-1 -17 m1 17 l8 -14" stroke={p.skin} strokeWidth="5" strokeLinecap="round"/></g>
-    <g transform={\`rotate(\${armB} 58 180)\`}><path d="M58 170 Q88 190 77 248" fill="none" stroke={p.shirt} strokeWidth="24" strokeLinecap="round"/><path d="M77 242 L82 260" stroke={p.skin} strokeWidth="20" strokeLinecap="round"/><path d="M69 252 l-8 -12 m8 12 l-1 -17 m1 17 l8 -14" stroke={p.skin} strokeWidth="5" strokeLinecap="round"/></g>
-    <g transform={\`translate(0 100) rotate(\${Math.sin(phase/2)*1.5})\`}>
+    <g transform={`rotate(${armA} -55 180)`}><path d="M-58 170 Q-88 190 -77 248" fill="none" stroke={p.shirt} strokeWidth="24" strokeLinecap="round"/><path d="M-77 242 L-82 260" stroke={p.skin} strokeWidth="20" strokeLinecap="round"/><path d="M-91 252 l-8 -12 m8 12 l-1 -17 m1 17 l8 -14" stroke={p.skin} strokeWidth="5" strokeLinecap="round"/></g>
+    <g transform={`rotate(${armB} 58 180)`}><path d="M58 170 Q88 190 77 248" fill="none" stroke={p.shirt} strokeWidth="24" strokeLinecap="round"/><path d="M77 242 L82 260" stroke={p.skin} strokeWidth="20" strokeLinecap="round"/><path d="M69 252 l-8 -12 m8 12 l-1 -17 m1 17 l8 -14" stroke={p.skin} strokeWidth="5" strokeLinecap="round"/></g>
+    <g transform={`translate(0 100) rotate(${Math.sin(phase/2)*1.5})`}>
       <ellipse cx="0" cy="0" rx="73" ry="79" fill={p.skin} stroke="#8d6657" strokeWidth="3"/>
       <path d={id==='milo'?'M-72 -12 Q-90 -95 -20 -86 Q15 -112 61 -70 Q84 -35 67 5 Q35 -35 0 -30 Q-38 -5 -72 -12Z':id==='leo'?'M-72 -8 Q-83 -92 -20 -88 Q25 -110 65 -62 L72 3 Q35 -38 5 -28 Q-35 -5 -72 -8Z':id==='mia'?'M-75 0 Q-95 -100 -20 -96 Q40 -120 75 -60 L78 70 Q52 38 62 8 Q20 -25 -5 -15 Q-40 8 -75 0Z':id==='emma'?'M-78 4 Q-96 -102 -24 -102 Q38 -126 78 -58 L82 90 Q55 70 62 12 Q22 -25 -6 -15 Q-42 8 -78 4Z':'M-75 0 Q-90 -98 -20 -92 Q35 -120 70 -60 L74 10 Q35 -35 0 -26 Q-40 0 -75 0Z'} fill={p.hair}/>
       {id==='ava'&&<path d="M46 -72 Q82 -100 82 -65 Q70 -43 50 -50" fill={p.bow}/>}
       {id==='mia'&&<g fill={p.bow}><circle cx="-55" cy="-78" r="17"/><circle cx="-28" cy="-78" r="17"/><circle cx="-42" cy="-78" r="8" fill="#ffd46a"/></g>}
       {id==='emma'&&<path d="M-65 -70 Q-92 -18 -76 50" fill="none" stroke="#4b302b" strokeWidth="13" strokeLinecap="round"/>}
-      <g transform={\`scale(1 \${blink})\`}><ellipse cx="-27" cy="4" rx="10" ry="14" fill="#fff"/><ellipse cx="27" cy="4" rx="10" ry="14" fill="#fff"/><circle cx={-25+look} cy="7" r="6" fill="#3b342f"/><circle cx={29+look} cy="7" r="6" fill="#3b342f"/><circle cx="-27" cy="0" r="2.5" fill="#fff"/><circle cx="27" cy="0" r="2.5" fill="#fff"/></g>
+      <g transform={`scale(1 ${blink})`}><ellipse cx="-27" cy="4" rx="10" ry="14" fill="#fff"/><ellipse cx="27" cy="4" rx="10" ry="14" fill="#fff"/><circle cx={-25+look} cy="7" r="6" fill="#3b342f"/><circle cx={29+look} cy="7" r="6" fill="#3b342f"/><circle cx="-27" cy="0" r="2.5" fill="#fff"/><circle cx="27" cy="0" r="2.5" fill="#fff"/></g>
       <path d={mouth} stroke="#874e4c" strokeWidth="5" fill="none" strokeLinecap="round"/>
       <ellipse cx="-47" cy="35" rx="12" ry="6" fill="#ed9991" opacity=".55"/><ellipse cx="47" cy="35" rx="12" ry="6" fill="#ed9991" opacity=".55"/>
     </g>
@@ -84,7 +83,7 @@ const Room: React.FC<{frame:number;place:string}> = ({frame,place}) => {
 };
 
 
-const RoomDetails: React.FC<{place:string;frame:number}> = ({place,frame}) => <g>
+const RoomDetails: React.FC<{place:string}> = ({place}) => <g>
   {place==='room'||place==='blocks'?<g>
     <rect x="80" y="455" width="300" height="210" rx="20" fill="#f7d99e" stroke="#c99c68" strokeWidth="9"/>
     <rect x="105" y="480" width="250" height="160" rx="12" fill="#fff5dd"/>
@@ -167,7 +166,7 @@ export const KindergartenDayFilm: React.FC = () => {
   <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
    <g>
     {place==='garden'?<Garden frame={f}/>:<Room frame={f} place={place}/>}
-    {place!=='garden'&&<RoomDetails place={place} frame={f}/>}
+    {place!=='garden'&&<RoomDetails place={place}/>}
     {place==='blocks'&&<Blocks frame={f}/>}
     {place==='reading'&&<Reading frame={f}/>}
     {kids}
