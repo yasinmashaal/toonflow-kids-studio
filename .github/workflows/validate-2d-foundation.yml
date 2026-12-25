@@ -55,6 +55,10 @@ jobs:
               fi
             fi
           done
+      - name: Install free English neural TTS dependency
+        run: python -m pip install --disable-pip-version-check edge-tts
+      - name: Generate English AI Expedition narrator track
+        run: python tools/generate_ai_expedition_voice.py
       - name: Render BFA alignment-to-character integration preview
         run: npx remotion render src/index.ts AlignmentDrivenLipSyncDemo /tmp/toonflow-alignment-integration.mp4 --frames=0-59 --codec=h264
       - name: Render character acting and dialogue preview
@@ -69,6 +73,8 @@ jobs:
         run: npx remotion render src/index.ts AIForKidsPilot /tmp/toonflow-ai-for-kids-pilot.mp4 --codec=h264 --crf=20
       - name: Render cinematic AI Expedition preview
         run: npx remotion render src/index.ts AIExpeditionFilm /tmp/toonflow-ai-expedition.mp4 --frames=0-89 --codec=h264
+      - name: Render complete AI Expedition film with English narration
+        run: npm run render:ai-expedition
       - name: Upload rendered MP4 previews
         uses: actions/upload-artifact@v4
         with:
@@ -81,5 +87,6 @@ jobs:
             /tmp/toonflow-dinosaur-cast.mp4
             /tmp/toonflow-ai-for-kids-pilot.mp4
             /tmp/toonflow-ai-expedition.mp4
+            out/ai-expedition-film.mp4
           if-no-files-found: error
           retention-days: 7
