@@ -2,6 +2,7 @@ import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 import { CharacterPerformance, PerformanceKeyframe } from '../components/CharacterPerformance';
 import { MouthCue } from '../components/Character';
+import { getHandoffPose } from '../animation/prop-handoff';
 
 const alexCues: MouthCue[] = [
   { frame: 0, shape: 'closed' }, { frame: 7, shape: 'wide' }, { frame: 13, shape: 'small' },
@@ -60,15 +61,10 @@ export const CharacterActingDemo: React.FC = () => {
           <path d="M0 870 Q500 800 1000 860 T1920 840 V1080 H0Z" fill="#78aa72" opacity=".7" />
           <g opacity=".8" fill="#fff"><ellipse cx="350" cy="210" rx="120" ry="36"/><ellipse cx="410" cy="195" rx="70" ry="48"/><ellipse cx="1450" cy="290" rx="145" ry="40"/></g>
           {shot === 2 && <g><path d="M280 720 Q400 500 520 720 M1400 720 Q1520 500 1640 720" stroke="#6eaa78" strokeWidth="28" fill="none"/><circle cx="400" cy="510" r="48" fill="#f3a5bd"/><circle cx="1520" cy="510" r="48" fill="#f4d276"/></g>}
-          {frame >= 180 && frame < 300 && (() => {
-            const handoffX = frame < 225
-              ? interpolate(frame, [180, 225], [790, 960], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
-              : interpolate(frame, [225, 270], [960, 1120], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-            const handoffY = frame < 225
-              ? interpolate(frame, [180, 202, 225], [445, 390, 410], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
-              : interpolate(frame, [225, 247, 270], [410, 390, 445], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-            const tilt = interpolate(frame, [180, 225, 270], [-10, 8, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-            return <g transform={"translate(" + handoffX + " " + handoffY + ") rotate(" + tilt + ")"} filter="drop-shadow(0 9px 5px rgba(45,55,70,.18))">
+          {(() => {
+            const prop = getHandoffPose(frame);
+            if (!prop.visible) return null;
+            return <g transform={`translate(${prop.x} ${prop.y}) rotate(${prop.rotation})`} opacity={prop.opacity} filter="drop-shadow(0 9px 5px rgba(45,55,70,.18))">
               <path d="M-48 -34 Q-23 -47 0 -34 V34 Q-24 20 -48 34Z" fill="#f3cf72" stroke="#a77c43" strokeWidth="4" />
               <path d="M0 -34 Q24 -47 48 -34 V34 Q24 20 0 34Z" fill="#f8dfa0" stroke="#a77c43" strokeWidth="4" />
               <path d="M0 -34 V34" stroke="#fff4d5" strokeWidth="4" />
