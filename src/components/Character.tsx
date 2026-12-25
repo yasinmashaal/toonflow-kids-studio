@@ -3,7 +3,7 @@ import { interpolate, useCurrentFrame } from 'remotion';
 
 export type MouthShape = 'closed' | 'small' | 'wide' | 'round' | 'teeth';
 export type CharacterExpression = 'neutral' | 'happy' | 'excited' | 'curious' | 'sad' | 'surprised' | 'focused';
-export type CharacterAction = 'idle' | 'brush' | 'wave' | 'talk' | 'walk' | 'run' | 'think' | 'celebrate';
+export type CharacterAction = 'idle' | 'brush' | 'wave' | 'talk' | 'walk' | 'run' | 'think' | 'celebrate' | 'point' | 'present' | 'clap' | 'reach';
 export type MouthCue = { frame: number; shape: MouthShape };
 
 type CharacterProps = {
@@ -66,7 +66,7 @@ export const Character: React.FC<CharacterProps> = ({
   const bob = action === 'run' ? Math.abs(Math.sin(frame / 3.2)) * 17 : action === 'walk' ? Math.sin(frame / 4) * 8 : Math.sin(frame / 8) * (action === 'brush' ? 5 : 3);
   const sway = Math.sin(frame / 19) * (action === 'idle' ? 1.8 : 3.2);
   const stride = action === 'walk' ? Math.sin(frame / 4) * 22 : action === 'run' ? Math.sin(frame / 3.2) * 38 : 0;
-  const armSwing = action === 'brush' ? Math.sin(frame / 2.4) * 27 : action === 'wave' ? Math.sin(frame / 4.5) * 36 : action === 'celebrate' ? -42 + Math.sin(frame / 5) * 9 : action === 'think' ? -35 : stride * 0.65 + Math.sin(frame / 16) * 4;
+  const armSwing = action === 'brush' ? Math.sin(frame / 2.4) * 27 : action === 'wave' ? Math.sin(frame / 4.5) * 36 : action === 'celebrate' ? -42 + Math.sin(frame / 5) * 9 : action === 'think' ? -35 : action === 'point' ? -58 : action === 'present' ? 28 + Math.sin(frame / 12) * 5 : action === 'clap' ? -18 + Math.sin(frame / 3) * 7 : action === 'reach' ? 48 + Math.sin(frame / 9) * 4 : stride * 0.65 + Math.sin(frame / 16) * 4;
   const blinkCycle = frame % 151;
   const blink = blinkCycle > 140 ? interpolate(blinkCycle, [140, 144, 148, 151], [1, 0.08, 0.08, 1]) : 1;
   const headTilt = action === 'think' ? -5 : Math.sin(frame / 28) * 2.4;
@@ -92,12 +92,22 @@ export const Character: React.FC<CharacterProps> = ({
         <g transform={`rotate(${-armSwing} -112 280)`}>
           <path d="M-112 270 Q-165 290 -170 425 L-135 445 L-85 330Z" fill={accent} />
           <path d="M-165 425 L-145 470" stroke={skin} strokeWidth="28" strokeLinecap="round" />
-          <circle cx="-145" cy="470" r="17" fill={skin} />
+          <g transform="translate(-145 470)">
+            <ellipse rx="18" ry="20" fill={skin} />
+            <path d="M-12 -7 L-24 -22 M-4 -14 L-9 -34 M5 -15 L7 -36 M13 -9 L22 -27" fill="none" stroke={skin} strokeWidth="8" strokeLinecap="round" />
+            {action === 'point' && <path d="M8 -10 L36 -44" stroke={skin} strokeWidth="10" strokeLinecap="round" />}
+            {action === 'clap' && <path d="M-10 10 Q0 18 12 10" stroke="#d99d7e" strokeWidth="3" fill="none" />}
+          </g>
         </g>
         <g transform={`rotate(${armSwing} 112 280)`}>
           <path d="M112 270 Q165 290 170 425 L135 445 L85 330Z" fill={accent} />
           <path d="M165 425 L145 470" stroke={skin} strokeWidth="28" strokeLinecap="round" />
-          <circle cx="145" cy="470" r="17" fill={skin} />
+          <g transform="translate(145 470)">
+            <ellipse rx="18" ry="20" fill={skin} />
+            <path d="M-12 -7 L-24 -22 M-4 -14 L-9 -34 M5 -15 L7 -36 M13 -9 L22 -27" fill="none" stroke={skin} strokeWidth="8" strokeLinecap="round" />
+            {action === 'point' && <path d="M-8 -10 L-36 -44" stroke={skin} strokeWidth="10" strokeLinecap="round" />}
+            {action === 'clap' && <path d="M-10 10 Q0 18 12 10" stroke="#d99d7e" strokeWidth="3" fill="none" />}
+          </g>
         </g>
         {isGirl ? <g>
           <path d="M-103 430 Q0 405 103 430 L92 630 Q0 655 -92 630Z" fill="#e88f9d" stroke="#c96f83" strokeWidth="7" />
