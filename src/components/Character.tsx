@@ -10,6 +10,7 @@ export type PropMotion = 'hold' | 'pickup' | 'release';
 
 type CharacterProps = {
   kind?: 'boy' | 'girl';
+  variant?: 'nika' | 'arad' | 'raha' | 'vega';
   name?: string;
   x?: number;
   y?: number;
@@ -54,6 +55,7 @@ const resolveMouth = (frame: number, cues?: MouthCue[], speaking = false): Mouth
 
 export const Character: React.FC<CharacterProps> = ({
   kind = 'boy',
+  variant,
   name = kind === 'boy' ? 'الکس' : 'لوسیا',
   x = 960,
   y = 0,
@@ -93,11 +95,18 @@ export const Character: React.FC<CharacterProps> = ({
   const propProgress = interpolate(frame, [propMotionStartFrame, propMotionStartFrame + 12], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const propDrop = propMotion === 'pickup' ? (1 - propProgress) * 44 : propMotion === 'release' ? propProgress * 86 : 0;
   const propOpacity = propMotion === 'release' ? interpolate(frame, [propMotionStartFrame + 7, propMotionStartFrame + 18], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) : 1;
+  const palettes = {
+    nika: { hair: '#26395c', shirt: '#ef8058', shoe: '#394b77', accent: '#e66f55' },
+    arad: { hair: '#493126', shirt: '#3fa9b7', shoe: '#315b79', accent: '#318b9d' },
+    raha: { hair: '#593f85', shirt: '#e7bd59', shoe: '#8064a5', accent: '#d3a33e' },
+    vega: { hair: '#d8dfe5', shirt: '#45647e', shoe: '#334d68', accent: '#5e819d' },
+  };
+  const palette = variant ? palettes[variant] : null;
   const skin = '#f4c5a5';
-  const hair = '#8b4d2d';
-  const shirt = isGirl ? '#f5d875' : '#319b70';
-  const shoe = isGirl ? '#efb4c9' : '#3e9a70';
-  const accent = isGirl ? '#e98c9a' : '#319b70';
+  const hair = palette?.hair ?? '#8b4d2d';
+  const shirt = palette?.shirt ?? (isGirl ? '#f5d875' : '#319b70');
+  const shoe = palette?.shoe ?? (isGirl ? '#efb4c9' : '#3e9a70');
+  const accent = palette?.accent ?? (isGirl ? '#e98c9a' : '#319b70');
   const brow = expression === 'sad' ? 12 : expression === 'surprised' ? -10 : expression === 'focused' ? 7 : 0;
   const smile = expression === 'sad' ? 'M-25 12 Q0 -5 25 12' : expression === 'surprised' ? 'M-12 0 C-14 20 14 20 12 0' : mouthPath[mouth];
 
