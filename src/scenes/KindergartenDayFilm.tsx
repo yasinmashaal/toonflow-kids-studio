@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 
 const shots = [
   { title: 'A Warm Welcome', narration: 'Welcome to Sunny Steps Kindergarten! Every morning begins with a smile, a friendly hello, and a brand-new adventure.', place: 'room', start: 0, end: 450 },
@@ -78,14 +78,14 @@ const Room: React.FC<{frame:number;place:string}> = ({frame,place}) => {
 };
 
 const Blocks: React.FC<{frame:number}> = ({frame}) => <g>
- {Array.from({length:7},(_,i)=><g key={i} transform={`translate(${780+(i%2)*120} ${690-Math.floor(i/2)*95+Math.sin(frame/9+i)*2})`}><rect x="-58" y="-75" width="116" height="75" rx="10" fill={['#f08b72','#6db8a2','#f4c65f','#7c9fdb'][i%4]} stroke="#fff4dd" strokeWidth="7"/><circle cy="-37" r="18" fill="#fff" opacity=".35"/></g>)}
+ {Array.from({length:7},(_,i)=><g key={i} transform={`translate(${780+(i%2)*120} ${690-Math.floor(i/2)*95+Math.sin(frame/12+i)*0.6})`}><rect x="-58" y="-75" width="116" height="75" rx="10" fill={['#f08b72','#6db8a2','#f4c65f','#7c9fdb'][i%4]} stroke="#fff4dd" strokeWidth="7"/><circle cy="-37" r="18" fill="#fff" opacity=".35"/></g>)}
  <rect x="650" y="820" width="620" height="26" rx="13" fill="#bd895b"/>
 </g>;
 
 const Art: React.FC<{frame:number}> = ({frame}) => <g>
  <rect x="670" y="610" width="600" height="230" rx="30" fill="#e4a66f" stroke="#b97b52" strokeWidth="10"/>
  <path d="M720 665 Q960 635 1220 665" stroke="#fff0d6" strokeWidth="12" fill="none"/>
- {Array.from({length:5},(_,i)=><g key={i} transform={`translate(${760+i*105} 590)`}><path d="M0 0 L${Math.sin(frame/6+i)*8} -115" stroke={['#e96e67','#5e9fdb','#72b58b','#e6b94e','#a783c8'][i]} strokeWidth="18" strokeLinecap="round"/><path d="M-10 -110 l10 -25 l10 25Z" fill="#f4d18c"/></g>)}
+ {Array.from({length:5},(_,i)=><g key={i} transform={`translate(${760+i*105} 590)`}><path d="M0 0 L${Math.sin(frame/12+i)*2} -115" stroke={['#e96e67','#5e9fdb','#72b58b','#e6b94e','#a783c8'][i]} strokeWidth="18" strokeLinecap="round"/><path d="M-10 -110 l10 -25 l10 25Z" fill="#f4d18c"/></g>)}
  <rect x="835" y="700" width="250" height="110" rx="12" fill="#fff8e9" stroke="#d7c6a7" strokeWidth="6"/>
  <path d="M860 785 Q930 700 980 770 Q1020 720 1060 785" fill="none" stroke="#75b58c" strokeWidth="10"/>
  <circle cx="930" cy="740" r="20" fill="#f5c45d"/><path d="M930 720 v-20 m-18 20 l-12 -14 m48 14 l12 -14" stroke="#f5c45d" strokeWidth="6"/>
@@ -114,11 +114,6 @@ export const KindergartenDayFilm: React.FC = () => {
  const shot=shots.find(s=>f>=s.start&&f<s.end)??shots[5];
  const local=f-shot.start;
  const progress=(f/2700)*100;
- const shotIndex=shots.indexOf(shot);
- // Smooth, deterministic camera drift: never alternate direction frame-by-frame.
- const zoom=interpolate(local,[0,225,450],[1.015,1.035,1.015],{extrapolateRight:'clamp'});
- const panDirection=shotIndex%2===0?-1:1;
- const pan=interpolate(local,[0,450],[0,panDirection*8],{extrapolateRight:'clamp'});
  const place=shot.place;
  const kids=place==='garden'?
   <><Child id="ava" x={520} y={390} s={.92} frame={f} pose="cheer"/><Child id="milo" x={850} y={385} s={.94} frame={f} pose="clap"/><Child id="leo" x={1170} y={395} s={.9} frame={f} pose="cheer"/><Child id="mia" x={1450} y={390} s={.94} frame={f} pose="wave"/></>:
@@ -132,7 +127,7 @@ export const KindergartenDayFilm: React.FC = () => {
  return <AbsoluteFill style={{background:'#fff0d8',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('kindergarten-narration.mp3')} volume={1}/>
   <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
-   <g transform={`translate(${pan} 0) translate(960 540) scale(${zoom}) translate(-960 -540)`}>
+   <g>
     {place==='garden'?<Garden frame={f}/>:<Room frame={f} place={place}/>}
     {place==='blocks'&&<Blocks frame={f}/>}
     {place==='reading'&&<Reading frame={f}/>}
