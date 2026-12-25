@@ -19,13 +19,18 @@ const luciaCues: MouthCue[] = [
 const alexPerformance: PerformanceKeyframe[] = [
   { frame: 0, action: 'talk', expression: 'excited', speaking: true, gazeX: 0, mouthCues: alexCues },
   { frame: 90, action: 'idle', expression: 'curious', speaking: false, gazeX: 12 },
-  { frame: 180, action: 'present', expression: 'happy', speaking: false, gazeX: 0, heldProp: 'book' },
+  { frame: 180, action: 'reach', expression: 'focused', speaking: false, gazeX: 0, heldProp: 'book', propMotion: 'pickup' },
+  { frame: 210, action: 'present', expression: 'happy', speaking: false, gazeX: 0, heldProp: 'book', propMotion: 'hold' },
+  { frame: 240, action: 'reach', expression: 'focused', speaking: false, gazeX: 0, heldProp: 'book', propMotion: 'release' },
   { frame: 270, action: 'walk', expression: 'focused', speaking: false, gazeX: 0, heldProp: undefined },
 ];
 const luciaPerformance: PerformanceKeyframe[] = [
   { frame: 0, action: 'idle', expression: 'curious', speaking: false, gazeX: -12 },
   { frame: 90, action: 'talk', expression: 'happy', speaking: true, gazeX: 0, mouthCues: luciaCues },
-  { frame: 180, action: 'clap', expression: 'excited', speaking: false, gazeX: 0, heldProp: 'flower' },
+  { frame: 180, action: 'reach', expression: 'curious', speaking: false, gazeX: 0, heldProp: 'flower', propMotion: 'pickup' },
+  { frame: 210, action: 'present', expression: 'excited', speaking: false, gazeX: 0, heldProp: 'flower', propMotion: 'hold' },
+  { frame: 240, action: 'reach', expression: 'focused', speaking: false, gazeX: 0, heldProp: 'flower', propMotion: 'release' },
+  { frame: 255, action: 'clap', expression: 'excited', speaking: false, gazeX: 0, heldProp: undefined },
   { frame: 210, action: 'wave', expression: 'excited', speaking: false, gazeX: 0, heldProp: undefined },
   { frame: 270, action: 'walk', expression: 'focused', speaking: false, gazeX: 0 },
 ];
