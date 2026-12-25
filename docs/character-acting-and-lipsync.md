@@ -6,6 +6,7 @@ The reusable `Character` rig supports:
 - stable Alex/Lucia model identity and wardrobe palette;
 - idle, brushing, wave, talk, walk, run, think, celebrate, point, present, clap and reach actions;
 - simple articulated hand silhouettes with visible finger separation for pointing and expressive gestures;
+- alternating walk/run foot-lift phases with vertical ground-contact compensation to reduce foot penetration and floating;
 - happy, excited, curious, sad, surprised, focused and neutral expressions;
 - independent gaze direction and deterministic blink cycles;
 - closed, small, wide, round and teeth mouth shapes;
@@ -48,7 +49,7 @@ The CI workflow runs TypeScript validation and renders short previews of:
 
 ## Current quality boundary
 
-This is a reusable acting foundation, not a finished production animation system. Exact visual matching still requires approved character-sheet source assets and a review pass. Phoneme-accurate lip-sync still requires real audio-to-phoneme alignment data. The current hand pass adds stylized finger silhouettes and gesture blocking; anatomically detailed hand poses, prop interaction, contact-aware locomotion, and species-specific dinosaur rigs remain future production work.
+This is a reusable acting foundation, not a finished production animation system. Exact visual matching still requires approved character-sheet source assets and a review pass. Phoneme-accurate lip-sync still requires real audio-to-phoneme alignment data. The current hand pass adds stylized finger silhouettes and gesture blocking. Walk/run now use alternating swing-foot lifts and vertical ground-contact compensation; this is a procedural 2D approximation, not full inverse-kinematics or terrain-aware foot locking. Anatomically detailed hand poses, prop interaction, and species-specific dinosaur rigs remain future production work.
 
 ## Local phoneme alignment (free-first)
 
