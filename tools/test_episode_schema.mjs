@@ -38,7 +38,7 @@ const validEpisode = {
   ],
 };
 
-assert.deepEqual(validateEpisode(validEpisode), []);
+assert.deepEqual(JSON.parse(JSON.stringify(validateEpisode(validEpisode))), []);
 assert.equal(isValidEpisode(validEpisode), true);
 
 const invalid = structuredClone(validEpisode);
