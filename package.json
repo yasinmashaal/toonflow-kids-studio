@@ -18,7 +18,8 @@
     "render:ai-kids-pilot": "remotion render src/index.ts AIForKidsPilot out/ai-for-kids-pilot.mp4 --codec h264 --crf 18",
     "test:visemes": "node tools/test_visemes.mjs",
     "test:prop-handoff": "node tools/test_prop_handoff.mjs",
-    "test:episode-schema": "node tools/test_episode_schema.mjs"
+    "test:episode-schema": "node tools/test_episode_schema.mjs",
+    "render:ai-expedition": "remotion render src/index.ts AIExpeditionFilm out/ai-expedition-film.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
