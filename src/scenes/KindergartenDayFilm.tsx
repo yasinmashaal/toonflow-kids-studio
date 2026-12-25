@@ -114,8 +114,11 @@ export const KindergartenDayFilm: React.FC = () => {
  const shot=shots.find(s=>f>=s.start&&f<s.end)??shots[5];
  const local=f-shot.start;
  const progress=(f/2700)*100;
- const zoom=interpolate(local,[0,225,450],[1.04,1.1,1.02],{extrapolateRight:'clamp'});
- const pan=interpolate(local,[0,450],[0,local%2===0?-22:22],{extrapolateRight:'clamp'});
+ const shotIndex=shots.indexOf(shot);
+ // Smooth, deterministic camera drift: never alternate direction frame-by-frame.
+ const zoom=interpolate(local,[0,225,450],[1.015,1.035,1.015],{extrapolateRight:'clamp'});
+ const panDirection=shotIndex%2===0?-1:1;
+ const pan=interpolate(local,[0,450],[0,panDirection*8],{extrapolateRight:'clamp'});
  const place=shot.place;
  const kids=place==='garden'?
   <><Child id="ava" x={520} y={390} s={.92} frame={f} pose="cheer"/><Child id="milo" x={850} y={385} s={.94} frame={f} pose="clap"/><Child id="leo" x={1170} y={395} s={.9} frame={f} pose="cheer"/><Child id="mia" x={1450} y={390} s={.94} frame={f} pose="wave"/></>:
