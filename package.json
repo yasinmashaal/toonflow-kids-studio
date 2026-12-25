@@ -19,7 +19,7 @@
     "test:visemes": "node tools/test_visemes.mjs",
     "test:prop-handoff": "node tools/test_prop_handoff.mjs",
     "test:episode-schema": "node tools/test_episode_schema.mjs",
-    "render:ai-expedition": "remotion render src/index.ts AIExpeditionFilm out/ai-expedition-film.mp4 --codec h264 --crf 18"
+    "pre-render:ai-expedition": "python -m pip install edge-tts && python tools/generate_ai_expedition_voice.py",\n    "render:ai-expedition": "remotion render src/index.ts AIExpeditionFilm out/ai-expedition-film.mp4 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.300",
