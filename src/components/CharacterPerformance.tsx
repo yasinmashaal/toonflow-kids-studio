@@ -1,5 +1,7 @@
 import React from 'react';
 import { useCurrentFrame } from 'remotion';
+import { alignmentToMouthCues } from '../animation/visemes';
+import type { DialogueAlignment } from '../animation/visemes';
 import {
   Character,
   CharacterAction,
