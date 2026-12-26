@@ -61,7 +61,7 @@ export const KindergartenAILesson: React.FC = () => {
     if(speaking(name)) return 'talk';
     if(celebration) return 'celebrate';
     if(action==='welcome') return 'wave';
-    if(action==='mistake') return name==='Leo'?'surprised':'think';
+    if(action==='mistake') return 'think';
     if(working) return name==='Lucia'?'reach':name==='Alex'?'point':'think';
     if(action==='safety') return 'think';
     return 'idle';
