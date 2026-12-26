@@ -92,6 +92,11 @@ export const KindergartenAILesson: React.FC = () => {
         </> : null}
         {action==='questions' ? <g><rect x="650" y="290" width="530" height="170" rx="18" fill="#fff"/><text x="915" y="350" textAnchor="middle" fill="#345875" fontSize="26" fontWeight="800">WHY IS A RAINBOW COLORFUL?</text><path d="M790 410 Q915 300 1040 410" fill="none" stroke="#ef9a8d" strokeWidth="12"/><path d="M810 410 Q915 325 1020 410" fill="none" stroke="#e9c85d" strokeWidth="12"/></g>:null}
         {action==='safety' ? <g><circle cx="915" cy="365" r="82" fill="#fff"/><path d="M915 295 L970 320 V370 Q970 430 915 458 Q860 430 860 370 V320Z" fill="#74b9a2"/><path d="M885 370 L908 393 L949 345" stroke="#fff" strokeWidth="12" fill="none" strokeLinecap="round"/></g>:null}
+        <Character kind="girl" variant="raha" name="Teacher Emma" x={1555} y={110} scale={0.43} action={speaking('emma')?'talk':teaching?'present':celebration?'celebrate':'point'} expression="happy" speaking={speaking('emma')} facing={-1}/>
+        {students.map((s,i)=><Character key={s.name} kind={s.kind} variant={s.variant} name="" x={s.x} y={365} scale={0.34} action={studentAction(s.name)} expression={speaking(s.speaking)?'focused':action==='mistake'&&s.name==='Leo'?'surprised':'happy'} speaking={speaking(s.speaking)} gazeX={teaching?25:0}/>)}
+        <rect x="80" y="830" width="1760" height="24" rx="12" fill="#b98254"/>
+        {students.map((s,i)=><g key={s.name}><Computer x={s.x} y={760} active={working} index={i}/><text x={s.x} y="920" textAnchor="middle" fill="#294b68" fontSize="28" fontWeight="900">{s.name}</text></g>)}
+      </svg>
         <div style={{position:'absolute',left:90,right:90,bottom:28,minHeight:88,padding:'15px 28px',borderRadius:24,background:'rgba(255,255,255,.97)',border:'3px solid rgba(115,157,190,.25)',boxShadow:'0 10px 28px rgba(44,78,110,.12)',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#294b68',fontSize:25,fontWeight:800,lineHeight:1.45}}>
         {current.line}
       </div>
