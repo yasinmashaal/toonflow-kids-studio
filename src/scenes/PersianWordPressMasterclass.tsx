@@ -62,10 +62,10 @@ export const PersianWordPressMasterclass:React.FC=()=>{
     {idx>=2?<g><rect x="-340" y="85" width="680" height="125" rx="12" fill="#e8f2f8"/><rect x="-320" y="105" width="120" height="85" rx="8" fill="#d0e3ef"/><rect x="-180" y="105" width="480" height="14" rx="7" fill="#6a9ab8"/><rect x="-180" y="132" width="390" height="10" rx="5" fill="#b3cad9"/><rect x="-180" y="153" width="440" height="10" rx="5" fill="#b3cad9"/><rect x="-180" y="174" width="220" height="12" rx="6" fill="#54b58f"/></g>:null}
    </g>
    <text x="1550" y="585" textAnchor="middle" fill="#294b68" fontSize="23" fontWeight="900">استاد یاسین</text>
-   <Character kind="boy" variant="vega" name="یاسین" x={1550} y={-115} scale={0.43} action={activeSpeaker==='yasin'?'present':'point'} expression="happy" speaking={activeSpeaker==='یاسین'}/>
-   <Character kind="boy" variant="arad" name="امیر" x={360} y={285} scale={0.31} action={activeSpeaker==='amir'?'talk':'think'} expression="focused" speaking={activeSpeaker==='امیر'}/>
-   <Character kind="girl" variant="nika" name="سارا" x={820} y={285} scale={0.31} action={activeSpeaker==='sara'?'talk':'think'} expression="curious" speaking={activeSpeaker==='سارا'}/>
-   <Character kind="boy" variant="raha" name="آرمان" x={1280} y={285} scale={0.31} action={activeSpeaker==='arman'?'talk':'think'} expression="focused" speaking={activeSpeaker==='آرمان'}/>
+   <Character kind="boy" variant="vega" name="یاسین" x={1550} y={-115} scale={0.43} action={activeSpeaker==='یاسین'?'present':'point'} expression="happy" speaking={activeSpeaker==='یاسین'}/>
+   <Character kind="boy" variant="arad" name="امیر" x={360} y={285} scale={0.31} action={activeSpeaker==='امیر'?'talk':'think'} expression="focused" speaking={activeSpeaker==='امیر'}/>
+   <Character kind="girl" variant="nika" name="سارا" x={820} y={285} scale={0.31} action={activeSpeaker==='سارا'?'talk':'think'} expression="curious" speaking={activeSpeaker==='سارا'}/>
+   <Character kind="boy" variant="raha" name="آرمان" x={1280} y={285} scale={0.31} action={activeSpeaker==='آرمان'?'talk':'think'} expression="focused" speaking={activeSpeaker==='آرمان'}/>
    <g transform="translate(0 655)">
     <path d="M120 85 H1800 L1740 255 H180Z" fill="#bd8958" stroke="#936a48" strokeWidth="9"/>
     <Monitor x={360} label="امیر • یادداشت و تمرین" active={working}/>
