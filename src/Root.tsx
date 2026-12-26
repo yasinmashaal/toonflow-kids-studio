@@ -20,6 +20,7 @@ import { AIForKidsPilot } from './scenes/AIForKidsPilot';
 import { AIExpeditionFilm } from './scenes/AIExpeditionFilm';
 import { KindergartenDayFilm } from './scenes/KindergartenDayFilm';
 import { KindergartenAILesson } from './scenes/KindergartenAILesson';
+import { PersianWordPressMasterclass } from './scenes/PersianWordPressMasterclass';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -43,5 +44,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AIExpeditionFilm" component={AIExpeditionFilm} durationInFrames={3600} fps={30} width={1920} height={1080} />
     <Composition id="KindergartenDayFilm" component={KindergartenDayFilm} durationInFrames={2700} fps={30} width={1920} height={1080} />
     <Composition id="KindergartenAILesson" component={KindergartenAILesson} durationInFrames={5400} fps={30} width={1920} height={1080} />
+    <Composition id="PersianWordPressMasterclass" component={PersianWordPressMasterclass} durationInFrames={18000} fps={30} width={1920} height={1080} />
   </>
 );
