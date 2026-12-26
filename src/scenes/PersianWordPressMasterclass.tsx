@@ -17,7 +17,7 @@ const segments=[
  {title:'انتشار و چک‌لیست نهایی',board:'آزمایش، انتشار و نگهداری سایت',topic:'LAUNCH'}
 ];
 const screenLabels=['وردپرس','پیشخوان','Elementor','صفحه اصلی','تماس با ما','محصولات','نمای موبایل','SEO','امنیت','انتشار'];
-const Captions:React.FC=()=>{
+const Captions:React.FC<{onSpeaker:(speaker:string)=>void}> = ({onSpeaker})=>{
  const [handle]=useState(()=>delayRender('Loading Persian subtitles'));
  const [cues,setCues]=useState<Cue[]>([]);
  useEffect(()=>{fetch(staticFile('wordpress-masterclass-captions.json')).then(r=>r.json()).then((d:Cue[])=>{setCues(d);continueRender(handle);}).catch(()=>continueRender(handle));},[handle]);
@@ -40,7 +40,7 @@ const Monitor:React.FC<{x:number;label:string;active:boolean}> = ({x,label,activ
 </g>;
 export const PersianWordPressMasterclass:React.FC=()=>{
  const f=useCurrentFrame(),sec=f/FPS,idx=Math.min(9,Math.floor(sec/60)),local=sec-idx*60,s=segments[idx];
- const working=idx>=2,activeSpeaker=idx%3===0?'yasin':idx%3===1?'sara':'amir';
+ const working=idx>=2;\n const [activeSpeaker,setActiveSpeaker]=useState('یاسین');
  return <AbsoluteFill style={{background:'#f4f0e8',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('wordpress-masterclass-fa.mp3')} volume={1}/>
   <svg width="100%" height="100%" viewBox="0 0 1920 1080">
@@ -62,10 +62,10 @@ export const PersianWordPressMasterclass:React.FC=()=>{
     {idx>=2?<g><rect x="-340" y="85" width="680" height="125" rx="12" fill="#e8f2f8"/><rect x="-320" y="105" width="120" height="85" rx="8" fill="#d0e3ef"/><rect x="-180" y="105" width="480" height="14" rx="7" fill="#6a9ab8"/><rect x="-180" y="132" width="390" height="10" rx="5" fill="#b3cad9"/><rect x="-180" y="153" width="440" height="10" rx="5" fill="#b3cad9"/><rect x="-180" y="174" width="220" height="12" rx="6" fill="#54b58f"/></g>:null}
    </g>
    <text x="1550" y="585" textAnchor="middle" fill="#294b68" fontSize="23" fontWeight="900">استاد یاسین</text>
-   <Character kind="boy" variant="vega" name="یاسین" x={1550} y={-115} scale={0.43} action={activeSpeaker==='yasin'?'present':'point'} expression="happy" speaking={activeSpeaker==='yasin'}/>
-   <Character kind="boy" variant="arad" name="امیر" x={360} y={285} scale={0.31} action={activeSpeaker==='amir'?'talk':'think'} expression="focused" speaking={activeSpeaker==='amir'}/>
-   <Character kind="girl" variant="nika" name="سارا" x={820} y={285} scale={0.31} action={activeSpeaker==='sara'?'talk':'think'} expression="curious" speaking={activeSpeaker==='sara'}/>
-   <Character kind="boy" variant="raha" name="آرمان" x={1280} y={285} scale={0.31} action={activeSpeaker==='arman'?'talk':'think'} expression="focused" speaking={activeSpeaker==='arman'}/>
+   <Character kind="boy" variant="vega" name="یاسین" x={1550} y={-115} scale={0.43} action={activeSpeaker==='yasin'?'present':'point'} expression="happy" speaking={activeSpeaker==='یاسین'}/>
+   <Character kind="boy" variant="arad" name="امیر" x={360} y={285} scale={0.31} action={activeSpeaker==='amir'?'talk':'think'} expression="focused" speaking={activeSpeaker==='امیر'}/>
+   <Character kind="girl" variant="nika" name="سارا" x={820} y={285} scale={0.31} action={activeSpeaker==='sara'?'talk':'think'} expression="curious" speaking={activeSpeaker==='سارا'}/>
+   <Character kind="boy" variant="raha" name="آرمان" x={1280} y={285} scale={0.31} action={activeSpeaker==='arman'?'talk':'think'} expression="focused" speaking={activeSpeaker==='آرمان'}/>
    <g transform="translate(0 655)">
     <path d="M120 85 H1800 L1740 255 H180Z" fill="#bd8958" stroke="#936a48" strokeWidth="9"/>
     <Monitor x={360} label="امیر • یادداشت و تمرین" active={working}/>
@@ -76,7 +76,7 @@ export const PersianWordPressMasterclass:React.FC=()=>{
    <text x="235" y="60" textAnchor="middle" fill="#315a75" fontSize="22" fontWeight="900">TOONFLOW • WORDPRESS CLASS</text>
    <text x="1780" y="60" textAnchor="end" fill="#315a75" fontSize="23" fontWeight="800">قسمت آموزشی ویژه</text>
   </svg>
-  <Captions/>
+  <Captions onSpeaker={setActiveSpeaker}/>
   <div style={{position:'absolute',top:14,left:440,right:440,height:5,background:'rgba(35,68,92,.14)',borderRadius:8}}>
    <div style={{height:5,width:`${(sec/600)*100}%`,background:'#55ad91',borderRadius:8}}/>
   </div>
