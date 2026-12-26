@@ -5,45 +5,42 @@ import { Character } from '../components/Character';
 const FPS = 30;
 const SCENE_FRAMES = 540;
 const scenes = [
-  { title: 'A Very Special Day', speaker: 'narrator', line: 'Welcome to Sunny Steps Kindergarten! Today, Alex, Lucia, and their friends are going to meet a new classroom helper and discover something called artificial intelligence.', action: 'welcome' },
-  { title: 'Meet Dot the Learning Helper', speaker: 'emma', line: 'Good morning, everyone! This is Dot. Dot is an AI helper. AI means artificial intelligence. It is a kind of computer technology that can find patterns and help with tasks.', action: 'meet' },
-  { title: 'AI Is Not a Person', speaker: 'alex,emma', line: 'Alex: Does Dot think and feel just like me? Teacher Emma: Not like a person. AI does not have feelings. It follows patterns in information and makes predictions or answers.', action: 'question' },
-  { title: 'The Picture Sorting Game', speaker: 'lucia', line: 'Look! We show Dot many pictures of apples and bananas. Dot notices colors, shapes, and other clues. Then it tries to sort a new picture. Let us test it!', action: 'sorting' },
-  { title: 'Patterns Help AI Learn', speaker: 'dot', line: 'I found a pattern! These pictures have round shapes and stems. They may be apples. But I can still make a mistake, so please check my answer.', action: 'patterns' },
-  { title: 'Oops! Let Us Check', speaker: 'leo,alex,emma', line: 'Leo: That red ball looks like an apple from far away! Alex: Dot made a mistake. Teacher Emma: Great noticing! AI can be wrong. People need to check important answers.', action: 'mistake' },
-  { title: 'Ask Clear Questions', speaker: 'emma', line: 'AI can help us explain a rainbow, practise words, or think of a story. Clear questions help. We should use kind words and ask a grown-up when we are unsure.', action: 'questions' },
-  { title: 'Keep Private Things Private', speaker: 'lucia', line: 'We never share our home address, phone number, passwords, or private photos with an AI tool. We ask a trusted grown-up before using a new app or website.', action: 'safety' },
-  { title: 'People Make the Choices', speaker: 'alex', line: 'So AI is a tool, not a boss! We can learn with it, but we use our own brains, check its answers, and make safe choices with grown-ups.', action: 'recap' },
-  { title: 'Our Little AI Promise', speaker: 'all', line: 'Ask good questions. Be kind. Keep private information safe. Check the answer. And remember: people are responsible for how AI is used. Great learning, everyone!', action: 'celebrate' },
+  { title: 'WELCOME TO OUR AI CLASS', board: 'TODAY: DISCOVER ARTIFICIAL INTELLIGENCE', speaker: 'emma', line: 'Good morning, class! Today we are learning about artificial intelligence. You will try it on your own classroom computers.', action: 'welcome' },
+  { title: 'WHAT IS ARTIFICIAL INTELLIGENCE?', board: 'AI FINDS PATTERNS IN INFORMATION', speaker: 'emma', line: 'AI is computer technology that can find patterns and help with tasks. It is a tool made by people, not a person itself.', action: 'explain' },
+  { title: 'LET’S TRY THE PICTURE GAME', board: 'LOOK • COMPARE • FIND A PATTERN', speaker: 'lucia', line: 'I am looking at the pictures on my screen. These round red fruits look like apples. I will show the computer some examples.', action: 'practice' },
+  { title: 'CAN THE COMPUTER GUESS?', board: 'AI MAKES A PREDICTION — PEOPLE CHECK IT', speaker: 'alex', line: 'I added a new picture! The computer thinks it is an apple. Let us check carefully before we trust the answer.', action: 'guess' },
+  { title: 'SOMETIMES AI MAKES MISTAKES', board: 'A RED BALL IS NOT AN APPLE!', speaker: 'leo', line: 'Oh! It guessed that the red ball was an apple. They look a little alike, but they are not the same. AI can make mistakes.', action: 'mistake' },
+  { title: 'ASK A CLEAR QUESTION', board: 'CLEAR QUESTIONS HELP US LEARN', speaker: 'emma', line: 'Excellent work. Now type a clear question. AI can help explain things, but we should always think and check the answer.', action: 'questions' },
+  { title: 'KEEP PERSONAL INFORMATION SAFE', board: 'NEVER SHARE PASSWORDS OR PRIVATE DETAILS', speaker: 'mia', line: 'I remember our safety rule. We never type our passwords, home address, phone number, or private photos into an AI tool.', action: 'safety' },
+  { title: 'PEOPLE ARE IN CHARGE', board: 'AI IS A TOOL — PEOPLE MAKE THE CHOICES', speaker: 'noah', line: 'I used the computer to practise, but I made the final choice. We can learn with AI and still use our own brains.', action: 'recap' },
+  { title: 'OUR CLASS DID IT!', board: 'ASK • PRACTISE • CHECK • STAY SAFE', speaker: 'emma', line: 'Wonderful teamwork! You asked questions, tried the activity, checked the answers, and kept your information safe. That is smart AI learning!', action: 'celebrate' },
+  { title: 'SEE YOU NEXT TIME!', board: 'GREAT LEARNING, EVERYONE!', speaker: 'all', line: 'We can learn with technology, ask good questions, check what it says, and make safe choices. Goodbye, everyone!', action: 'goodbye' },
 ] as const;
 
-const Card: React.FC<{x:number;y:number;label:string;symbol:string;color:string;delay:number}> = ({x,y,label,symbol,color,delay}) => {
-  const f=useCurrentFrame();
-  const opacity=interpolate(f,[delay,delay+18],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const lift=interpolate(f,[delay,delay+24],[32,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  return <g transform={`translate(${x} ${y+lift})`} opacity={opacity}>
-    <rect x="-105" y="-75" width="210" height="150" rx="24" fill="#fff" stroke={color} strokeWidth="7"/>
-    <text x="0" y="-5" textAnchor="middle" fontSize="58">{symbol}</text>
-    <text x="0" y="48" textAnchor="middle" fontSize="24" fontWeight="800" fill="#31516c">{label}</text>
-  </g>;
-};
+const students = [
+  { kind: 'boy' as const, variant: 'arad' as const, name: 'Alex', x: 190, speaking: 'alex' },
+  { kind: 'girl' as const, variant: 'nika' as const, name: 'Lucia', x: 565, speaking: 'lucia' },
+  { kind: 'boy' as const, variant: 'vega' as const, name: 'Leo', x: 940, speaking: 'leo' },
+  { kind: 'girl' as const, variant: 'raha' as const, name: 'Mia', x: 1315, speaking: 'mia' },
+  { kind: 'boy' as const, variant: 'arad' as const, name: 'Noah', x: 1690, speaking: 'noah' },
+];
 
-const Dot: React.FC<{x:number;y:number;active:boolean}> = ({x,y,active}) => {
+const Computer: React.FC<{x:number; y:number; active:boolean; index:number}> = ({x,y,active,index}) => {
   const f=useCurrentFrame();
-  const bob=Math.sin(f/12)*5;
-  const blink=f%167>160?0.12:1;
-  const wave=active?Math.sin(f/5)*24:Math.sin(f/19)*5;
-  return <g transform={`translate(${x} ${y+bob})`}>
-    <ellipse cx="0" cy="300" rx="98" ry="15" fill="#42627a" opacity=".2"/>
-    <path d={`M-58 110 L-92 ${175+wave} L-70 ${205+wave} M58 110 L92 ${175-wave} L70 ${205-wave}`} fill="none" stroke="#7198b7" strokeWidth="25" strokeLinecap="round"/>
-    <rect x="-76" y="55" width="152" height="175" rx="44" fill="#dff3ff" stroke="#5d88aa" strokeWidth="8"/>
-    <rect x="-57" y="79" width="114" height="80" rx="27" fill="#213e5c"/>
-    <g transform={`scale(1 ${blink})`}><ellipse cx="-25" cy="117" rx="10" ry="15" fill="#76f1d6"/><ellipse cx="25" cy="117" rx="10" ry="15" fill="#76f1d6"/></g>
-    <path d={active?"M-20 142 Q0 165 20 142":"M-18 145 Q0 154 18 145"} fill="none" stroke="#76f1d6" strokeWidth="6" strokeLinecap="round"/>
-    <rect x="-39" y="178" width="78" height="27" rx="13" fill="#9fc5df"/>
-    <path d="M-32 230 L-42 275 M32 230 L42 275" stroke="#5d88aa" strokeWidth="17" strokeLinecap="round"/>
-    <path d="M-55 278 H-18 M18 278 H55" stroke="#5d88aa" strokeWidth="17" strokeLinecap="round"/>
-    <path d="M0 55 V25" stroke="#5d88aa" strokeWidth="7"/><circle cy="17" r="12" fill="#f3c866"/>
+  const pulse=active ? 0.72+0.18*Math.sin(f/7+index) : 0.88;
+  return <g transform={`translate(${x} ${y})`}>
+    <rect x="-112" y="-92" width="224" height="154" rx="15" fill="#263e59" stroke="#d7e8f4" strokeWidth="8"/>
+    <rect x="-97" y="-77" width="194" height="122" rx="7" fill="#d9f2ff"/>
+    <rect x="-82" y="-62" width="164" height="91" rx="6" fill="#fff" />
+    <rect x="-72" y="-50" width="48" height="42" rx="6" fill="#f3c5a5"/>
+    <circle cx="-48" cy="-34" r="13" fill="#df665c"/>
+    <rect x="-12" y="-49" width="80" height="9" rx="4" fill="#8cb7d2"/>
+    <rect x="-12" y="-31" width="66" height="7" rx="4" fill="#b7cddd"/>
+    <rect x="-12" y="-15" width="73" height="7" rx="4" fill="#b7cddd"/>
+    <rect x="-65" y="6" width="135" height="15" rx="7" fill={active?'#70c8a4':'#8cb7d2'} opacity={pulse}/>
+    <path d="M0 62 V88 M-42 91 H42" stroke="#526f87" strokeWidth="12" strokeLinecap="round"/>
+    <path d="M-145 105 H145 L125 124 H-125Z" fill="#c58f5e" stroke="#9e704c" strokeWidth="5"/>
+    <rect x="-38" y="98" width="76" height="7" rx="3" fill="#f2d5a5"/>
   </g>;
 };
 
@@ -52,80 +49,62 @@ export const KindergartenAILesson: React.FC = () => {
   const sceneIndex=Math.min(scenes.length-1,Math.floor(f/SCENE_FRAMES));
   const local=f-sceneIndex*SCENE_FRAMES;
   const current=scenes[sceneIndex];
-  const fade=interpolate(local,[0,18,SCENE_FRAMES-18,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const speaking=(name:string)=>current.speaker==='all' || current.speaker.split(',').includes(name);
+  const fade=interpolate(local,[0,16,SCENE_FRAMES-16,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  const speaking=(name:string)=>current.speaker==='all' || current.speaker===name;
   const action=current.action;
-  const beat = local % 180;
-  const cameraScale = 1 + 0.018 * Math.sin((local / SCENE_FRAMES) * Math.PI);
-  const bg=action==='safety'?'#edf5ff':action==='celebrate'?'#fff5dc':'#f2f8ff';
+  const teaching=action==='welcome'||action==='explain'||action==='questions'||action==='safety'||action==='recap';
+  const working=action==='practice'||action==='guess'||action==='mistake';
+  const celebration=action==='celebrate'||action==='goodbye';
+  const cameraScale=1+0.006*Math.sin(local/95);
+  const bg=action==='safety'?'#edf5ff':'#fff8ed';
+  const studentAction=(name:string)=>{
+    if(speaking(name)) return 'talk';
+    if(celebration) return 'celebrate';
+    if(action==='welcome') return 'wave';
+    if(action==='mistake') return name==='Leo'?'surprised':'think';
+    if(working) return name==='Lucia'?'reach':name==='Alex'?'point':'think';
+    if(action==='safety') return 'think';
+    return 'idle';
+  };
   return <AbsoluteFill style={{backgroundColor:bg,fontFamily:'Arial, Helvetica, sans-serif',overflow:'hidden'}}>
     <Audio src={staticFile('kindergarten-ai-lesson.mp3')} volume={1}/>
-    <AbsoluteFill style={{opacity:fade, transform:`scale(${cameraScale})`, transformOrigin:'50% 50%'}}>
+    <AbsoluteFill style={{opacity:fade,transform:`scale(${cameraScale})`,transformOrigin:'50% 50%'}}>
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
         <defs>
-          <linearGradient id="classWall" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffaf0"/><stop offset="1" stopColor="#e9f4ff"/></linearGradient>
+          <linearGradient id="classWall" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffdf7"/><stop offset="1" stopColor="#e9f4ff"/></linearGradient>
           <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#315d79"/><stop offset="1" stopColor="#203f5b"/></linearGradient>
         </defs>
         <rect width="1920" height="1080" fill="url(#classWall)"/>
-        <rect x="0" y="760" width="1920" height="320" fill="#d7ebd8"/>
-        <path d="M0 805 Q480 760 960 805 T1920 805" fill="none" stroke="#b8d9bf" strokeWidth="8"/>
-        <rect x="90" y="115" width="300" height="225" rx="18" fill="#b9e2f5" stroke="#fff" strokeWidth="16"/>
-        <path d="M240 115 V340 M90 227 H390" stroke="#fff" strokeWidth="13"/>
-        <circle cx="145" cy="175" r="30" fill="#fff1b7"/><path d="M95 305 Q145 255 195 305" fill="#8ec6a0"/>
-        <rect x="500" y="100" width="920" height="520" rx="34" fill="url(#board)" stroke="#d6b77a" strokeWidth="18"/>
-        <text x="960" y="175" textAnchor="middle" fill="#fff" fontSize="43" fontWeight="900">{current.title}</text>
-        {action==='sorting' || action==='patterns' ? <>
-          <Card x={760} y={370} label="APPLE" symbol="🍎" color="#f0a3a0" delay={sceneIndex*SCENE_FRAMES+12}/>
-          <Card x={960} y={370} label="BANANA" symbol="🍌" color="#efcf72" delay={sceneIndex*SCENE_FRAMES+24}/>
-          <Card x={1160} y={370} label="APPLE?" symbol="🍎" color="#f0a3a0" delay={sceneIndex*SCENE_FRAMES+36}/>
-          <text x="960" y="545" textAnchor="middle" fontSize="28" fill="#dff8ff" fontWeight="800">EXAMPLES  →  PATTERNS  →  A GUESS</text>
+        <rect x="0" y="875" width="1920" height="205" fill="#d6e9d8"/>
+        <rect x="72" y="110" width="260" height="210" rx="18" fill="#b9e2f5" stroke="#fff" strokeWidth="14"/>
+        <path d="M202 110 V320 M72 215 H332" stroke="#fff" strokeWidth="11"/>
+        <circle cx="130" cy="170" r="25" fill="#fff1b7"/>
+        <rect x="390" y="75" width="1050" height="470" rx="28" fill="url(#board)" stroke="#d6b77a" strokeWidth="17"/>
+        <text x="915" y="155" textAnchor="middle" fill="#fff" fontSize="38" fontWeight="900">{current.title}</text>
+        <text x="915" y="220" textAnchor="middle" fill="#d9f2ff" fontSize="25" fontWeight="700">{current.board}</text>
+        {action==='practice'||action==='guess'||action==='mistake' ? <>
+          <rect x="600" y="270" width="630" height="205" rx="18" fill="#f8fcff" stroke="#a8d7f0" strokeWidth="6"/>
+          <text x="915" y="315" textAnchor="middle" fill="#345875" fontSize="24" fontWeight="900">CLASSROOM COMPUTER ACTIVITY</text>
+          <g transform="translate(735 385)"><circle r="42" fill="#df665c"/><path d="M-7 -40 Q0 -64 15 -52" stroke="#4b9b66" strokeWidth="10" fill="none"/></g>
+          <g transform="translate(915 385)"><path d="M-28 -44 Q0 -62 28 -44 L45 40 Q0 54 -45 40Z" fill="#f0c84f"/></g>
+          <g transform="translate(1095 385)"><circle r="42" fill={action==='mistake'?'#e35e55':'#a7d6ef'}/><path d="M-26 -10 Q0 -32 26 -10" stroke="#fff" strokeWidth="8" fill="none"/></g>
+          <text x="915" y="455" textAnchor="middle" fill="#345875" fontSize="21" fontWeight="800">{action==='mistake'?'CHECK THE GUESS!':'LOOK AT THE EXAMPLES'}</text>
         </> : null}
-        {action==='mistake' ? <>
-          <Card x={760} y={390} label="RED BALL" symbol="🔴" color="#f0a3a0" delay={sceneIndex*SCENE_FRAMES+10}/>
-          <Card x={1160} y={390} label="APPLE" symbol="🍎" color="#f0a3a0" delay={sceneIndex*SCENE_FRAMES+22}/>
-          <path d="M870 390 H1050" stroke="#ffdb8a" strokeWidth="8" strokeDasharray="12 12"/>
-          <text x="960" y="560" textAnchor="middle" fontSize="29" fill="#fff1c9" fontWeight="900">LOOKS SIMILAR — BUT IS NOT THE SAME!</text>
-        </> : null}
-        {action==='questions' ? <>
-          <Card x={760} y={390} label="RAINBOW" symbol="🌈" color="#a8d7f0" delay={sceneIndex*SCENE_FRAMES+10}/>
-          <rect x="990" y="320" width="330" height="140" rx="24" fill="#fff" stroke="#a8d7f0" strokeWidth="5"/>
-          <text x="1155" y="378" textAnchor="middle" fontSize="23" fontWeight="800" fill="#345875">WHY IS A RAINBOW</text><text x="1155" y="418" textAnchor="middle" fontSize="23" fontWeight="800" fill="#345875">COLORFUL?</text>
-        </> : null}
-        {action==='safety' ? <>
-          <circle cx="960" cy="385" r="125" fill="#fff" stroke="#e9b65b" strokeWidth="10"/>
-          <path d="M960 285 L1040 320 V390 Q1040 470 960 510 Q880 470 880 390 V320Z" fill="#74b9a2"/>
-          <path d="M920 390 L950 420 L1005 355" stroke="#fff" strokeWidth="17" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-          <text x="960" y="565" textAnchor="middle" fontSize="31" fontWeight="900" fill="#315b77">KEEP PRIVATE INFORMATION PRIVATE</text>
-        </> : null}
-        {action==='recap' || action==='celebrate' ? <>
-          <Card x={720} y={390} label="ASK" symbol="❓" color="#9dc8e6" delay={sceneIndex*SCENE_FRAMES+5}/>
-          <Card x={960} y={390} label="CHECK" symbol="✓" color="#9fd4b0" delay={sceneIndex*SCENE_FRAMES+18}/>
-          <Card x={1200} y={390} label="STAY SAFE" symbol="🛡️" color="#edc77a" delay={sceneIndex*SCENE_FRAMES+31}/>
-        </> : null}
-        {action==='welcome' || action==='meet' || action==='question' ? <>
-          <text x="960" y="360" textAnchor="middle" fontSize="50" fontWeight="900" fill="#315b77">TODAY WE ARE LEARNING ABOUT AI!</text>
-          <path d="M760 420 Q960 520 1160 420" stroke="#f0c66c" strokeWidth="12" fill="none" strokeLinecap="round"/>
-          <text x="960" y="555" textAnchor="middle" fontSize="28" fill="#52738b">ARTIFICIAL INTELLIGENCE</text>
-        </> : null}
-        <g transform="translate(0 0)">
-          <path d="M0 710 Q480 685 960 710 T1920 710" fill="none" stroke="#b7d9c0" strokeWidth="8"/>
-          <rect x="510" y="700" width="900" height="32" rx="16" fill="#c69a68"/>
-          <path d="M560 732 V785 M1360 732 V785" stroke="#a87c50" strokeWidth="18"/>
-        </g>
+        {action==='questions' ? <g><rect x="650" y="290" width="530" height="170" rx="18" fill="#fff"/><text x="915" y="350" textAnchor="middle" fill="#345875" fontSize="26" fontWeight="800">WHY IS A RAINBOW COLORFUL?</text><path d="M790 410 Q915 300 1040 410" fill="none" stroke="#ef9a8d" strokeWidth="12"/><path d="M810 410 Q915 325 1020 410" fill="none" stroke="#e9c85d" strokeWidth="12"/></g>:null}
+        {action==='safety' ? <g><circle cx="915" cy="365" r="82" fill="#fff"/><path d="M915 295 L970 320 V370 Q970 430 915 458 Q860 430 860 370 V320Z" fill="#74b9a2"/><path d="M885 370 L908 393 L949 345" stroke="#fff" strokeWidth="12" fill="none" strokeLinecap="round"/></g>:null}
+        <rect x="80" y="830" width="1760" height="24" rx="12" fill="#b98254"/>
+        {students.map((s,i)=><g key={s.name}><Computer x={s.x} y={760} active={working} index={i}/></g>)}
       </svg>
-      <div style={{position:'absolute',top:36,left:52,right:52,display:'flex',justifyContent:'space-between',alignItems:'center',color:'#385a75',fontSize:22,fontWeight:900}}>
-        <span style={{padding:'12px 22px',borderRadius:18,background:'#fff',boxShadow:'0 5px 18px rgba(40,70,100,.1)'}}>TOONFLOW KIDS</span>
-        <span style={{padding:'12px 22px',borderRadius:18,background:'#fff',boxShadow:'0 5px 18px rgba(40,70,100,.1)'}}>AI KINDERGARTEN · EPISODE 01</span>
+      <div style={{position:'absolute',top:24,left:48,right:48,display:'flex',justifyContent:'space-between',alignItems:'center',color:'#385a75',fontSize:20,fontWeight:900}}>
+        <span style={{padding:'10px 20px',borderRadius:16,background:'#fff',boxShadow:'0 5px 18px rgba(40,70,100,.1)'}}>TOONFLOW KIDS</span>
+        <span style={{padding:'10px 20px',borderRadius:16,background:'#fff',boxShadow:'0 5px 18px rgba(40,70,100,.1)'}}>AI CLASSROOM · EPISODE 01</span>
       </div>
-      <Character kind="boy" name="Alex" x={330} y={250} scale={0.57} action={speaking('alex')?'talk':action==='welcome'?'wave':action==='celebrate'?'celebrate':action==='question'?'think':action==='sorting'?'point':action==='mistake'?'think':action==='recap'?'clap':'idle'} expression={action==='mistake'?'surprised':speaking('alex')?'curious':'happy'} speaking={speaking('alex')} gazeX={action==='meet'?15:action==='sorting'?35:0} heldProp={action==='questions'?'book':undefined}/>
-      <Character kind="girl" name="Lucia" x={1570} y={250} scale={0.57} action={speaking('lucia')?'talk':action==='celebrate'?'celebrate':action==='sorting'?'reach':action==='safety'?'point':action==='welcome'?'wave':action==='recap'?'clap':'present'} expression={speaking('lucia')?'focused':'happy'} speaking={speaking('lucia')} gazeX={action==='meet'?-15:action==='sorting'?-25:0} heldProp={action==='safety'?'tablet':action==='questions'?'book':undefined}/>
-      <Character kind="boy" name="Leo" x={640} y={350} scale={0.43} action={speaking('leo')?'talk':action==='mistake'?'point':action==='celebrate'?'celebrate':action==='sorting'?'think':'clap'} expression={speaking('leo')?'surprised':action==='mistake'?'curious':'happy'} speaking={speaking('leo')}/>
-      <Character kind="girl" name="Teacher Emma" x={1280} y={330} scale={0.48} action={speaking('emma')?'talk':action==='welcome'?'wave':action==='meet'?'present':action==='safety'?'point':action==='celebrate'?'celebrate':'present'} expression={speaking('emma')?'happy':'focused'} speaking={speaking('emma')} heldProp={action==='meet'?'flower':undefined}/>
-      <Dot x={960} y={490} active={speaking('dot') || (action==='celebrate' && beat<90)}/>
-      <div style={{position:'absolute',left:76,right:76,bottom:48,minHeight:116,padding:'20px 34px',borderRadius:28,background:'rgba(255,255,255,.97)',border:'3px solid rgba(115,157,190,.25)',boxShadow:'0 14px 36px rgba(44,78,110,.14)',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#294b68',fontSize:29,fontWeight:800,lineHeight:1.55,transform:`translateY(${interpolate(local,[0,16],[22,0],{extrapolateRight:'clamp'})}px)`}}>
+      <Character kind="girl" variant="raha" name="Teacher Emma" x={1555} y={110} scale={0.43} action={speaking('emma')?'talk':teaching?'present':celebration?'celebrate':'point'} expression="happy" speaking={speaking('emma')} facing={-1}/>
+      {students.map((s,i)=><Character key={s.name} kind={s.kind} variant={s.variant} name={s.name} x={s.x} y={445} scale={0.34} action={studentAction(s.name)} expression={speaking(s.speaking)?'focused':action==='mistake'&&s.name==='Leo'?'surprised':'happy'} speaking={speaking(s.speaking)} gazeX={teaching?25:0}/>)}
+      <div style={{position:'absolute',left:90,right:90,bottom:28,minHeight:88,padding:'15px 28px',borderRadius:24,background:'rgba(255,255,255,.97)',border:'3px solid rgba(115,157,190,.25)',boxShadow:'0 10px 28px rgba(44,78,110,.12)',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#294b68',fontSize:25,fontWeight:800,lineHeight:1.45}}>
         {current.line}
       </div>
-      <div style={{position:'absolute',left:76,right:76,bottom:22,height:7,borderRadius:99,background:'rgba(65,105,145,.16)',overflow:'hidden'}}>
+      <div style={{position:'absolute',left:90,right:90,bottom:12,height:5,borderRadius:99,background:'rgba(65,105,145,.16)',overflow:'hidden'}}>
         <div style={{height:'100%',width:`${(f/5400)*100}%`,background:'#5aa8dc',borderRadius:99}}/>
       </div>
     </AbsoluteFill>
