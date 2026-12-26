@@ -23,6 +23,7 @@ const Captions:React.FC<{onSpeaker:(speaker:string)=>void}> = ({onSpeaker})=>{
  useEffect(()=>{fetch(staticFile('wordpress-masterclass-captions.json')).then(r=>r.json()).then((d:Cue[])=>{setCues(d);continueRender(handle);}).catch(()=>continueRender(handle));},[handle]);
  const frame=useCurrentFrame(),sec=frame/FPS;
  const cue=cues.find(c=>sec>=c.start&&sec<c.end);
+ useEffect(()=>{if(cue) onSpeaker(cue.speaker);},[cue?.speaker,onSpeaker]);
  return <div style={{position:'absolute',left:100,right:100,bottom:42,minHeight:76,display:'flex',justifyContent:'center',alignItems:'center',padding:'12px 26px',borderRadius:18,background:'rgba(12,24,42,.88)',border:'1px solid rgba(255,255,255,.22)',color:'#fff',fontFamily:'Arial,sans-serif',fontSize:29,fontWeight:800,textAlign:'center',lineHeight:1.55,direction:'rtl',textShadow:'0 2px 3px #000'}}>{cue? <><span style={{color:'#ffd47b',marginLeft:12}}>{cue.speaker}:</span>{cue.text}</>:''}</div>;
 };
 const Monitor:React.FC<{x:number;label:string;active:boolean}> = ({x,label,active})=><g transform={`translate(${x} 0)`}>
@@ -40,7 +41,8 @@ const Monitor:React.FC<{x:number;label:string;active:boolean}> = ({x,label,activ
 </g>;
 export const PersianWordPressMasterclass:React.FC=()=>{
  const f=useCurrentFrame(),sec=f/FPS,idx=Math.min(9,Math.floor(sec/60)),local=sec-idx*60,s=segments[idx];
- const working=idx>=2;\n const [activeSpeaker,setActiveSpeaker]=useState('یاسین');
+ const working=idx>=2;
+ const [activeSpeaker,setActiveSpeaker]=useState('یاسین');
  return <AbsoluteFill style={{background:'#f4f0e8',fontFamily:'Arial, sans-serif',overflow:'hidden'}}>
   <Audio src={staticFile('wordpress-masterclass-fa.mp3')} volume={1}/>
   <svg width="100%" height="100%" viewBox="0 0 1920 1080">
