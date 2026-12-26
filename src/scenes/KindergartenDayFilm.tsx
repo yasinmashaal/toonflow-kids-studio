@@ -152,8 +152,13 @@ export const KindergartenDayFilm: React.FC = () => {
  const local=f-shot.start;
  const progress=(f/2700)*100;
  const place=shot.place;
+ const handoffPhase=(local%150)/150;
+ const handoffX=650+handoffPhase*270;
+ const handoffY=585-Math.sin(handoffPhase*Math.PI)*42;
  const kids=place==='garden'?
   <><Child id="ava" x={520} y={390} s={.92} frame={f} pose="cheer"/><Child id="milo" x={850} y={385} s={.94} frame={f} pose="clap"/><Child id="leo" x={1170} y={395} s={.9} frame={f} pose="cheer"/><Child id="mia" x={1450} y={390} s={.94} frame={f} pose="wave"/></>:
+  place==='blocks'?
+  <><Child id="ava" x={560} y={330} s={.9} frame={f} pose="offer" look={3}/><Child id="milo" x={1010} y={330} s={.92} frame={f} pose="build" look={-3}/><Child id="leo" x={1390} y={330} s={.86} frame={f} pose="clap"/><Child id="mia" x={1640} y={330} s={.84} frame={f} pose="cheer"/><g transform={`translate(${handoffX} ${handoffY}) rotate(${handoffPhase*360})`}><rect x="-34" y="-30" width="68" height="60" rx="9" fill="#f3c65e" stroke="#fff4dd" strokeWidth="8"/><circle cx="0" cy="0" r="13" fill="#fff" opacity=".35"/></g></>:
   place==='reading'?
   <><Child id="emma" x={960} y={310} s={.82} frame={f} pose="read"/><Child id="ava" x={520} y={430} s={.76} frame={f} pose="sit"/><Child id="milo" x={790} y={430} s={.76} frame={f} pose="sit"/><Child id="leo" x={1160} y={430} s={.76} frame={f} pose="sit"/><Child id="mia" x={1420} y={430} s={.76} frame={f} pose="sit"/></>:
   place==='art'?
