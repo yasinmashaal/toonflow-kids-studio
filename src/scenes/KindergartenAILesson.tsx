@@ -7,10 +7,10 @@ const SCENE_FRAMES = 540;
 const scenes = [
   { title: 'A Very Special Day', speaker: 'narrator', line: 'Welcome to Sunny Steps Kindergarten! Today, Alex, Lucia, and their friends are going to meet a new classroom helper and discover something called artificial intelligence.', action: 'welcome' },
   { title: 'Meet Dot the Learning Helper', speaker: 'emma', line: 'Good morning, everyone! This is Dot. Dot is an AI helper. AI means artificial intelligence. It is a kind of computer technology that can find patterns and help with tasks.', action: 'meet' },
-  { title: 'AI Is Not a Person', speaker: 'alex', line: 'Does Dot think and feel just like me? Teacher Emma: Not like a person. AI does not have feelings. It follows patterns in information and makes predictions or answers.', action: 'question' },
+  { title: 'AI Is Not a Person', speaker: 'alex,emma', line: 'Alex: Does Dot think and feel just like me? Teacher Emma: Not like a person. AI does not have feelings. It follows patterns in information and makes predictions or answers.', action: 'question' },
   { title: 'The Picture Sorting Game', speaker: 'lucia', line: 'Look! We show Dot many pictures of apples and bananas. Dot notices colors, shapes, and other clues. Then it tries to sort a new picture. Let us test it!', action: 'sorting' },
   { title: 'Patterns Help AI Learn', speaker: 'dot', line: 'I found a pattern! These pictures have round shapes and stems. They may be apples. But I can still make a mistake, so please check my answer.', action: 'patterns' },
-  { title: 'Oops! Let Us Check', speaker: 'leo', line: 'That red ball looks like an apple from far away! Alex: Dot made a mistake. Teacher Emma: Great noticing! AI can be wrong. People need to check important answers.', action: 'mistake' },
+  { title: 'Oops! Let Us Check', speaker: 'leo,alex,emma', line: 'Leo: That red ball looks like an apple from far away! Alex: Dot made a mistake. Teacher Emma: Great noticing! AI can be wrong. People need to check important answers.', action: 'mistake' },
   { title: 'Ask Clear Questions', speaker: 'emma', line: 'AI can help us explain a rainbow, practise words, or think of a story. Clear questions help. We should use kind words and ask a grown-up when we are unsure.', action: 'questions' },
   { title: 'Keep Private Things Private', speaker: 'lucia', line: 'We never share our home address, phone number, passwords, or private photos with an AI tool. We ask a trusted grown-up before using a new app or website.', action: 'safety' },
   { title: 'People Make the Choices', speaker: 'alex', line: 'So AI is a tool, not a boss! We can learn with it, but we use our own brains, check its answers, and make safe choices with grown-ups.', action: 'recap' },
@@ -53,7 +53,7 @@ export const KindergartenAILesson: React.FC = () => {
   const local=f-sceneIndex*SCENE_FRAMES;
   const current=scenes[sceneIndex];
   const fade=interpolate(local,[0,18,SCENE_FRAMES-18,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
-  const speaking=(name:string)=>current.speaker===name || current.speaker==='all';
+  const speaking=(name:string)=>current.speaker==='all' || current.speaker.split(',').includes(name);
   const action=current.action;
   const bg=action==='safety'?'#edf5ff':action==='celebrate'?'#fff5dc':'#f2f8ff';
   return <AbsoluteFill style={{backgroundColor:bg,fontFamily:'Arial, Helvetica, sans-serif',overflow:'hidden'}}>
