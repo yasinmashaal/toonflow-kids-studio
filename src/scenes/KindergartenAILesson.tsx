@@ -49,7 +49,7 @@ export const KindergartenAILesson: React.FC = () => {
   const sceneIndex=Math.min(scenes.length-1,Math.floor(f/SCENE_FRAMES));
   const local=f-sceneIndex*SCENE_FRAMES;
   const current=scenes[sceneIndex];
-  const fade=interpolate(local,[0,16,SCENE_FRAMES-16,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+  const fade=interpolate(local,[0,12],[1,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const speaking=(name:string)=>current.speaker==='all' || current.speaker===name;
   const action=current.action;
   const teaching=action==='welcome'||action==='explain'||action==='questions'||action==='safety'||action==='recap';
