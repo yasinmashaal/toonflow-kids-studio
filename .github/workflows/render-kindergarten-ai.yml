@@ -1,0 +1,56 @@
+name: Render Kindergarten AI Classroom
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/kindergarten-cinematic-episode
+    paths:
+      - 'src/scenes/KindergartenAILesson.tsx'
+      - 'src/components/Character.tsx'
+      - 'src/Root.tsx'
+      - 'tools/generate_kindergarten_ai_voice.py'
+      - 'package.json'
+      - '.github/workflows/render-kindergarten-ai.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render-kindergarten-ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install Node dependencies
+        run: npm install
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Generate English multi-voice classroom dialogue
+        run: |
+          python -m pip install --upgrade pip edge-tts
+          python tools/generate_kindergarten_ai_voice.py
+      - name: Render 3-minute Full HD classroom episode
+        run: npm run render:kindergarten-ai
+      - name: Validate rendered MP4
+        run: |
+          test -s out/kindergarten-ai-lesson.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/kindergarten-ai-lesson.mp4
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: kindergarten-ai-classroom-final
+          path: out/kindergarten-ai-lesson.mp4
+          if-no-files-found: error
+          retention-days: 14

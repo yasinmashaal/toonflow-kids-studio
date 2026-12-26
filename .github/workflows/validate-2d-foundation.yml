@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "upgrade/**"
+      - "feature/**"
   pull_request:
     branches:
       - main
@@ -75,6 +76,14 @@ jobs:
         run: npx remotion render src/index.ts AIExpeditionFilm /tmp/toonflow-ai-expedition.mp4 --frames=0-89 --codec=h264
       - name: Render complete AI Expedition film with English narration
         run: npm run render:ai-expedition
+      - name: Generate English kindergarten narration
+        run: python tools/generate_kindergarten_voice.py
+      - name: Generate multi-voice English kindergarten AI lesson dialogue
+        run: python tools/generate_kindergarten_ai_voice.py
+      - name: Render complete 2D kindergarten AI literacy episode
+        run: npm run render:kindergarten-ai
+      - name: Render complete 2D kindergarten episode
+        run: npm run render:kindergarten
       - name: Upload rendered MP4 previews
         uses: actions/upload-artifact@v4
         with:
@@ -88,5 +97,7 @@ jobs:
             /tmp/toonflow-ai-for-kids-pilot.mp4
             /tmp/toonflow-ai-expedition.mp4
             out/ai-expedition-film.mp4
+            out/kindergarten-day-film.mp4
+            out/kindergarten-ai-lesson.mp4
           if-no-files-found: error
           retention-days: 7
