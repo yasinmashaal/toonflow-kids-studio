@@ -55,10 +55,12 @@ export const KindergartenAILesson: React.FC = () => {
   const fade=interpolate(local,[0,18,SCENE_FRAMES-18,SCENE_FRAMES],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
   const speaking=(name:string)=>current.speaker==='all' || current.speaker.split(',').includes(name);
   const action=current.action;
+  const beat = local % 180;
+  const cameraScale = 1 + 0.018 * Math.sin((local / SCENE_FRAMES) * Math.PI);
   const bg=action==='safety'?'#edf5ff':action==='celebrate'?'#fff5dc':'#f2f8ff';
   return <AbsoluteFill style={{backgroundColor:bg,fontFamily:'Arial, Helvetica, sans-serif',overflow:'hidden'}}>
     <Audio src={staticFile('kindergarten-ai-lesson.mp3')} volume={1}/>
-    <AbsoluteFill style={{opacity:fade}}>
+    <AbsoluteFill style={{opacity:fade, transform:`scale(${cameraScale})`, transformOrigin:'50% 50%'}}>
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" style={{position:'absolute',inset:0}}>
         <defs>
           <linearGradient id="classWall" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffaf0"/><stop offset="1" stopColor="#e9f4ff"/></linearGradient>
@@ -115,12 +117,12 @@ export const KindergartenAILesson: React.FC = () => {
         <span style={{padding:'12px 22px',borderRadius:18,background:'#fff',boxShadow:'0 5px 18px rgba(40,70,100,.1)'}}>TOONFLOW KIDS</span>
         <span style={{padding:'12px 22px',borderRadius:18,background:'#fff',boxShadow:'0 5px 18px rgba(40,70,100,.1)'}}>AI KINDERGARTEN · EPISODE 01</span>
       </div>
-      <Character kind="boy" name="Alex" x={330} y={250} scale={0.57} action={speaking('alex')?'talk':action==='celebrate'?'celebrate':action==='question'?'think':action==='sorting'?'point':'idle'} expression={speaking('alex')?'curious':action==='mistake'?'surprised':'happy'} speaking={speaking('alex')} gazeX={action==='meet'?15:0} heldProp={action==='questions'?'book':undefined}/>
-      <Character kind="girl" name="Lucia" x={1570} y={250} scale={0.57} action={speaking('lucia')?'talk':action==='celebrate'?'celebrate':action==='sorting'?'reach':action==='safety'?'point':'present'} expression={speaking('lucia')?'focused':'happy'} speaking={speaking('lucia')} gazeX={action==='meet'?-15:0} heldProp={action==='safety'?'tablet':undefined}/>
-      <Character kind="boy" name="Leo" x={640} y={350} scale={0.43} action={speaking('leo')?'talk':action==='mistake'?'point':'clap'} expression={speaking('leo')?'surprised':'happy'} speaking={speaking('leo')}/>
-      <Character kind="girl" name="Teacher Emma" x={1280} y={330} scale={0.48} action={speaking('emma')?'talk':action==='meet'?'present':'point'} expression={speaking('emma')?'happy':'focused'} speaking={speaking('emma')}/>
-      <Dot x={960} y={490} active={speaking('dot')}/>
-      <div style={{position:'absolute',left:76,right:76,bottom:48,minHeight:116,padding:'20px 34px',borderRadius:28,background:'rgba(255,255,255,.97)',border:'3px solid rgba(115,157,190,.25)',boxShadow:'0 14px 36px rgba(44,78,110,.14)',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#294b68',fontSize:29,fontWeight:800,lineHeight:1.55}}>
+      <Character kind="boy" name="Alex" x={330} y={250} scale={0.57} action={speaking('alex')?'talk':action==='welcome'?'wave':action==='celebrate'?'celebrate':action==='question'?'think':action==='sorting'?'point':action==='mistake'?'think':action==='recap'?'clap':'idle'} expression={action==='mistake'?'surprised':speaking('alex')?'curious':'happy'} speaking={speaking('alex')} gazeX={action==='meet'?15:action==='sorting'?35:0} heldProp={action==='questions'?'book':undefined}/>
+      <Character kind="girl" name="Lucia" x={1570} y={250} scale={0.57} action={speaking('lucia')?'talk':action==='celebrate'?'celebrate':action==='sorting'?'reach':action==='safety'?'point':action==='welcome'?'wave':action==='recap'?'clap':'present'} expression={speaking('lucia')?'focused':'happy'} speaking={speaking('lucia')} gazeX={action==='meet'?-15:action==='sorting'?-25:0} heldProp={action==='safety'?'tablet':action==='questions'?'book':undefined}/>
+      <Character kind="boy" name="Leo" x={640} y={350} scale={0.43} action={speaking('leo')?'talk':action==='mistake'?'point':action==='celebrate'?'celebrate':action==='sorting'?'think':'clap'} expression={speaking('leo')?'surprised':action==='mistake'?'curious':'happy'} speaking={speaking('leo')}/>
+      <Character kind="girl" name="Teacher Emma" x={1280} y={330} scale={0.48} action={speaking('emma')?'talk':action==='welcome'?'wave':action==='meet'?'present':action==='safety'?'point':action==='celebrate'?'celebrate':'present'} expression={speaking('emma')?'happy':'focused'} speaking={speaking('emma')} heldProp={action==='meet'?'flower':undefined}/>
+      <Dot x={960} y={490} active={speaking('dot') || (action==='celebrate' && beat<90)}/>
+      <div style={{position:'absolute',left:76,right:76,bottom:48,minHeight:116,padding:'20px 34px',borderRadius:28,background:'rgba(255,255,255,.97)',border:'3px solid rgba(115,157,190,.25)',boxShadow:'0 14px 36px rgba(44,78,110,.14)',display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#294b68',fontSize:29,fontWeight:800,lineHeight:1.55,transform:`translateY(${interpolate(local,[0,16],[22,0],{extrapolateRight:'clamp'})}px)`}}>
         {current.line}
       </div>
       <div style={{position:'absolute',left:76,right:76,bottom:22,height:7,borderRadius:99,background:'rgba(65,105,145,.16)',overflow:'hidden'}}>
