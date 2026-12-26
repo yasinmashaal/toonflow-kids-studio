@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio, subprocess, tempfile
 from pathlib import Path
 import edge_tts
+from edge_tts.exceptions import EdgeTTSException
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -33,6 +34,26 @@ SCENES = [
     [("all", "Ask good questions. Be kind. Keep private information safe. Check the answer. And remember: people are responsible for how AI is used. Great learning, everyone!")],
 ]
 
+async def save_speech(text: str, voice: str, destination: Path) -> None:
+    # Edge TTS occasionally closes WebSocket sessions before audio starts.
+    # Retry transient failures, then use a stable alternate English voice.
+    candidates = [voice, "en-US-AriaNeural", "en-US-JennyNeural"]
+    last_error = None
+    for candidate in dict.fromkeys(candidates):
+        for attempt in range(4):
+            try:
+                await edge_tts.Communicate(text, candidate, rate="+5%").save(str(destination))
+                if destination.exists() and destination.stat().st_size > 1024:
+                    return
+                raise RuntimeError(f"Edge TTS returned an empty audio file for {candidate}")
+            except Exception as exc:
+                last_error = exc
+                if destination.exists():
+                    destination.unlink()
+                if attempt < 3:
+                    await asyncio.sleep(2 ** attempt)
+    raise RuntimeError(f"All free Edge TTS retries failed: {last_error}") from last_error
+
 def run(args: list[str]) -> None:
     subprocess.run(args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
@@ -46,7 +67,7 @@ async def main() -> None:
             for line_no, (speaker, text) in enumerate(lines, start=1):
                 mp3 = td / f"s{scene_no:02d}-l{line_no:02d}.mp3"
                 wav = td / f"s{scene_no:02d}-l{line_no:02d}.wav"
-                await edge_tts.Communicate(text, VOICES[speaker], rate="+5%").save(str(mp3))
+                await save_speech(text, VOICES[speaker], mp3)
                 run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp3),
                      "-ar", "44100", "-ac", "2", str(wav)])
                 line_wavs.append(wav)
