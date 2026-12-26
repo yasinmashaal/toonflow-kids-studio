@@ -1,0 +1,51 @@
+name: Render Persian WordPress Masterclass
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/persian-wordpress-masterclass-10min
+    paths:
+      - 'src/scenes/PersianWordPressMasterclass.tsx'
+      - 'src/components/Character.tsx'
+      - 'src/Root.tsx'
+      - 'tools/generate_persian_wordpress_voice.py'
+      - '.github/workflows/render-persian-wordpress-masterclass.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Generate Persian dialogue and subtitles
+        run: |
+          python -m pip install --upgrade pip edge-tts
+          python tools/generate_persian_wordpress_voice.py
+      - name: Render 10-minute Full HD episode
+        run: npx remotion render src/index.ts PersianWordPressMasterclass out/persian-wordpress-masterclass.mp4 --codec h264 --crf 18
+      - name: Validate MP4
+        run: |
+          test -s out/persian-wordpress-masterclass.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/persian-wordpress-masterclass.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: persian-wordpress-masterclass-final
+          path: out/persian-wordpress-masterclass.mp4
+          if-no-files-found: error
+          retention-days: 14
