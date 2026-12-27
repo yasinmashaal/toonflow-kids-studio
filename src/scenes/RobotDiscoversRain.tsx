@@ -24,10 +24,12 @@ const shots = [
 const Robot: React.FC<{ frame:number; x?:number; y?:number; scale?:number; reach?:boolean }> = ({frame,x=560,y=990,scale=1,reach=false}) => {
  const blink = frame%173<5;
  const arm = reach ? Math.sin(frame/34)*18-28 : 0;
+ const idleArm = Math.sin(frame/28)*9;
+ const mouthOpen = Math.abs(Math.sin(frame/7.5)) * (reach ? 13 : 7);
  return <g transform={`translate(${x} ${y}) scale(${scale})`}>
   <ellipse cx="0" cy="505" rx="190" ry="27" fill="#030b14" opacity=".55"/>
   <path d="M-112 175 Q-145 270 -120 430 L-86 490 L-25 490 L-12 285 L12 285 L25 490 L88 490 L120 430 Q145 270 112 175Z" fill="url(#ceramic)" stroke="#8195a5" strokeWidth="10"/>
-  <path d="M-108 205 L-172 360 L-142 382 L-65 250 M108 205 L166 350 L140 375 L65 250" fill="none" stroke="url(#metal)" strokeWidth="39" strokeLinecap="round"/>
+  <path d={`M-108 205 L${-172+idleArm} 360 L${-142+idleArm} 382 L-65 250 M108 205 L166 350 L140 375 L65 250`} fill="none" stroke="url(#metal)" strokeWidth="39" strokeLinecap="round"/>
   <path d={`M108 205 L158 ${320+arm} L218 ${280+arm}`} fill="none" stroke="#dce6eb" strokeWidth="37" strokeLinecap="round"/>
   <circle cx="158" cy={320+arm} r="23" fill="#455b6e" stroke="#aebdc8" strokeWidth="7"/>
   <rect x="-140" y="-35" width="280" height="230" rx="100" fill="url(#ceramic)" stroke="#8397a7" strokeWidth="11"/>
@@ -35,6 +37,7 @@ const Robot: React.FC<{ frame:number; x?:number; y?:number; scale?:number; reach
   <ellipse cx="0" cy="83" rx="85" ry="72" fill="url(#cyanGlow)" opacity=".55"/>
   <ellipse cx="0" cy="83" rx="43" ry={blink?4:31} fill="#32dff5"/>
   <ellipse cx="0" cy="83" rx="15" ry={blink?2:13} fill="#eaffff"/>
+  <path d={`M-27 135 Q0 ${135+mouthOpen} 27 135`} fill="none" stroke="#65eaff" strokeWidth="7" strokeLinecap="round"/>
   <path d="M-58 -20 Q0 -58 58 -20" stroke="#fff" strokeWidth="7" fill="none" opacity=".7"/>
   <circle cx="-94" cy="82" r="11" fill="#506779"/><circle cx="94" cy="82" r="11" fill="#506779"/>
   <rect x="-43" y="194" width="86" height="34" rx="15" fill="#526a7c"/>
@@ -50,18 +53,21 @@ const Robot: React.FC<{ frame:number; x?:number; y?:number; scale?:number; reach
 
 const Human:React.FC<{x:number;y:number;scale?:number;coat?:string;skin?:string;frame:number;walk?:boolean}> = ({x,y,scale=1,coat='#435b72',skin='#d9a77f',frame,walk=false}) => {
  const step=walk?Math.sin(frame/5)*17:0;
+ const arm=walk?Math.sin(frame/5)*22:Math.sin(frame/31)*3;
+ const blink=frame%149<5;
+ const mouth=walk?Math.abs(Math.sin(frame/8))*5:0;
  return <g transform={"translate("+x+" "+y+") scale("+scale+")"}>
   <ellipse cx="0" cy="220" rx="48" ry="12" fill="#050b12" opacity=".45"/>
   <circle cx="0" cy="-92" r="37" fill={skin}/>
   <path d="M-34 -111 Q-38 -151 0 -151 Q40 -145 35 -103 L20 -122 L-18 -124Z" fill="#302b2a"/>
   <path d="M-48 -48 Q0 -72 48 -48 L58 90 L-58 90Z" fill={coat} stroke="#b5c3cb" strokeWidth="4"/>
   <path d={"M-38 85 L-42 "+(170+step)+" L-20 "+(218+step)+" M38 85 L42 "+(170-step)+" L20 "+(218-step)} fill="none" stroke="#263746" strokeWidth="23" strokeLinecap="round"/>
-  <path d="M-43 -35 L-82 45 M43 -35 L82 45" stroke={coat} strokeWidth="19" strokeLinecap="round"/>
+  <path d={`M-43 -35 L${-82+arm} 45 M43 -35 L${82-arm} 45`} stroke={coat} strokeWidth="19" strokeLinecap="round"/>
   <path d="M-43 -44 Q0 -10 43 -44 L30 5 Q0 27 -30 5Z" fill="#d2dce2" opacity=".9"/>
   <path d="M-12 -36 L0 14 L12 -36" fill="#e2ebef" opacity=".65"/>
-  <circle cx="-13" cy="-98" r="4.5" fill="#282625"/><circle cx="13" cy="-98" r="4.5" fill="#282625"/>
+  <g transform={`scale(1 ${blink?0.08:1})`}><circle cx="-13" cy="-98" r="4.5" fill="#282625"/><circle cx="13" cy="-98" r="4.5" fill="#282625"/></g>
   <path d="M0 -91 L-5 -80 L3 -78" stroke="#9c6e5a" strokeWidth="3" fill="none"/>
-  <path d="M-12 -68 Q0 -61 12 -68" stroke="#89574a" strokeWidth="3" fill="none"/>
+  <path d={`M-12 -68 Q0 ${-61+mouth} 12 -68`} stroke="#89574a" strokeWidth="3" fill="none"/>
   <path d="M-37 -115 Q-15 -137 12 -127" stroke="#4a3730" strokeWidth="8" fill="none"/>
   <path d="M-12 -35 L0 65 L12 -35" stroke="#d7e0e5" strokeWidth="4" opacity=".45"/>
   <path d="M-48 -42 L-25 -22 L0 -38 L25 -22 L48 -42" fill="none" stroke="#dbe5ea" strokeWidth="5"/>

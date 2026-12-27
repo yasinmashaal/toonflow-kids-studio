@@ -1,0 +1,92 @@
+name: ToonFlow 2D validation
+
+on:
+  push:
+    branches:
+      - "upgrade/**"
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: toonflow-2d-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck-and-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Run viseme timing unit tests
+        run: npm run test:visemes
+      - name: Run prop handoff motion unit tests
+        run: npm run test:prop-handoff
+      - name: Run episode schema validation unit tests
+        run: npm run test:episode-schema
+      - name: Validate local alignment tool syntax
+        run: python -m py_compile tools/align_dialogue.py
+      - name: Install Remotion browser
+        run: npx remotion browser ensure
+      - name: Install ffmpeg for temporary CI audio placeholders
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Prepare temporary silent audio for visual-only CI previews
+        shell: bash
+        run: |
+          mkdir -p public
+          for file in final-audio.mp3 robot-narration.wav dinosaur-narration.wav dinosaur-score.wav; do
+            if [ ! -f "public/$file" ]; then
+              if [[ "$file" == *.mp3 ]]; then
+                ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -t 3 -c:a libmp3lame -b:a 64k "public/$file"
+              else
+                ffmpeg -hide_banner -loglevel error -y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=44100 -t 3 -c:a pcm_s16le "public/$file"
+              fi
+            fi
+          done
+      - name: Install free English neural TTS dependency
+        run: python -m pip install --disable-pip-version-check edge-tts
+      - name: Generate English AI Expedition narrator track
+        run: python tools/generate_ai_expedition_voice.py
+      - name: Render BFA alignment-to-character integration preview
+        run: npx remotion render src/index.ts AlignmentDrivenLipSyncDemo /tmp/toonflow-alignment-integration.mp4 --frames=0-59 --codec=h264
+      - name: Render character acting and dialogue preview
+        run: npx remotion render src/index.ts CharacterActingDemo /tmp/toonflow-character-acting.mp4 --codec=h264
+      - name: Render Alex and Lucia lesson preview
+        run: npx remotion render src/index.ts WordPressLesson /tmp/toonflow-lesson-characters.mp4 --frames=0-59 --codec=h264
+      - name: Render robot character preview
+        run: npx remotion render src/index.ts RobotDiscoversRain /tmp/toonflow-robot-characters.mp4 --frames=0-59 --codec=h264
+      - name: Render dinosaur cast preview
+        run: npx remotion render src/index.ts DinosaurAdventureFilm /tmp/toonflow-dinosaur-cast.mp4 --frames=0-59 --codec=h264
+      - name: Render complete AI literacy pilot visual draft
+        run: npx remotion render src/index.ts AIForKidsPilot /tmp/toonflow-ai-for-kids-pilot.mp4 --codec=h264 --crf=20
+      - name: Render cinematic AI Expedition preview
+        run: npx remotion render src/index.ts AIExpeditionFilm /tmp/toonflow-ai-expedition.mp4 --frames=0-89 --codec=h264
+      - name: Render complete AI Expedition film with English narration
+        run: npm run render:ai-expedition
+      - name: Upload rendered MP4 previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: toonflow-character-animation-previews-and-ai-expedition
+          path: |
+            /tmp/toonflow-alignment-integration.mp4
+            /tmp/toonflow-character-acting.mp4
+            /tmp/toonflow-lesson-characters.mp4
+            /tmp/toonflow-robot-characters.mp4
+            /tmp/toonflow-dinosaur-cast.mp4
+            /tmp/toonflow-ai-for-kids-pilot.mp4
+            /tmp/toonflow-ai-expedition.mp4
+            out/ai-expedition-film.mp4
+          if-no-files-found: error
+          retention-days: 7

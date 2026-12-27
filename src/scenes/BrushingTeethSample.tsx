@@ -1,9 +1,23 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { Character } from '../components/Character';
+import { CharacterPerformance, PerformanceKeyframe } from '../components/CharacterPerformance';
 
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const lines=[{"who":"ALEX","text":"Welcome to our final Sunny Garden adventure! We have planned, designed, and built our flower shop. Today, we will prepare it for launch and celebrate!","topic":"EPISODE 10 • LAUNCH DAY!"},{"who":"LUCIA","text":"Before launch, check the website address. Make sure the domain points to the correct hosting account, and the website opens at its own web address.","topic":"1. CHECK THE DOMAIN"},{"who":"ALEX","text":"Look through the hosting settings. Confirm the website files and database are in place, and keep a fresh backup before making the site public.","topic":"2. PREPARE THE HOSTING"},{"who":"LUCIA","text":"Check the homepage, about page, flower catalog, contact page, and every product. Make sure the words and pictures are ready for visitors.","topic":"3. REVIEW EVERY PAGE"},{"who":"ALEX","text":"Test the contact form and shopping cart one last time. Check delivery details, order messages, and the payment provider settings before accepting real orders.","topic":"4. TEST CUSTOMER FEATURES"},{"who":"LUCIA","text":"Make sure the SSL certificate is active. Open the secure website address and check that the browser shows a protected connection.","topic":"5. CHECK THE SECURE ADDRESS"},{"who":"ALEX","text":"Now review the site on a phone, tablet, and computer. Check the menus, pictures, buttons, and text so every visitor can use the website.","topic":"6. FINAL DEVICE CHECK"},{"who":"LUCIA","text":"Tell search engines about the website using your SEO tools. Check page titles, descriptions, headings, and image text one last time.","topic":"7. FINAL SEO REVIEW"},{"who":"ALEX","text":"Keep administrator passwords private, use trusted accounts, and make sure updates and backups are part of your website care routine.","topic":"8. KEEP IT SAFE"},{"who":"LUCIA","text":"The final checklist is complete! The pages work, the shop is ready, the secure connection is active, and our website has been checked carefully.","topic":"9. READY FOR LAUNCH"},{"who":"ALEX","text":"It is launch time! Publish the website using your hosting or website settings, then open the public address and make sure visitors can see Sunny Garden.","topic":"10. PUBLISH THE WEBSITE"},{"who":"LUCIA","text":"We did it! Our Sunny Garden website is live. We learned planning, WordPress, design, content, plugins, online shopping, checkout, responsive design, SEO, and security. Keep creating!","topic":"WEBSITE LAUNCHED • WE DID IT!"}];
+const alexPerformance: PerformanceKeyframe[] = lines.map((line, index) => ({
+  frame: index * 450,
+  action: line.who === 'ALEX' ? 'talk' : 'think',
+  expression: line.who === 'ALEX' ? (index === 11 ? 'excited' : 'happy') : 'curious',
+  speaking: line.who === 'ALEX',
+  gazeX: line.who === 'LUCIA' ? 12 : 0,
+}));
+const luciaPerformance: PerformanceKeyframe[] = lines.map((line, index) => ({
+  frame: index * 450,
+  action: line.who === 'LUCIA' ? 'talk' : 'think',
+  expression: line.who === 'LUCIA' ? (index === 11 ? 'excited' : 'happy') : 'curious',
+  speaking: line.who === 'LUCIA',
+  gazeX: line.who === 'ALEX' ? -12 : 0,
+}));
 const Screen:React.FC<{stage:number;frame:number}> = ({stage,frame})=>{
 const titles=["EPISODE 10 • LAUNCH DAY!","1. CHECK THE DOMAIN","2. PREPARE THE HOSTING","3. REVIEW EVERY PAGE","4. TEST CUSTOMER FEATURES","5. CHECK THE SECURE ADDRESS","6. FINAL DEVICE CHECK","7. FINAL SEO REVIEW","8. KEEP IT SAFE","9. READY FOR LAUNCH","10. PUBLISH THE WEBSITE","WEBSITE LAUNCHED • WE DID IT!"];
 const labels=[["SUNNY GARDEN","OUR FINAL PROJECT","LAUNCH DAY!"],["DOMAIN NAME","DNS SETTINGS","CORRECT WEBSITE ADDRESS"],["HOSTING ACCOUNT","WEBSITE FILES","FRESH BACKUP"],["HOME & ABOUT","FLOWER CATALOG","CONTACT PAGE"],["CONTACT FORM","SHOPPING CART","ORDER TEST"],["SSL CERTIFICATE","HTTPS ADDRESS","SECURE CONNECTION"],["PHONE VIEW","TABLET VIEW","DESKTOP VIEW"],["PAGE TITLES","META DESCRIPTIONS","IMAGE ALT TEXT"],["PRIVATE PASSWORDS","TRUSTED ACCOUNTS","REGULAR UPDATES"],["FINAL CHECKLIST","ALL PAGES TESTED","READY TO LAUNCH"],["PUBLISH WEBSITE","OPEN PUBLIC ADDRESS","SUNNY GARDEN IS LIVE"],["LIVE WEBSITE!","ALEX & LUCIA","WE DID IT!"]];
@@ -64,8 +78,8 @@ return <AbsoluteFill style={{backgroundColor:'#dceafa',overflow:'hidden'}}>
 <Screen stage={idx} frame={f}/>
 <rect x="875" y="660" width="170" height="80" rx="18" fill="#91acce"/><path d="M850 740 H1070 L1100 775 H820Z" fill="#6e8eb8"/>
 <g><rect x="285" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M325 748 L350 895 M625 748 L600 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/><rect x="1255" y="720" width="380" height="30" rx="15" fill="#e89bb9"/><path d="M1295 748 L1320 895 M1595 748 L1570 895" stroke="#b87b9b" strokeWidth="23" strokeLinecap="round"/></g>
-<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><Character kind="boy" name="ALEX" action={active.who==='ALEX'?'wave':'idle'}/></g>
-<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><Character kind="girl" name="LUCIA" action={active.who==='LUCIA'?'wave':'idle'}/></g>
+<g transform={'translate(470 '+(435+bob)+') scale(.48)'}><CharacterPerformance kind="boy" name="ALEX" x={960} y={0} scale={1} keyframes={alexPerformance}/></g>
+<g transform={'translate(1450 '+(435-bob)+') scale(.48)'}><CharacterPerformance kind="girl" name="LUCIA" x={960} y={0} scale={1} keyframes={luciaPerformance}/></g>
 {stars.map((s,i)=><g key={i} opacity={.25+Math.abs(Math.sin(f/18+i))*.55}><circle cx={s.x} cy={s.y} r={2+(i%4)} fill={i%2?'#fff':'#f39fc4'}/><path d={'M'+s.x+' '+(s.y-8)+' l3 6 6 2 -6 3 -3 6 -3 -6 -6 -3 6 -2Z'} fill="#fff"/></g>)}
 <g opacity=".9"><rect x="650" y="800" width="620" height="56" rx="28" fill="#fff"/><text x="960" y="837" textAnchor="middle" fontSize="25" fontWeight="900" fill="#55749a">TOONFLOW KIDS • LEARN BY CREATING</text></g>
 </g>
