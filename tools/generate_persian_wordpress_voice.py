@@ -7,10 +7,10 @@ ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/'public'; PUBLIC.mkdir(exist_ok=True)
 OUT=PUBLIC/'wordpress-masterclass-fa.mp3'
 VOICES={
- 'یاسین':('fa-IR-FaridNeural','+0Hz','+0%'),
- 'امیر':('fa-IR-FaridNeural','-12Hz','-8%'),
- 'سارا':('fa-IR-DilaraNeural','+4Hz','+2%'),
- 'آرمان':('fa-IR-FaridNeural','+10Hz','+7%'),
+ 'یاسین':('fa-IR-FaridNeural','-2Hz','-4%'),
+ 'امیر':('fa-IR-FaridNeural','-9Hz','-5%'),
+ 'سارا':('fa-IR-DilaraNeural','+0Hz','-3%'),
+ 'آرمان':('fa-IR-FaridNeural','+7Hz','-2%'),
 }
 SCENES=[
 [
@@ -102,7 +102,7 @@ async def main():
           run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(mp3),'-ar','44100','-ac','2',str(wav)])
           raw.append((speaker,txt,wav)); raw_durations.append(duration(wav))
         # Fit each scene to its 60-second slot while preserving pitch.
-        raw_total=sum(raw_durations)+0.25*len(raw)
+        raw_total=sum(raw_durations)+0.4*len(raw)
         speed=max(1.0,raw_total/58.8)
         if speed>1.5:
           raise RuntimeError(f'Scene {si+1} needs {speed:.2f}x speech compression; shorten its script.')
@@ -112,7 +112,7 @@ async def main():
           run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(wav),'-filter:a',f'atempo={speed:.5f}','-ar','44100','-ac','2',str(adjusted)])
           dur=duration(adjusted)
           all_cues.append({'start':round(cursor,3),'end':round(cursor+dur,3),'speaker':speaker,'text':txt})
-          cursor+=dur+0.25; parts.append(adjusted)
+          cursor+=dur+0.4; parts.append(adjusted)
         listing=td/f'{si}.txt'
         listing.write_text(''.join(f"file '{p.as_posix()}'\n" for p in parts),encoding='utf-8')
         joined=td/f'{si}-joined.wav'
@@ -122,7 +122,7 @@ async def main():
         scene_files.append(padded)
       listing=td/'all.txt'
       listing.write_text(''.join(f"file '{p.as_posix()}'\n" for p in scene_files),encoding='utf-8')
-      run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(listing),'-codec:a','libmp3lame','-b:a','160k',str(OUT)])
+      run(['ffmpeg','-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(listing),'-af','highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=1.5,loudnorm=I=-16:TP=-1.5:LRA=11','-codec:a','libmp3lame','-b:a','192k',str(OUT)])
     (PUBLIC/'wordpress-masterclass-captions.json').write_text(json.dumps(all_cues,ensure_ascii=False),encoding='utf-8')
     print(f'Generated Persian 4-role audio and {len(all_cues)} timed captions for 600 seconds.')
 if __name__=='__main__': asyncio.run(main())
