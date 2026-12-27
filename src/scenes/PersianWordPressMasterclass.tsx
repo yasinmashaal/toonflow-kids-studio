@@ -52,10 +52,10 @@ export const PersianWordPressMasterclass:React.FC=()=>{
    </defs>
    <rect width="1920" height="1080" fill="url(#wpwall)"/>
    <rect y="850" width="1920" height="230" fill="#c9d8d1"/>
-   <rect x="90" y="80" width="1740" height="465" rx="28" fill="url(#wpboard)" stroke="#c89d60" strokeWidth="15"/>
-   <text x="960" y="150" textAnchor="middle" fill="#fff" fontSize="42" fontWeight="900">{s.title}</text>
-   <text x="960" y="207" textAnchor="middle" fill="#aee1f1" fontSize="28" fontWeight="700">{s.board}</text>
-   <g transform="translate(960 250)">
+   <rect x="70" y="65" width="1450" height="465" rx="28" fill="url(#wpboard)" stroke="#c89d60" strokeWidth="15"/>
+   <text x="795" y="135" textAnchor="middle" fill="#fff" fontSize="42" fontWeight="900">{s.title}</text>
+   <text x="795" y="190" textAnchor="middle" fill="#aee1f1" fontSize="28" fontWeight="700">{s.board}</text>
+   <g transform="translate(795 230)">
     <rect x="-420" y="0" width="840" height="245" rx="20" fill="#f8fbff"/>
     <rect x="-395" y="22" width="790" height="42" rx="8" fill="#253e59"/>
     <text x="0" y="51" textAnchor="middle" fill="#fff" fontSize="23" fontWeight="800">WORDPRESS WORKSHOP • {s.topic}</text>
@@ -63,20 +63,22 @@ export const PersianWordPressMasterclass:React.FC=()=>{
     {idx===1?<g><rect x="-310" y="90" width="250" height="100" rx="12" fill="#e1eff8"/><text x="-185" y="148" textAnchor="middle" fill="#294b68" fontSize="26">Domain</text><text x="0" y="150" fill="#6e91a8" fontSize="40">+</text><rect x="60" y="90" width="250" height="100" rx="12" fill="#e1eff8"/><text x="185" y="148" textAnchor="middle" fill="#294b68" fontSize="26">Hosting</text></g>:null}
     {idx>=2?<g><rect x="-340" y="85" width="680" height="125" rx="12" fill="#e8f2f8"/><rect x="-320" y="105" width="120" height="85" rx="8" fill="#d0e3ef"/><rect x="-180" y="105" width="480" height="14" rx="7" fill="#6a9ab8"/><rect x="-180" y="132" width="390" height="10" rx="5" fill="#b3cad9"/><rect x="-180" y="153" width="440" height="10" rx="5" fill="#b3cad9"/><rect x="-180" y="174" width="220" height="12" rx="6" fill="#54b58f"/></g>:null}
    </g>
-   <text x="1550" y="585" textAnchor="middle" fill="#294b68" fontSize="23" fontWeight="900">استاد یاسین</text>
-   <Character kind="boy" variant="vega" name="یاسین" x={1550} y={-115} scale={0.43} action={activeSpeaker==='یاسین'?'present':'point'} expression="happy" speaking={activeSpeaker==='یاسین'}/>
-   <Character kind="boy" variant="arad" name="امیر" x={360} y={285} scale={0.31} action={activeSpeaker==='امیر'?'talk':'think'} expression="focused" speaking={activeSpeaker==='امیر'}/>
-   <Character kind="girl" variant="nika" name="سارا" x={820} y={285} scale={0.31} action={activeSpeaker==='سارا'?'talk':'think'} expression="curious" speaking={activeSpeaker==='سارا'}/>
-   <Character kind="boy" variant="raha" name="آرمان" x={1280} y={285} scale={0.31} action={activeSpeaker==='آرمان'?'talk':'think'} expression="focused" speaking={activeSpeaker==='آرمان'}/>
-   <g transform="translate(0 655)">
-    <path d="M120 85 H1800 L1740 255 H180Z" fill="#bd8958" stroke="#936a48" strokeWidth="9"/>
-    <Monitor x={360} label="امیر • یادداشت و تمرین" active={working}/>
-    <Monitor x={820} label="سارا • طراحی صفحه" active={working}/>
-    <Monitor x={1280} label="آرمان • تمرین وردپرس" active={working}/>
+   <g opacity=".95">
+    <path d="M190 470 Q190 405 260 405 Q330 405 330 470 V650 H190Z M650 470 Q650 405 720 405 Q790 405 790 470 V650 H650Z M1110 470 Q1110 405 1180 405 Q1250 405 1250 470 V650 H1110Z" fill="#9bb5c5" stroke="#6e8da1" strokeWidth="9"/>
+   </g>
+   <Character kind="boy" variant="vega" name="یاسین" x={1660} y={220} scale={0.27} action={activeSpeaker==='یاسین'?'present':'point'} expression="happy" speaking={activeSpeaker==='یاسین'}/>
+   <Character kind="boy" variant="arad" name="امیر" x={260} y={335} scale={0.25} action={activeSpeaker==='امیر'?'talk':'idle'} expression="focused" speaking={activeSpeaker==='امیر'}/>
+   <Character kind="girl" variant="nika" name="سارا" x={720} y={335} scale={0.25} action={activeSpeaker==='سارا'?'talk':'idle'} expression="curious" speaking={activeSpeaker==='سارا'}/>
+   <Character kind="boy" variant="raha" name="آرمان" x={1180} y={335} scale={0.25} action={activeSpeaker==='آرمان'?'talk':'idle'} expression="focused" speaking={activeSpeaker==='آرمان'}/>
+   <g transform="translate(0 500)">
+    <path d="M90 190 H1450 L1400 365 H140Z" fill="#bd8958" stroke="#936a48" strokeWidth="9"/>
+    <Monitor x={260} label="امیر • پشت سیستم" active={working}/>
+    <Monitor x={720} label="سارا • پشت سیستم" active={working}/>
+    <Monitor x={1180} label="آرمان • پشت سیستم" active={working}/>
    </g>
    <rect x="70" y="28" width="330" height="48" rx="24" fill="#ffffff" opacity=".92"/>
    <text x="235" y="60" textAnchor="middle" fill="#315a75" fontSize="22" fontWeight="900">TOONFLOW • WORDPRESS CLASS</text>
-   <text x="1780" y="60" textAnchor="end" fill="#315a75" fontSize="23" fontWeight="800">قسمت آموزشی ویژه</text>
+   <text x="1840" y="60" textAnchor="end" fill="#315a75" fontSize="23" fontWeight="800">کلاس آموزش وردپرس</text>
   </svg>
   <Captions onSpeaker={setActiveSpeaker}/>
   <div style={{position:'absolute',top:14,left:440,right:440,height:5,background:'rgba(35,68,92,.14)',borderRadius:8}}>
