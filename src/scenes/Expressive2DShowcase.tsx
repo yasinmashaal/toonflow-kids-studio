@@ -1,15 +1,17 @@
-import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, delayRender, continueRender, cancelRender} from 'remotion';
 import {ExpressiveActor, blend, clamp01, smooth} from '../components/ExpressiveActor';
 const FPS=30;
+type WordCue={start:number;end:number};
+type Timing={duration:number;words:WordCue[]};
 const lines=[
  {text:'ساعت شهر خوابیده؛ همه دیر رسیدن!',color:'#ffe2a5',speaker:'courier'},
  {text:'نگران نباش، اول باید بفهمیم مشکل از کجاست.',color:'#9de7de',speaker:'inventor'},
  {text:'درست شد! گاهی یک راه‌حل ساده کافیه.',color:'#ffe2a5',speaker:'courier'},
 ] as const;
 const buildings=Array.from({length:11},(_,i)=>({x:i*112-45,h:220+(i*137)%330,w:88+(i*19)%42}));
-const Caption:React.FC<{text:string;color:string;local:number}>=({text,color,local})=>{
- const words=text.split(' '), index=Math.min(words.length-1,Math.floor(clamp01((local-.65)/5.5)*words.length));
+const Caption:React.FC<{text:string;color:string;local:number;timing?:Timing}>=({text,color,local,timing})=>{
+ const words=text.split(' '), index=timing?timing.words.findIndex(w=>local>=w.start&&local<w.end):Math.min(words.length-1,Math.floor(clamp01((local-.65)/5.5)*words.length));
  return <div dir="rtl" style={{position:'absolute',top:145,left:85,right:85,textAlign:'center',fontFamily:'Arial,Tahoma,sans-serif',fontSize:66,fontWeight:900,lineHeight:1.55,color:'white',textShadow:'0 4px 12px #111729'}}>
  {words.map((word,i)=><React.Fragment key={i}><span style={{color:i===index?color:'#f7f6f1'}}>{word}</span>{' '}</React.Fragment>)}
  </div>;
@@ -23,8 +25,14 @@ const Clock:React.FC<{x:number;y:number;frame:number;fixed:boolean}>=({x,y,frame
  <circle r="12" fill="#d26348"/>
  </g>;
 export const Expressive2DShowcase:React.FC<{withAudio?:boolean}>=({withAudio=false})=>{
+ const [timings,setTimings]=useState<Timing[]>([]);
+ const [handle]=useState(()=>withAudio?delayRender('Load expressive voice timings'):null);
+ useEffect(()=>{
+   if(handle===null)return;
+   fetch(staticFile('expressive-demo/timings.json')).then(r=>{if(!r.ok)throw Error('Missing voice timings');return r.json();}).then((data:Timing[])=>{setTimings(data);continueRender(handle);}).catch(e=>cancelRender(e));
+ },[handle]);
  const frame=useCurrentFrame(),shot=Math.min(2,Math.floor(frame/(8*FPS))),local=frame/FPS-shot*8,line=lines[shot];
- const entrance=smooth(local/.55), speaking=local>.65&&local<6.15, amp=speaking?Math.max(.15,Math.abs(Math.sin(frame*.51)*Math.cos(frame*.13))):0;
+ const entrance=smooth(local/.55), speaking=timings[shot]?timings[shot].words.some(w=>local>=w.start&&local<w.end):local>.65&&local<6.15, amp=speaking?Math.max(.15,Math.abs(Math.sin(frame*.51)*Math.cos(frame*.13))):0;
  const pan=blend(-12,12,local/8);
  return <AbsoluteFill style={{background:'#17243f',overflow:'hidden'}}>
  {withAudio&&lines.map((_,i)=><Sequence key={i} from={i*8*FPS} durationInFrames={8*FPS}><Audio src={staticFile('expressive-demo/line-'+i+'.mp3')}/></Sequence>)}
@@ -61,6 +69,6 @@ export const Expressive2DShowcase:React.FC<{withAudio?:boolean}>=({withAudio=fal
   </g>
   {shot===2&&Array.from({length:14},(_,i)=>{const a=i*Math.PI*2/14,r=170+local*15;return <circle key={i} cx={540+Math.cos(a)*r} cy={765+Math.sin(a)*r} r={4+i%3*3} fill="#ffe1a0" opacity={Math.max(0,1-local/8)}/>;})}
  </svg>
- <Caption text={line.text} color={line.color} local={local}/>
+ <Caption text={line.text} color={line.color} local={local} timing={timings[shot]}/>
  </AbsoluteFill>;
 };
