@@ -1,0 +1,53 @@
+name: Expressive 2D showcase
+on:
+  push:
+    branches: [feature/toonflow-expressive-2d-v2]
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          npm install
+      - name: Typecheck and existing animation tests
+        run: |
+          npm run typecheck
+          npm run test:visemes
+          npm run test:prop-handoff
+          npm run test:episode-schema
+      - name: Render visual checkpoints
+        run: |
+          mkdir -p out
+          for frame in 30 120 239 240 350 479 480 600 719; do
+            npx remotion still src/index.ts Expressive2DShowcase "out/frame-$frame.png" --frame="$frame"
+          done
+      - name: Generate Persian dialogue and timings
+        run: |
+          python -m pip install 'edge-tts>=7.2,<8'
+          python tools/generate_expressive_demo_voice.py
+      - name: Render Full HD vertical MP4
+        run: |
+          npx remotion render src/index.ts Expressive2DShowcase out/expressive-2d-showcase.mp4 --props='{"withAudio":true}' --codec=h264 --crf=18
+      - name: Validate media and detect blank frames
+        run: |
+          ffprobe -v error -show_streams -show_format -of json out/expressive-2d-showcase.mp4 > out/metadata.json
+          python -c "import json; d=json.load(open('out/metadata.json')); v=next(s for s in d['streams'] if s['codec_type']=='video'); assert (v['width'],v['height'])==(1080,1920); assert abs(float(d['format']['duration'])-24)<0.2; assert any(s['codec_type']=='audio' for s in d['streams'])"
+          ffmpeg -hide_banner -i out/expressive-2d-showcase.mp4 -vf blackdetect=d=0.1:pix_th=0.10 -an -f null - 2>out/blackdetect.log
+          if grep -q 'black_start:' out/blackdetect.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expressive-2d-showcase
+          path: out/
+          if-no-files-found: warn
