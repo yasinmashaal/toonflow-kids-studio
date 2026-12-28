@@ -22,6 +22,8 @@ import { KindergartenDayFilm } from './scenes/KindergartenDayFilm';
 import { KindergartenAILesson } from './scenes/KindergartenAILesson';
 import { PersianWordPressMasterclass } from './scenes/PersianWordPressMasterclass';
 
+import { Expressive2DShowcase } from './scenes/Expressive2DShowcase';
+
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="WordPressLesson" component={BrushingTeethSample} durationInFrames={5400} fps={30} width={1920} height={1080} />
@@ -45,5 +47,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="KindergartenDayFilm" component={KindergartenDayFilm} durationInFrames={2700} fps={30} width={1920} height={1080} />
     <Composition id="KindergartenAILesson" component={KindergartenAILesson} durationInFrames={5400} fps={30} width={1920} height={1080} />
     <Composition id="PersianWordPressMasterclass" component={PersianWordPressMasterclass} durationInFrames={18000} fps={30} width={1920} height={1080} />
+    <Composition id="Expressive2DShowcase" component={Expressive2DShowcase} durationInFrames={720} fps={30} width={1080} height={1920} defaultProps={{withAudio:false}} />
   </>
 );
